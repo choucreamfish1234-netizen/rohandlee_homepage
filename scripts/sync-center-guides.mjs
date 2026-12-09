@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 
 const guides = JSON.parse(readFileSync('src/data/defense/guides.json', 'utf8'))
 const routes = JSON.parse(readFileSync('src/data/renewal-routes.json', 'utf8'))
+const content = JSON.parse(readFileSync('scripts/aeo/defense-center-content.json', 'utf8'))
 const now = Date.now()
 const live = guides.filter((g) => !g.publishedAt || Date.parse(g.publishedAt) <= now)
 
@@ -74,7 +75,9 @@ for (const { source, destination } of routes) {
   html = html.replace(/<a data-guides="" href="#guides">[^<]*<\/a>/g, '')
   const items = selectGuides(source, target)
   if (items.length) {
-    const name = target.name || (html.match(/<h1>([\s\S]*?)<\/h1>/)?.[1] ?? '').replace(/<[^>]+>/g, '').trim()
+    // h1은 "○○ 변호사"이므로 짧은 분야명을 쓴다(없으면 브레드크럼 마지막 항목)
+    const crumb = (html.match(/<div class="breadcrumb">([\s\S]*?)<\/div>/)?.[1] ?? '').split('/').pop().replace(/<[^>]+>/g, '').trim()
+    const name = target.name || content[source]?.short || crumb
     const anchors = ['<section class="case-section"', '<aside class="content-sources"', '<section class="related-centers"', '<section class="contact"']
     const at = anchors.map((a) => html.indexOf(a)).find((i) => i > 0)
     if (at > 0) {
