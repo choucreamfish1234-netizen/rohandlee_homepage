@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import dynamic from 'next/dynamic'
 import { getPageSeo } from '@/lib/seo'
+import { supabaseAdmin } from '@/lib/supabase-admin'
 import HomePopup from '@/components/HomePopup'
 import HeroSection from '@/components/sections/HeroSection'
 import PracticeAreasSection from '@/components/sections/home/PracticeAreasSection'
@@ -51,7 +52,20 @@ const featuredCases: FeaturedCase[] = FEATURED_CASE_SLUGS.map(findPracticeCase)
     result: c.result,
   }))
 
-export default function Home() {
+export default async function Home() {
+  // Server-render administrator-managed press coverage so search crawlers can see the same articles.
+  let pressArticles: Array<{ id: string; outlet: string; title: string; url: string; date: string; image_url: string | null; display_order: number }> = []
+  try {
+    const { data, error } = await supabaseAdmin
+      .from('press_articles')
+      .select('id, outlet, title, url, date, image_url, display_order')
+      .eq('visible', true)
+      .order('display_order', { ascending: true })
+    if (!error && data) pressArticles = data
+  } catch {
+    // Keep the page available when the press data source is temporarily unavailable.
+  }
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqJsonLd) }} />
@@ -61,7 +75,7 @@ export default function Home() {
       <FeaturedCasesSection cases={featuredCases} disclaimer={CASE_DISCLAIMER} />
       <AboutSection />
       <LawyersSection />
-      <PressSection />
+      <PressSection initialArticles={pressArticles} />
       <BlogHighlights />
       <FirmFactsSection />
       <HomeFaqSection />

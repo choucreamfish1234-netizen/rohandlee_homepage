@@ -15,8 +15,9 @@ interface PressArticle {
   display_order: number
 }
 
-export default function PressSection() {
-  const [articles, setArticles] = useState<PressArticle[]>([])
+
+export default function PressSection({ initialArticles = [] }: { initialArticles?: PressArticle[] }) {
+  const [articles, setArticles] = useState<PressArticle[]>(initialArticles)
   const scrollRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
