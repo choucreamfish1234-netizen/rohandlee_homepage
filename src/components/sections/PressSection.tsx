@@ -16,19 +16,8 @@ interface PressArticle {
 }
 
 
-// Requested editorial coverage. The article headline is used only where verified;
-// otherwise we label the original article without inventing a headline or date.
-const featuredPressArticles: PressArticle[] = [
-  { id: 'press-025-3546950', outlet: '중앙일보', title: '중앙일보 보도 기사', url: 'https://n.news.naver.com/article/025/0003546950?sid=103', date: '', image_url: null, display_order: 1 },
-  { id: 'press-469-945762', outlet: '한국일보', title: '한국일보 보도 기사', url: 'https://n.news.naver.com/article/469/0000945762?sid=102', date: '', image_url: null, display_order: 2 },
-  { id: 'press-mega-1065594117161228', outlet: '메가경제', title: '메가경제 보도 기사', url: 'https://m.megaeconomy.co.kr/news/newsview.php?ncode=1065594117161228', date: '', image_url: null, display_order: 3 },
-  { id: 'press-008-5376828', outlet: '머니투데이', title: '머니투데이 보도 기사', url: 'https://n.news.naver.com/article/008/0005376828?sid=102', date: '', image_url: null, display_order: 4 },
-  { id: 'press-052-2341253', outlet: 'YTN', title: 'YTN 보도 기사', url: 'https://n.news.naver.com/article/052/0002341253?sid=102', date: '', image_url: null, display_order: 5 },
-  { id: 'press-025-3516175', outlet: '중앙일보', title: '중앙일보 보도 기사', url: 'https://n.news.naver.com/article/025/0003516175?sid=103', date: '', image_url: null, display_order: 6 },
-]
-
-export default function PressSection() {
-  const [articles, setArticles] = useState<PressArticle[]>(featuredPressArticles)
+export default function PressSection({ initialArticles = [] }: { initialArticles?: PressArticle[] }) {
+  const [articles, setArticles] = useState<PressArticle[]>(initialArticles)
   const scrollRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -38,12 +27,7 @@ export default function PressSection() {
         .select('id, outlet, title, url, date, image_url, display_order')
         .eq('visible', true)
         .order('display_order', { ascending: true })
-      if (data?.length) {
-        setArticles(() => {
-          const seen = new Set(featuredPressArticles.map((a) => a.url))
-          return [...featuredPressArticles, ...data.filter((a) => !seen.has(a.url))]
-        })
-      }
+      if (data) setArticles(data)
     }
     fetchArticles()
   }, [])
@@ -142,7 +126,7 @@ function ArticleCard({
           {article.title}
         </h3>
         <div className="flex items-center justify-between mt-4">
-          <span className="text-sm text-gray-400">{article.date || "언론보도"}</span>
+          <span className="text-sm text-gray-400">{article.date}</span>
           <span className="text-sm text-[#1B3B2F]">기사 보기 &rarr;</span>
         </div>
       </div>
