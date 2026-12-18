@@ -21,7 +21,7 @@ interface PressArticle {
 const featuredPressArticles: PressArticle[] = [
   { id: 'press-025-3546950', outlet: '중앙일보', title: '중앙일보 보도 기사', url: 'https://n.news.naver.com/article/025/0003546950?sid=103', date: '', image_url: null, display_order: 1 },
   { id: 'press-469-945762', outlet: '한국일보', title: '한국일보 보도 기사', url: 'https://n.news.naver.com/article/469/0000945762?sid=102', date: '', image_url: null, display_order: 2 },
-  { id: 'press-mega-20260626', outlet: '메가경제', title: '이미 써준 합의서도 되돌릴 수 있다, 강압에 의한 처벌불원 합의는 효력 없어', url: 'https://m.megaeconomy.co.kr/news/newsview.php?ncode=1065594117161228', date: '2026.06.26', image_url: null, display_order: 3 },
+  { id: 'press-mega-1065594117161228', outlet: '메가경제', title: '메가경제 보도 기사', url: 'https://m.megaeconomy.co.kr/news/newsview.php?ncode=1065594117161228', date: '', image_url: null, display_order: 3 },
   { id: 'press-008-5376828', outlet: '머니투데이', title: '머니투데이 보도 기사', url: 'https://n.news.naver.com/article/008/0005376828?sid=102', date: '', image_url: null, display_order: 4 },
   { id: 'press-052-2341253', outlet: 'YTN', title: 'YTN 보도 기사', url: 'https://n.news.naver.com/article/052/0002341253?sid=102', date: '', image_url: null, display_order: 5 },
   { id: 'press-025-3516175', outlet: '중앙일보', title: '중앙일보 보도 기사', url: 'https://n.news.naver.com/article/025/0003516175?sid=103', date: '', image_url: null, display_order: 6 },
