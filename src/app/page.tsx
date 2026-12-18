@@ -59,9 +59,9 @@ export default function Home() {
       <HeroSection />
       <PracticeAreasSection />
       <FeaturedCasesSection cases={featuredCases} disclaimer={CASE_DISCLAIMER} />
+      <PressSection />
       <AboutSection />
       <LawyersSection />
-      <PressSection />
       <BlogHighlights />
       <FirmFactsSection />
       <HomeFaqSection />
