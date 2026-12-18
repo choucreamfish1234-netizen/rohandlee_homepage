@@ -73,9 +73,9 @@ export default async function Home() {
       <HeroSection />
       <PracticeAreasSection />
       <FeaturedCasesSection cases={featuredCases} disclaimer={CASE_DISCLAIMER} />
-      <PressSection initialArticles={pressArticles} />
       <AboutSection />
       <LawyersSection />
+      <PressSection initialArticles={pressArticles} />
       <BlogHighlights />
       <FirmFactsSection />
       <HomeFaqSection />
