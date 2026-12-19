@@ -6,12 +6,12 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import {
   type BlogPost,
-  CATEGORIES,
   getPostById,
   createPost,
   updatePost,
   getCategoryImagePool,
 } from '@/lib/blog'
+import { BLOG_CENTER_CATEGORIES } from '@/data/blog-center-categories'
 
 function generateSlug(title: string): string {
   return title
@@ -44,7 +44,7 @@ function AdminWritePage() {
   const [naverContent, setNaverContent] = useState('')
   const [excerpt, setExcerpt] = useState('')
   const [metaDescription, setMetaDescription] = useState('')
-  const [category, setCategory] = useState('일반')
+  const [category, setCategory] = useState('형사사건')
   const [tags, setTags] = useState<string[]>([])
   const [tagInput, setTagInput] = useState('')
   const [thumbnailUrl, setThumbnailUrl] = useState('')
@@ -506,9 +506,15 @@ function AdminWritePage() {
               onChange={(e) => setCategory(e.target.value)}
               className="w-full px-3 py-2.5 border border-gray-200 text-sm focus:outline-none focus:border-[#1B3B2F] transition-colors bg-white"
             >
-              {CATEGORIES.filter((c) => c !== '전체').map((cat) => (
-                <option key={cat} value={cat}>{cat}</option>
-              ))}
+              <optgroup label="메인 홈페이지 · 7개 분야">
+                {BLOG_CENTER_CATEGORIES.filter(c => c.group === 'main').map(cat => <option key={cat.key} value={cat.key}>{cat.label}</option>)}
+              </optgroup>
+              <optgroup label="피해자 전문센터 · 11개 분야">
+                {BLOG_CENTER_CATEGORIES.filter(c => c.group === 'victim').map(cat => <option key={cat.key} value={cat.key}>{cat.label}</option>)}
+              </optgroup>
+              {!BLOG_CENTER_CATEGORIES.some(cat => cat.key === category) && (
+                <option value={category}>기존 글 분류 · {category}</option>
+              )}
             </select>
           </div>
 

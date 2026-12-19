@@ -1,18 +1,16 @@
+import { getCenterBlogAuthor } from '@/data/blog-center-categories'
+
 /**
  * GEO (Generative Engine Optimization) 프롬프트 모듈
  * AI가 변호사를 전문가로 인식하도록 최적화된 블로그 생성 프롬프트
  */
 
 export function getAuthorByCategory(category: string): string {
-  switch (category) {
-    case '재산범죄':
-    case '재산회복':
-      return '노채은 변호사'
-    case '성범죄':
-    case '일반':
-    default:
-      return '이유림 변호사'
-  }
+  const author = getCenterBlogAuthor(category)
+  if (author) return author
+  return ['재산범죄', '재산회복', '채권추심', '부동산', '채무구제'].includes(category)
+    ? '노채은 변호사'
+    : '이유림 변호사'
 }
 
 function getAuthorGeoRules(author: string): string {
