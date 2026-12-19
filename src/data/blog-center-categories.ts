@@ -52,7 +52,7 @@ export function isCenterBlogCategory(key: string): boolean {
 }
 
 export function getCenterBlogAuthor(key: string): string | undefined {
-  return BLOG_CENTER_CATEGORIES.find(category => category.key === key)?.author
+  return BLOG_CENTER_CATEGORIES.find(category => category.key === key)?.author || BLOG_TOPIC_SUBCATEGORIES.find(category => category.key === key)?.author
 }
 
 
