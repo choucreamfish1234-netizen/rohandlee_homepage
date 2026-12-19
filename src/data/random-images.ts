@@ -154,6 +154,24 @@ export const IMAGE_POOLS = {
 type PoolKey = keyof typeof IMAGE_POOLS
 
 const CATEGORY_TO_POOL: Record<string, PoolKey[]> = {
+  // Current main website and victim-center category keys
+  '형사사건': ['legal', 'protection'],
+  '민사·가사': ['family', 'legal'],
+  '가상자산·코인': ['digital', 'finance'],
+  '보이스피싱': ['finance', 'digital'],
+  '기업법무': ['legal', 'finance'],
+  '피해자 전문센터': ['protection', 'legal'],
+  '성범죄 피해자 전담센터': ['protection', 'legal'],
+  '금융사기 피해자 전담센터': ['finance', 'legal'],
+  '신체범죄 피해 전담센터': ['protection', 'legal'],
+  '이혼·가사 전담센터': ['family', 'legal'],
+  '부동산 피해 전담센터': ['realestate', 'legal'],
+  '재산회복 전담센터': ['finance', 'legal'],
+  '손해배상 전담센터': ['accident', 'legal'],
+  '기업법무·개인정보보호센터': ['digital', 'legal'],
+  '학교폭력 전문센터': ['school', 'legal'],
+  '외국인 범죄피해 지원센터': ['protection', 'legal'],
+  '성소수자 범죄피해 지원센터': ['protection', 'legal'],
   '성범죄': ['protection', 'legal'],
   '디지털성범죄': ['protection', 'digital'],
   '스토킹': ['protection', 'legal'],
