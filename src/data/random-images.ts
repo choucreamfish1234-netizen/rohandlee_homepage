@@ -177,7 +177,6 @@ const CATEGORY_TO_POOL: Record<string, PoolKey[]> = {
   '스토킹': ['protection', 'legal'],
   '재산범죄': ['finance', 'legal'],
   '사기': ['finance', 'legal'],
-  '보이스피싱': ['finance', 'digital'],
   '전세사기': ['realestate', 'finance'],
   '부동산': ['realestate', 'legal'],
   '임대차': ['realestate', 'legal'],
