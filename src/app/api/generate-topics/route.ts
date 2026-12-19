@@ -1,19 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { requireAdmin } from '@/lib/admin-auth'
+import { BLOG_CENTER_CATEGORIES, getCenterBlogAuthor } from '@/data/blog-center-categories'
 
 export const maxDuration = 30
 
-const CATEGORY_AUTHORS: Record<string, string> = {
-  '성범죄': '이유림 변호사',
-  '재산범죄': '노채은 변호사',
-  '신체범죄': '이유림 변호사',
-  '개인정보보호': '이유림 변호사',
-  '부동산': '노채은 변호사',
-  '재산회복': '노채은 변호사',
-  '손해배상': '이유림 변호사',
-  '학교폭력': '이유림 변호사',
-}
 
 export async function POST(req: NextRequest) {
   const denied = requireAdmin(req)
@@ -33,7 +24,7 @@ export async function POST(req: NextRequest) {
     }
 
     if (categories.length === 0) {
-      categories = Object.keys(CATEGORY_AUTHORS)
+      categories = BLOG_CENTER_CATEGORIES.map(c => c.key)
     }
 
     const totalTopics = 30
@@ -42,7 +33,7 @@ export async function POST(req: NextRequest) {
 
     const distribution = categories.map((cat, i) => {
       const count = perCategory + (i < remainder ? 1 : 0)
-      const author = CATEGORY_AUTHORS[cat] || '이유림 변호사'
+      const author = getCenterBlogAuthor(cat) || '이유림 변호사'
       return `- ${cat} ${count}개 (작성자: ${author})`
     }).join('\n')
 
@@ -73,7 +64,7 @@ export async function POST(req: NextRequest) {
 ${distribution}
 
 규칙:
-- 피해자 관점의 실용적인 주제
+- 센터별 업무에 맞는 주제를 생성하며 형사 피의자 대응과 피해자 대응을 혼동하지 마세요.
 - 검색에 잘 걸리는 구체적인 제목
 - 아래 기존 제목과 절대 중복 금지
 
