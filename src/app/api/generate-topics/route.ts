@@ -23,9 +23,9 @@ export async function POST(req: NextRequest) {
       // no body
     }
 
-    if (categories.length === 0) {
-      categories = BLOG_CENTER_CATEGORIES.map(c => c.key)
-    }
+    const allowed = new Set(BLOG_CENTER_CATEGORIES.map(c => c.key))
+    categories = Array.isArray(categories) ? [...new Set(categories)].filter(cat => typeof cat === 'string' && allowed.has(cat)) : []
+    if (!categories.length) categories = BLOG_CENTER_CATEGORIES.map(c => c.key)
 
     const totalTopics = 30
     const perCategory = Math.floor(totalTopics / categories.length)
@@ -108,6 +108,10 @@ JSON만 응답. 다른 텍스트 금지.`,
         } : null
       }).filter(Boolean) as { title: string; category: string; author: string }[]
     }
+
+    // Prevent invented or obsolete categories from being saved by bulk generation.
+    topics = topics.filter(t => t && typeof t.title === 'string' && t.title.trim() && categories.includes(t.category))
+      .map(t => ({ ...t, author: getCenterBlogAuthor(t.category) || '이유림 변호사' }))
 
     if (topics.length === 0) {
       return NextResponse.json({ success: false, error: '주제 생성 실패: AI 응답을 파싱할 수 없습니다.' })
