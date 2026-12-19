@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { type BlogPost, getAllPosts, getAdminStats, deletePost, updatePost, formatDate } from '@/lib/blog'
 import { supabase } from '@/lib/supabase'
+import { BLOG_CENTER_CATEGORIES, getCenterBlogAuthor } from '@/data/blog-center-categories'
 
 interface GeneratedTopic {
   title: string
@@ -15,22 +16,10 @@ interface GeneratedTopic {
   slug?: string
 }
 
-const CENTER_CATEGORIES = [
-  { key: '성범죄', label: '성범죄 피해자 전담', author: '이유림 변호사' },
-  { key: '재산범죄', label: '금융사기 피해자 전담', author: '노채은 변호사' },
-  { key: '신체범죄', label: '신체범죄 피해 전담', author: '이유림 변호사' },
-  { key: '명예훼손', label: '악플·명예훼손 전담', author: '이유림 변호사' },
-  { key: '개인정보보호', label: '개인정보보호', author: '이유림 변호사' },
-  { key: '부동산', label: '부동산 피해 전담', author: '노채은 변호사' },
-  { key: '재산회복', label: '재산회복 전담', author: '노채은 변호사' },
-  { key: '손해배상', label: '손해배상 전담', author: '이유림 변호사' },
-  { key: '채무구제', label: '개인회생·파산', author: '노채은 변호사' },
-  { key: '학교폭력', label: '학교폭력 전문', author: '이유림 변호사' },
-]
+const CENTER_CATEGORIES = BLOG_CENTER_CATEGORIES
 
 function getAuthorByCategory(category: string): string {
-  const found = CENTER_CATEGORIES.find(c => c.key === category)
-  return found?.author || '이유림 변호사'
+  return getCenterBlogAuthor(category) || '이유림 변호사'
 }
 
 function generateSlug(title: string): string {
@@ -1347,10 +1336,12 @@ export default function AdminDashboardPage() {
           <div className="bg-white rounded-xl p-8 max-w-md w-full shadow-2xl" onClick={e => e.stopPropagation()}>
             <h3 className="text-lg font-bold text-black mb-2">블로그 주제 카테고리 선택</h3>
             <p className="text-sm text-gray-500 mb-6">
-              생성할 주제의 카테고리를 선택하세요. 선택한 카테고리에서 균등하게 30개 주제가 생성됩니다.
+              현재 홈페이지의 메인 7개 분야와 피해자 전문센터 11개 분야 중 선택하세요. 선택한 분야에 30개 주제를 배분합니다.
             </p>
             <div className="space-y-2 mb-6">
-              {CENTER_CATEGORIES.map(cat => (
+              {CENTER_CATEGORIES.map((cat, index) => (
+                <div key={cat.key}>
+                  {(index === 0 || index === 7) && <p className="text-xs font-semibold text-[#1B3B2F] pt-3 pb-2">{index === 0 ? '메인 홈페이지 · 7개 분야' : '피해자 전문센터 · 11개 분야'}</p>}
                 <label key={cat.key} className={`flex items-center gap-3 px-4 py-3 border rounded cursor-pointer transition-colors ${selectedCategories.has(cat.key) ? 'border-[#1B3B2F] bg-[#1B3B2F]/5' : 'border-gray-200 hover:bg-gray-50'}`}>
                   <input
                     type="checkbox"
@@ -1370,6 +1361,7 @@ export default function AdminDashboardPage() {
                     <span className="text-xs text-gray-400 ml-2">({cat.author})</span>
                   </div>
                 </label>
+                </div>
               ))}
             </div>
             <div className="flex items-center justify-between">
