@@ -1,6 +1,7 @@
 import { supabase } from './supabase'
 import { getRandomImage, getImagePool } from '@/data/random-images'
 import { cleanPostText } from './strip-emphasis'
+import { BLOG_CENTER_CATEGORIES, LEGACY_BLOG_CATEGORIES } from '@/data/blog-center-categories'
 
 export interface BlogPost {
   id: number
@@ -26,19 +27,8 @@ export interface BlogPost {
 
 export const CATEGORIES = [
   '전체',
-  '형사대응',
-  '성범죄',
-  '재산범죄',
-  '신체범죄',
-  '명예훼손',
-  '개인정보보호',
-  '부동산',
-  '재산회복',
-  '채권추심',
-  '손해배상',
-  '채무구제',
-  '학교폭력',
-  '법률정보',
+  ...BLOG_CENTER_CATEGORIES.map(c => c.key),
+  ...LEGACY_BLOG_CATEGORIES,
 ] as const
 
 export const CATEGORY_THUMBNAILS: Record<string, string> = {
