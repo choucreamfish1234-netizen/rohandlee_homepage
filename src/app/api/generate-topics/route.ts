@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
     }
 
     const allowed = new Set(BLOG_CENTER_CATEGORIES.map(c => c.key))
-    categories = Array.isArray(categories) ? [...new Set(categories)].filter(cat => typeof cat === 'string' && allowed.has(cat)) : []
+    categories = Array.isArray(categories) ? Array.from(new Set(categories)).filter(cat => typeof cat === 'string' && allowed.has(cat)) : []
     if (!categories.length) categories = BLOG_CENTER_CATEGORIES.map(c => c.key)
 
     const totalTopics = 30
