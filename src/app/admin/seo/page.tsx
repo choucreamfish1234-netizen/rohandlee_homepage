@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
+import MonitorDashboard from './MonitorDashboard'
 import { RadialBarChart, RadialBar, ResponsiveContainer } from 'recharts'
 
 interface Competitor { id: number; name: string; url: string; lawtalk_url: string | null; speciality: string | null; notes: string | null; created_at: string }
@@ -16,7 +17,7 @@ interface PageSeoRow { id: number; page_path: string; title: string | null; desc
 interface AiSuggestion { page_path: string; page_name: string; current_title: string; suggested_title: string; current_description: string; suggested_description: string; reason: string; target_keywords: string[] }
 interface AuditOptPage { page_path: string; page_name: string; current_title: string; current_description: string; issues: string[]; score: number }
 
-type Tab = 'keywords' | 'competitors' | 'audit' | 'meta'
+type Tab = 'monitor' | 'keywords' | 'competitors' | 'audit' | 'meta'
 
 const DEFAULT_COMPETITORS = [
   { name: '법무법인 온강', url: 'https://ongang.co.kr', speciality: '성범죄 전문' },
@@ -32,7 +33,7 @@ const PAGE_NAMES: Record<string, string> = {
 
 export default function AdminSeoPage() {
   const router = useRouter()
-  const [tab, setTab] = useState<Tab>('keywords')
+  const [tab, setTab] = useState<Tab>('monitor')
   const [loading, setLoading] = useState(true)
 
   const [keywords, setKeywords] = useState<KeywordRow[]>([])
@@ -68,8 +69,8 @@ export default function AdminSeoPage() {
       router.push('/admin')
       return
     }
-    fetchAll()
-  }, [router])
+    if (tab !== 'monitor') fetchAll()
+  }, [router, tab])
 
   const fetchAll = useCallback(async () => {
     setLoading(true)
@@ -338,12 +339,12 @@ export default function AdminSeoPage() {
   const volBadge = (v: string | null) => badge(v, { high: 'bg-emerald-50 text-emerald-700', medium: 'bg-yellow-50 text-yellow-700', low: 'bg-gray-100 text-gray-600' })
   function ccColor(len: number, max: number) { return len === 0 ? 'text-gray-400' : len <= max ? 'text-emerald-600' : 'text-red-600' }
 
-  if (loading) return <div className="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div className="space-y-4">{[1,2,3,4].map(i => <div key={i} className="animate-pulse h-20 bg-gray-50 border border-gray-100" />)}</div></div>
+  if (loading && tab !== 'monitor') return <div className="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div className="space-y-4">{[1,2,3,4].map(i => <div key={i} className="animate-pulse h-20 bg-gray-50 border border-gray-100" />)}</div></div>
 
   return (
     <div className="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Nav */}
-      <div className="flex items-center gap-6 mb-6 border-b border-gray-200 pb-3">
+      <div className="flex items-center gap-6 mb-6 border-b border-gray-200 pb-3 overflow-x-auto whitespace-nowrap">
         <Link href="/admin/dashboard" className="text-sm text-gray-500 hover:text-[#1B3B2F] transition-colors pb-3 -mb-3">블로그 관리</Link>
         <Link href="/admin/consultations" className="text-sm text-gray-500 hover:text-[#1B3B2F] transition-colors pb-3 -mb-3">상담 관리</Link>
         <Link href="/admin/paid-consultations" className="text-sm text-gray-500 hover:text-[#1B3B2F] transition-colors pb-3 -mb-3">유료 상담</Link>
@@ -357,41 +358,45 @@ export default function AdminSeoPage() {
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
         <div>
           <h1 className="text-2xl font-bold text-black">SEO 관리</h1>
-          <p className="text-sm text-gray-500 mt-1">경쟁 분석과 키워드 트래킹으로 검색 노출을 최적화하세요.</p>
+          <p className="text-sm text-gray-500 mt-1">실제 운영 진단, 센터별 콘텐츠·유입 및 검색 성장 관리</p>
         </div>
         <button onClick={() => { sessionStorage.removeItem('admin_authenticated'); fetch('/api/admin/logout', { method: 'POST' }); router.push('/admin') }} className="px-4 py-2.5 border border-gray-200 text-sm text-gray-600 hover:bg-gray-50 transition-colors">로그아웃</button>
       </div>
 
-      {/* Score Cards */}
+      {/* Legacy setting-based estimates; not actual search-engine data. */}
+      {tab !== 'monitor' && <>
+      <p className="text-xs text-amber-800 bg-amber-50 rounded p-3 mb-4">기존 SEO 설정 및 AI 추정 분석입니다. 실제 검색 순위·검색량·색인 상태는 확인되지 않았습니다. 실측 자료는 검색 성장 탭을 사용하세요.</p>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
         <div className="p-5 border border-gray-100 bg-white flex items-center gap-4">
           <div className="w-16 h-16 flex-shrink-0"><ResponsiveContainer width="100%" height="100%"><RadialBarChart cx="50%" cy="50%" innerRadius="70%" outerRadius="100%" barSize={6} data={scoreChartData} startAngle={90} endAngle={-270}><RadialBar background dataKey="value" cornerRadius={3} /></RadialBarChart></ResponsiveContainer></div>
-          <div><p className="text-xs text-gray-400 mb-1">SEO 점수</p><p className={`text-2xl font-bold ${overallScore >= 80 ? 'text-emerald-600' : overallScore >= 60 ? 'text-yellow-600' : 'text-red-600'}`}>{overallScore || '-'}</p></div>
+          <div><p className="text-xs text-gray-400 mb-1">기존 설정 점수</p><p className={`text-2xl font-bold ${overallScore >= 80 ? 'text-emerald-600' : overallScore >= 60 ? 'text-yellow-600' : 'text-red-600'}`}>{overallScore || '-'}</p></div>
         </div>
         <div className="p-5 border border-gray-100 bg-white"><p className="text-xs text-gray-400 mb-1">최적화 페이지</p><p className="text-2xl font-bold text-[#1B3B2F]">{optimizedPages}/{totalPages}</p></div>
         <div className="p-5 border border-gray-100 bg-white"><p className="text-xs text-gray-400 mb-1">추적 키워드</p><p className="text-2xl font-bold text-blue-600">{keywords.length}</p></div>
         <div className="p-5 border border-gray-100 bg-white"><p className="text-xs text-gray-400 mb-1">마지막 분석</p><p className="text-sm font-medium text-gray-700 mt-1">{lastAnalysisDate ? formatDate(lastAnalysisDate) : '-'}</p></div>
       </div>
 
+      </>}
       {/* Tabs */}
-      <div className="flex gap-1 mb-6 border-b border-gray-200">
-        {([{ key: 'keywords', label: '키워드 트래킹' }, { key: 'competitors', label: '경쟁사 분석' }, { key: 'audit', label: '사이트 감사' }, { key: 'meta', label: '메타태그 관리' }] as { key: Tab; label: string }[]).map(t => (
+      <div className="flex gap-1 mb-6 border-b border-gray-200 overflow-x-auto whitespace-nowrap">
+        {([{ key: 'monitor', label: '검색 성장' }, { key: 'keywords', label: 'AI 키워드 제안' }, { key: 'competitors', label: '경쟁사 분석' }, { key: 'audit', label: '사이트 감사' }, { key: 'meta', label: '메타태그 관리' }] as { key: Tab; label: string }[]).map(t => (
           <button key={t.key} onClick={() => setTab(t.key)} className={`px-4 py-2.5 text-sm font-medium transition-colors border-b-2 -mb-px ${tab === t.key ? 'border-[#1B3B2F] text-[#1B3B2F]' : 'border-transparent text-gray-500 hover:text-gray-700'}`}>{t.label}</button>
         ))}
       </div>
 
+      {tab === 'monitor' && <MonitorDashboard />}
       {/* Keywords Tab */}
       {tab === 'keywords' && (
         <div>
           <div className="flex justify-between items-center mb-4">
-            <h3 className="text-lg font-bold text-black">키워드 트래킹</h3>
+            <h3 className="text-lg font-bold text-black">AI 키워드 제안 (추정)</h3>
             <button onClick={handleAnalyzeKeywords} disabled={analyzingKeywords} className="px-4 py-2 bg-[#1B3B2F] text-white text-sm font-medium hover:bg-[#1B3B2F]/90 disabled:opacity-50 transition-colors">{analyzingKeywords ? '분석 중...' : '키워드 분석 실행'}</button>
           </div>
           {keywords.length === 0 ? (
             <div className="text-center py-16 border border-gray-100 bg-white"><p className="text-gray-500 text-sm mb-4">아직 키워드 데이터가 없습니다.</p><button onClick={handleAnalyzeKeywords} disabled={analyzingKeywords} className="text-sm text-[#1B3B2F] font-medium hover:underline">키워드 분석 실행하기</button></div>
           ) : (
             <div className="border border-gray-100 bg-white overflow-x-auto">
-              <table className="w-full text-sm"><thead><tr className="bg-gray-50 text-xs text-gray-500"><th className="text-left px-4 py-3 font-medium">키워드</th><th className="text-left px-4 py-3 font-medium">카테고리</th><th className="text-center px-4 py-3 font-medium">검색량</th><th className="text-center px-4 py-3 font-medium">난이도</th><th className="text-center px-4 py-3 font-medium">트렌드</th><th className="text-right px-4 py-3 font-medium">체크일</th></tr></thead>
+              <table className="w-full text-sm"><thead><tr className="bg-gray-50 text-xs text-gray-500"><th className="text-left px-4 py-3 font-medium">키워드</th><th className="text-left px-4 py-3 font-medium">카테고리</th><th className="text-center px-4 py-3 font-medium">예상 검색량</th><th className="text-center px-4 py-3 font-medium">난이도</th><th className="text-center px-4 py-3 font-medium">트렌드</th><th className="text-right px-4 py-3 font-medium">체크일</th></tr></thead>
               <tbody className="divide-y divide-gray-100">{keywords.map(kw => (
                 <tr key={kw.id} className="hover:bg-gray-50 transition-colors"><td className="px-4 py-3 font-medium text-black">{kw.keyword}</td><td className="px-4 py-3 text-gray-600">{kw.category || '-'}</td><td className="px-4 py-3 text-center">{volBadge(kw.search_volume)}</td><td className="px-4 py-3 text-center">{diffBadge(kw.difficulty)}</td><td className="px-4 py-3 text-center">{trendIcon(kw.trend)}</td><td className="px-4 py-3 text-right text-gray-400 text-xs">{formatDate(kw.checked_at)}</td></tr>
               ))}</tbody></table>
