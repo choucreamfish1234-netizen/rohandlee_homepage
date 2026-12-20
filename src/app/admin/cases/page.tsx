@@ -627,6 +627,11 @@ function AdminCasesPage() {
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Main Editor */}
         <div className="lg:col-span-3 space-y-4">
+          <div className="rounded border border-[#1B3B2F]/20 bg-[#f7f8f5] p-4 text-sm leading-6 text-[#1B3B2F]">
+            <p className="font-semibold">실제 수행 사례 작성 기준 · SEO/AEO</p>
+            <p className="mt-1">사건 요약, 실제 주요 쟁점, 확인된 조력, 정확한 절차 결과를 입력하세요. 기소·불송치·구약식·판결 확정·실제 지급을 구분하고 비공개 사실은 추정하지 않습니다. 상세 본문의 일반 법률 안내는 실제 조력과 구분하세요.</p>
+            <p className="mt-1">FAQ는 '## 자주 묻는 질문' 아래 '### 질문'과 답변 문단으로 작성하면 상세 페이지와 검색용 구조화 데이터에 반영됩니다. 실명, 사건번호, 연락처 등 식별 가능 정보와 첨부 이미지도 공개 전 확인하세요.</p>
+          </div>
           {/* Toolbar */}
           <div className="flex flex-wrap items-center gap-1 border border-gray-200 border-b-0 bg-gray-50 px-2 py-1.5">
             {toolbarButtons.map(btn => (
@@ -836,7 +841,7 @@ function AdminCasesPage() {
               </div>
 
               <div>
-                <label className="block text-[11px] text-gray-500 mb-1">담당 변호사</label>
+                <label className="block text-[11px] text-gray-500 mb-1">실제 사건 수행 변호사 (확인된 경우만)</label>
                 <div className="flex gap-3">
                   {['이유림', '노채은'].map(name => (
                     <label key={name} className="flex items-center gap-1.5 text-[11px] text-gray-600 cursor-pointer">

@@ -1,84 +1,27 @@
-'use client'
-
-import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import Breadcrumb from '@/components/Breadcrumb'
 import { type SuccessCase, CENTER_CATEGORY_OPTIONS, caseCenterPath } from '@/lib/cases'
 
-export default function CaseDetailContent({ slug, initialCase }: { slug: string; initialCase?: SuccessCase | null }) {
-  const [caseData, setCaseData] = useState<SuccessCase | null>(initialCase ?? null)
-  const [loading, setLoading] = useState(!initialCase)
+import { caseAeo } from '@/lib/case-aeo'
 
-  useEffect(() => {
-    if (initialCase) return
+function LawyerLink({ name }: { name: string }) {
+  const href = name === '이유림' ? '/lawyers/lee-yurim' : name === '노채은' ? '/lawyers/roh-chaeeun' : '/lawyers'
+  return <Link href={href} className="font-medium underline underline-offset-4">{name} 변호사</Link>
+}
 
-    async function fetchCase() {
-      try {
-        const res = await fetch(`/api/cases/${encodeURIComponent(slug)}`)
-        const data = await res.json()
-        if (data.case) {
-          setCaseData(data.case)
-        }
-      } catch {
-        // No unverified fallback record.
-      } finally {
-        setLoading(false)
-      }
-    }
-    fetchCase()
-  }, [slug, initialCase])
-
-  if (loading) {
-    return (
-      <section className="py-20 max-w-3xl mx-auto px-6">
-        <div className="animate-pulse space-y-4">
-          <div className="h-4 bg-gray-100 rounded w-1/4" />
-          <div className="h-10 bg-gray-100 rounded w-3/4" />
-          <div className="h-4 bg-gray-100 rounded w-1/3" />
-          <div className="mt-8 aspect-[16/9] bg-gray-100 rounded-xl" />
-          <div className="space-y-3 mt-8">
-            <div className="h-4 bg-gray-100 rounded w-full" />
-            <div className="h-4 bg-gray-100 rounded w-5/6" />
-            <div className="h-4 bg-gray-100 rounded w-4/6" />
-          </div>
-        </div>
-      </section>
-    )
-  }
-
-  if (!caseData) {
-    return (
-      <section className="py-20 text-center">
-        <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#999" strokeWidth="1.5">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-            <polyline points="14 2 14 8 20 8" />
-          </svg>
-        </div>
-        <h1 className="text-2xl font-bold text-black mb-4">성공사례를 찾을 수 없습니다</h1>
-        <p className="text-sm text-gray-500 mb-6">삭제되었거나 존재하지 않는 사례입니다.</p>
-        <Link href="/cases" className="text-sm text-[#1B3B2F] font-medium hover:underline">
-          성공사례 목록으로 돌아가기
-        </Link>
-      </section>
-    )
-  }
-
+export default function CaseDetailContent({ caseData }: { caseData: SuccessCase }) {
+  const aeo = caseAeo(caseData)
   const hasContent = caseData.content && caseData.content.trim().length > 0
 
   return (
     <section className="record-legacy py-16 sm:py-20">
-      <motion.article
-        initial={false}
-        animate={{ opacity: 1, y: 0 }}
+      <article
         className="max-w-3xl mx-auto px-4 sm:px-6 md:px-0"
       >
         {/* Breadcrumb */}
-        <Breadcrumb items={[{ name: '홈', href: '/' }, { name: '성공사례', href: '/cases' }, { name: caseData.title }]} />
+        <nav aria-label="현재 위치" className="text-sm text-gray-500 mb-6"><ol className="flex flex-wrap gap-2"><li><Link href="/">홈</Link></li><li aria-hidden="true">/</li><li><Link href="/cases">실제 수행 사례</Link></li><li aria-hidden="true">/</li><li aria-current="page" className="text-[#1B3B2F]">{caseData.tag}</li></ol></nav>
 
         {/* Tag Badge */}
         <span className={`inline-block text-xs font-semibold px-4 py-1.5 mb-3 ${caseData.tag_color}`}>
@@ -104,99 +47,41 @@ export default function CaseDetailContent({ slug, initialCase }: { slug: string;
           {caseData.title}
         </h1>
 
-        {/* Badge */}
-        <div className="record-badge mb-8">
-          <span className={`inline-flex items-center text-sm font-semibold px-5 py-2 border shadow-sm ${caseData.badge_color}`}>
-            {caseData.badge}
-          </span>
-        </div>
+        {/* Answer-first, server-rendered summary from the existing public record */}
+        <section aria-labelledby="case-result" className="mb-9 border border-[#1B3B2F]/20 border-l-4 border-l-[#1B3B2F] bg-[#f7f8f5] p-5 sm:p-7 rounded-r-lg">
+          <h2 id="case-result" className="text-xl font-bold text-[#1B3B2F] mb-4">사건 결과 한눈에 보기</h2>
+          {aeo.result && <p className="text-lg sm:text-xl font-semibold text-[#1B3B2F] leading-relaxed mb-4 break-keep">{aeo.result}</p>}
+          <p className="text-gray-700 leading-8 text-[17px]">{caseData.summary}</p>
+          {aeo.distinction && <p className="text-sm leading-6 text-[#42574a] mt-4 border-t border-[#1B3B2F]/15 pt-4">{aeo.distinction}</p>}
+          <dl className="grid gap-3 mt-5 text-sm sm:grid-cols-2">
+            {caseData.representation_side && <div><dt className="font-semibold text-[#1B3B2F]">의뢰인 측</dt><dd className="mt-1">{caseData.representation_side === 'defendant' ? '피의자·피고인 측' : '피해자·권리 구제 요청 측'}</dd></div>}
+            {caseData.offense_types?.length ? <div><dt className="font-semibold text-[#1B3B2F]">사건 유형</dt><dd className="mt-1">{caseData.offense_types.join(' · ')}</dd></div> : null}
+            {caseData.procedure_stages?.length ? <div><dt className="font-semibold text-[#1B3B2F]">공개된 관련 절차</dt><dd className="mt-1">{caseData.procedure_stages.join(' · ')}</dd></div> : null}
+            {aeo.actualLawyers.length > 0 && <div><dt className="font-semibold text-[#1B3B2F]">공개 기록상 담당 변호사</dt><dd className="mt-1 flex flex-wrap gap-2">{aeo.actualLawyers.map(name => <LawyerLink key={name} name={name}/>)}</dd></div>}
+            {aeo.areaLawyer && !aeo.actualLawyers.includes(aeo.areaLawyer) && <div><dt className="font-semibold text-[#1B3B2F]">해당 분야 담당 변호사</dt><dd className="mt-1"><LawyerLink name={aeo.areaLawyer}/></dd></div>}
+          </dl>
+          <p className="mt-5 text-xs leading-5 text-gray-600">법률사무소 로앤이의 실제 공개 수행 기록을 기준으로 정리했습니다. 사건별 결과는 보장되지 않습니다.</p>
+        </section>
 
-        {/* Thumbnail */}
-        <div className="record-thumbnail aspect-[16/9] overflow-hidden rounded-xl shadow-lg mb-12">
-          <Image
-            src={caseData.image_url}
-            alt={caseData.title}
-            width={1200}
-            height={675}
-            className="w-full h-full object-cover"
-            priority
-            unoptimized
-          />
-        </div>
+        {caseData.image_url && <div className="record-thumbnail aspect-[16/9] overflow-hidden rounded-xl mb-12">
+          <Image src={caseData.image_url} alt={caseData.tag + ' 법률사례 설명용 이미지'} width={1200} height={675} className="w-full h-full object-cover" unoptimized />
+        </div>}
 
-        {/* Summary */}
-        <div className="bg-[#f8faf9] border-l-4 border-[#1B3B2F] rounded-r-lg p-5 mb-10 shadow-sm">
-          <p className="text-[#1B3B2F]/80 text-[17px] leading-8">
-            {caseData.summary}
-          </p>
-        </div>
-
-        {/* Case Meta Summary Card */}
-        {(caseData.offense_types?.length || caseData.services_provided?.length || caseData.procedure_stages?.length || caseData.outcome_types?.length || caseData.lawyer_ids?.length) && (
-          <div className="bg-[#F8F8F8] rounded-xl p-5 sm:p-6 mb-10">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {caseData.offense_types && caseData.offense_types.length > 0 && (
-                <div>
-                  <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-2">사건 유형</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {caseData.offense_types.map((s: string) => (
-                      <span key={s} className="text-[10px] px-2 py-0.5 bg-[#1B3B2F] text-white rounded-full font-medium">{s}</span>
-                    ))}
-                  </div>
-                </div>
-              )}
-              {caseData.services_provided && caseData.services_provided.length > 0 && (
-                <div>
-                  <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-2">수행 업무</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {caseData.services_provided.map((s: string) => (
-                      <span key={s} className="text-[10px] px-2 py-0.5 bg-[#1B3B2F]/10 text-[#1B3B2F] rounded-full">{s}</span>
-                    ))}
-                  </div>
-                </div>
-              )}
-              {caseData.procedure_stages && caseData.procedure_stages.length > 0 && (
-                <div>
-                  <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-2">절차 단계</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {caseData.procedure_stages.map((s: string) => (
-                      <span key={s} className="text-[10px] px-2 py-0.5 bg-gray-200 text-gray-700 rounded-full">{s}</span>
-                    ))}
-                  </div>
-                </div>
-              )}
-              {caseData.outcome_types && caseData.outcome_types.length > 0 && (
-                <div>
-                  <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-2">결과</p>
-                  <p className="text-base font-bold text-[#1B3B2F]">{caseData.outcome_types.join(' · ')}</p>
-                </div>
-              )}
-              {caseData.lawyer_ids && caseData.lawyer_ids.length > 0 && (
-                <div>
-                  <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-2">담당 변호사</p>
-                  <p className="text-sm font-medium text-black">{caseData.lawyer_ids.map((name,i) => <span key={name}>{i>0?', ':''}{name==='이유림'||name==='노채은'?<Link className="underline underline-offset-2" href={name==='이유림'?'/lawyers/lee-yurim':'/lawyers/roh-chaeeun'}>{name}</Link>:name}</span>)}</p>
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-
-        {(caseData.challenge || caseData.strategy || caseData.result_detail) && (
-          <section aria-label="사건 핵심 정리" className="mb-12 border-y border-[#1B3B2F]/15 py-8 space-y-6">
-            <h2 className="text-2xl font-bold text-[#1B3B2F]">사건 핵심 정리</h2>
-            {caseData.challenge && <div><h3 className="font-semibold mb-2">주요 쟁점</h3><p className="leading-relaxed">{caseData.challenge}</p></div>}
-            {caseData.strategy && <div><h3 className="font-semibold mb-2">로앤이의 대응</h3><p className="leading-relaxed">{caseData.strategy}</p></div>}
-            {caseData.result_detail && <div><h3 className="font-semibold mb-2">실제 절차 결과</h3><p className="leading-relaxed">{caseData.result_detail}</p></div>}
-            <p className="text-xs text-gray-500">기존 공개 기록을 토대로 정리한 내용이며 개별 사건의 결과를 보장하지 않습니다.</p>
-          </section>
-        )}
+        <section aria-labelledby="case-issues" className="mb-12 border-y border-[#1B3B2F]/15 py-8 space-y-6">
+          <h2 id="case-issues" className="text-2xl font-bold text-[#1B3B2F]">주요 쟁점과 로앤이의 조력</h2>
+          {caseData.challenge && <div><h3 className="font-semibold mb-2">주요 법률 쟁점</h3><p className="leading-relaxed">{caseData.challenge}</p></div>}
+          {caseData.strategy && <div><h3 className="font-semibold mb-2">실제 법률 조력</h3><p className="leading-relaxed">{caseData.strategy}</p></div>}
+          {caseData.services_provided?.length ? <div><h3 className="font-semibold mb-2">공개된 수행 업무</h3><p className="leading-relaxed">{caseData.services_provided.join(' · ')}</p></div> : null}
+          {!caseData.strategy && !caseData.services_provided?.length && <p className="text-gray-700 leading-relaxed">로앤이가 의뢰인을 대리한 실제 사건입니다. 구체적인 수행 내용은 공개된 사건 기록의 범위에 한정하며, 아래 법률 해설은 유사 사건에 대한 일반 안내입니다.</p>}
+        </section>
 
         {/* Markdown Content */}
         {hasContent ? (
-          <div className="case-content"><h2 className="text-2xl font-bold text-[#1B3B2F] mb-6">기존 사건 기록</h2>
+          <div className="case-content"><h2 className="text-2xl font-bold text-[#1B3B2F] mb-6">사건 배경 및 상세 기록</h2>
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
               components={{
+                h1: ({ children }) => <h2 className="text-2xl font-bold text-[#1B3B2F] mt-10 mb-5">{children}</h2>,
                 h2: ({ children }) => (
                   <div className="mt-12 mb-6">
                     <div className="flex items-center gap-3">
@@ -275,6 +160,21 @@ export default function CaseDetailContent({ slug, initialCase }: { slug: string;
           </div>
         )}
 
+        {aeo.preparation && <section aria-labelledby="case-preparation" className="mt-12 pt-8 border-t border-[#1B3B2F]/15">
+          <h2 id="case-preparation" className="text-2xl font-bold text-[#1B3B2F] mb-4">유사 사건에서 확인할 사항</h2>
+          <p className="text-gray-700 text-[17px] leading-8">{aeo.preparation}</p>
+          <p className="text-xs text-gray-600 mt-3">일반적인 법률 안내이며 이 사건에서 실제 수행한 업무를 추가로 기재한 것이 아닙니다.</p>
+        </section>}
+        {aeo.newFaq.length > 0 && <section aria-labelledby="case-faq" className="mt-12 pt-8 border-t border-[#1B3B2F]/15">
+          <h2 id="case-faq" className="text-2xl font-bold text-[#1B3B2F] mb-6">자주 묻는 질문</h2>
+          <dl className="space-y-6">{aeo.newFaq.map(q => <div key={q.question}><dt className="text-lg font-semibold text-[#1B3B2F] mb-2">{q.question}</dt><dd className="text-gray-700 text-[17px] leading-8">{q.answer}</dd></div>)}</dl>
+        </section>}
+        {aeo.sources.length > 0 && <section aria-labelledby="case-sources" className="mt-12 pt-8 border-t border-[#1B3B2F]/15">
+          <h2 id="case-sources" className="text-2xl font-bold text-[#1B3B2F] mb-4">관련 법령 및 공식 출처</h2>
+          <p className="text-sm leading-6 text-gray-600 mb-4">국가법령정보센터의 법령 원문입니다. 유사 사건 검토를 위한 참고 자료이며 실제 사건의 적용 조문이나 결과를 새로 단정하지 않습니다.</p>
+          <ul className="list-disc pl-5 space-y-3">{aeo.sources.map(s => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="text-[#1B3B2F] underline underline-offset-4 break-keep">{s.name} (국가법령정보센터)</a></li>)}</ul>
+        </section>}
+
         {/* Divider */}
         <div className="my-14 flex items-center justify-center gap-2">
           <div className="w-2 h-2 bg-[#1B3B2F]/20 rounded-full" />
@@ -305,10 +205,10 @@ export default function CaseDetailContent({ slug, initialCase }: { slug: string;
             href="https://www.latpeed.com/products/vy4Pu" target="_blank" rel="noopener noreferrer"
             className="bg-white text-[#1B3B2F] text-sm font-semibold px-8 py-3.5 rounded-full hover:bg-white/90 transition-colors shadow-md min-h-[48px]"
           >
-            상담예약하기
+            상담 예약 바로가기
           </a>
         </div>
-      </motion.article>
+      </article>
     </section>
   )
 }

@@ -16,7 +16,7 @@ export default async function TopicClusterLinks({ topics, excludeBlog, excludeCa
   const precise = unique.filter(t=>!unique.some(other=>other.path.startsWith(t.path+'/')))
   const posts = dedupe(precise.flatMap(t=>selectTopicPosts(t,catalog.posts,excludeBlog,4)))
   const cases = dedupe(precise.flatMap(t=>selectTopicCases(t,catalog.cases,excludeCase,3)))
-  const profiles = caseLawyers?.length ? caseLawyers.map(authorProfile) : author ? [authorProfile(author)] : unique.map(t=>authorProfile(t.author))
+  const profiles = caseLawyers !== undefined ? caseLawyers.map(authorProfile) : author ? [authorProfile(author)] : unique.map(t=>authorProfile(t.author))
   const profileLinks = dedupe(profiles.filter((p):p is ClusterLink=>!!p))
   return <section className="max-w-5xl mx-auto px-5 sm:px-8 py-12 border-t border-[#1B3B2F]/15" aria-label="관련 업무와 법률자료">
     <h2 className="text-2xl sm:text-3xl font-semibold text-[#1B3B2F] break-keep">관련 업무와 법률자료</h2>

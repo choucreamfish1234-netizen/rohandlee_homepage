@@ -104,6 +104,9 @@ export async function PUT(req: NextRequest) {
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
+    revalidatePath('/cases')
+    revalidatePath('/sitemap.xml')
+    if (data?.slug) revalidatePath('/cases/' + data.slug)
     return NextResponse.json({ case: data })
   } catch (error) {
     const message = error instanceof Error ? error.message : '알 수 없는 오류'
@@ -122,6 +125,7 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ error: 'ID가 필요합니다.' }, { status: 400 })
     }
 
+    const { data: existing } = await supabaseAdmin.from('success_cases').select('slug').eq('id', id).maybeSingle()
     const { error } = await supabaseAdmin
       .from('success_cases')
       .delete()
@@ -131,6 +135,9 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
+    revalidatePath('/cases')
+    revalidatePath('/sitemap.xml')
+    if (existing?.slug) revalidatePath('/cases/' + existing.slug)
     return NextResponse.json({ success: true })
   } catch (error) {
     const message = error instanceof Error ? error.message : '알 수 없는 오류'

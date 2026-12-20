@@ -6,7 +6,8 @@ import renewalRoutes from '@/data/renewal-routes.json'
 import { MetadataRoute } from 'next'
 import { createClient } from '@supabase/supabase-js'
 import { practiceAreas } from '@/data/practice'
-import { caseAliases, originalMetadata } from '@/lib/original-cases'
+import { caseModifiedDate } from '@/lib/case-aeo'
+import { caseAliases } from '@/lib/original-cases'
 
 const PRACTICE_LASTMOD = '2026-10-14'
 
@@ -137,8 +138,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
       if (cases) {
         dynamicPages.push(...cases.filter(c => !caseAliases[c.slug]).map((c) => ({
-          url: `${baseUrl}/cases/${c.slug}`,
-          lastModified: originalMetadata[c.slug] && (!c.updated_at || c.updated_at < '2026-12-20') ? CASE_GUIDE_DATE : new Date(c.updated_at || c.created_at),
+          url: `${baseUrl}/cases/${encodeURIComponent(c.slug)}`,
+          lastModified: caseModifiedDate(c),
           changeFrequency: 'monthly' as const,
           priority: 0.7,
         })))

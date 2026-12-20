@@ -2,6 +2,7 @@ import { canonicalCaseSlug, normalizeOriginalCase } from '@/lib/original-cases'
 import { permanentRedirect, notFound } from 'next/navigation'
 import TopicClusterLinks from '@/components/TopicClusterLinks'
 import { caseTopicPaths, topicForPath, type Topic } from '@/lib/topic-clusters'
+import { caseAeo, caseDescription, casePath, caseResult, caseTitle, caseModifiedDate } from '@/lib/case-aeo'
 import { brandedTitle } from '@/lib/page-metadata'
 import { withAssignedCaseImage } from '@/lib/case-image'
 import { supabaseAdmin } from '@/lib/supabase-admin'
@@ -105,24 +106,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: '사례를 찾을 수 없습니다', robots: { index: false, follow: false } }
   }
 
-  const offenseStr = caseData.offense_types?.length ? caseData.offense_types.join('·') : ''
-  const outcomeStr = caseData.outcome_types?.length ? caseData.outcome_types.join('·') : ''
-  const autoTitle = offenseStr && outcomeStr
-    ? `${offenseStr} ${outcomeStr} 사례`
-    : caseData.title
-  const metaTitle = brandedTitle(caseData.seo_title || autoTitle)
-  const autoDesc = caseData.seo_description || (
-    offenseStr
-      ? `법률사무소 로앤이가 ${offenseStr} 사건에서 ${caseData.services_provided?.slice(0, 2).join(', ') || '법률 조력'}을 수행하여 ${outcomeStr || caseData.badge}을 이끌어낸 사례입니다.`
-      : caseData.summary
-  )
-  const metaDesc = autoDesc
-  const pageUrl = `${baseUrl}/cases/${caseData.slug || decodedSlug}`
-
+  const metaTitle = brandedTitle(caseTitle(caseData))
+  const metaDesc = caseDescription(caseData)
+  const pageUrl = baseUrl + casePath(caseData)
   return {
     title: { absolute: metaTitle },
     description: metaDesc,
     keywords: caseData.offense_types || [],
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } },
     alternates: {
       canonical: pageUrl,
     },
@@ -160,42 +151,48 @@ export default async function Page({ params }: Props) {
   const ldOffenses = caseData?.offense_types?.length
     ? caseData.offense_types.map((t: string) => ({ '@type': 'Thing', name: t }))
     : undefined
-  const ldAuthor = caseData?.lawyer_ids?.length
-    ? caseData.lawyer_ids.map((name: string) => ({ '@type': 'Person', name, ...(name === '이유림' ? {url: `${baseUrl}/lawyers/lee-yurim`} : name === '노채은' ? {url: `${baseUrl}/lawyers/roh-chaeeun`} : {}), worksFor: { '@type': 'LegalService', name: '법률사무소 로앤이' } }))
-    : { '@type': 'Organization', name: '법률사무소 로앤이' }
-  const ldDesc = caseData?.seo_description || caseData?.summary || ''
+  const aeo = caseAeo(caseData)
+  const pageUrl = baseUrl + casePath(caseData)
+  const firm = { '@type': 'Organization', '@id': baseUrl + '/#organization', name: '법률사무소 로앤이', url: baseUrl }
+  const ldDesc = caseDescription(caseData)
+  const profiles = aeo.actualLawyers.map(name => ({
+    '@type': 'Person', name,
+    ...(name === '이유림' ? { url: baseUrl + '/lawyers/lee-yurim' } : name === '노채은' ? { url: baseUrl + '/lawyers/roh-chaeeun' } : {}),
+  }))
 
   const jsonLd = caseData ? {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: caseData.seo_title || caseData.title,
+    headline: caseData.title,
     description: ldDesc,
     image: caseData.image_url,
     ...(caseData.offense_types?.length ? { keywords: caseData.offense_types.join(', ') } : {}),
-    author: ldAuthor,
+    author: firm,
+    ...(profiles.length ? { mentions: profiles } : {}),
     articleSection: caseData.category,
-    ...(caseData.result_detail ? {abstract: caseData.result_detail} : {}),
-    publisher: {
-      '@type': 'Organization',
-      name: '법률사무소 로앤이',
-      url: baseUrl,
-    },
+    ...(caseResult(caseData) ? {abstract: caseResult(caseData)} : {}),
+    publisher: firm,
     datePublished: caseData.created_at || undefined,
-    dateModified: caseData.updated_at && caseData.updated_at > '2026-12-20' ? caseData.updated_at : (caseData.seo_title ? '2026-12-20' : caseData.created_at),
+    dateModified: caseModifiedDate(caseData),
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `${baseUrl}/cases/${caseData.slug || decodedSlug}`,
+      '@id': pageUrl,
     },
     ...(ldOffenses ? { about: ldOffenses } : {}),
     isAccessibleForFree: true,
     inLanguage: 'ko',
   } : null
 
-  const faqBlock = caseData.content?.split('## 자주 묻는 질문\n')[1]?.split(/\n(?:## |법률 참고:|---)/)[0] || ''
-  const faq = Array.from(faqBlock.matchAll(/### ([^\n]+)\n\n([\s\S]+?)(?=\n\n### |$)/g), m => ({question: m[1].trim(), answer: m[2].trim()}))
+  const faq = [...aeo.recordedFaq, ...aeo.newFaq]
   const faqLd = faq.length ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(q => ({ '@type':'Question', name:q.question, acceptedAnswer:{'@type':'Answer',text:q.answer} })) } : null
+  const breadcrumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '홈', item: baseUrl },
+    { '@type': 'ListItem', position: 2, name: '실제 수행 사례', item: baseUrl + '/cases' },
+    { '@type': 'ListItem', position: 3, name: caseData.title, item: pageUrl },
+  ] }
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd).replace(/</g, '\\u003c') }} />
       {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, '\\u003c') }} />}
       {jsonLd && (
         <script
@@ -203,7 +200,7 @@ export default async function Page({ params }: Props) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
         />
       )}
-      <CaseDetailContent slug={decodedSlug} initialCase={caseData} />
+      <CaseDetailContent caseData={caseData} />
       <TopicClusterLinks topics={caseTopicPaths(caseData).map(topicForPath).filter((t):t is Topic=>!!t)} excludeCase={caseData.slug || decodedSlug} caseLawyers={caseData.lawyer_ids || []} />
     </>
   )
