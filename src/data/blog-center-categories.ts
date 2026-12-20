@@ -1,6 +1,6 @@
 /**
  * Single source of truth for administrator blog topic selection.
- * Mirrors the seven homepage practice areas and eleven victim sub-centers.
+ * Mirrors the seven homepage practice areas and ten victim sub-centers.
  * Keep stored category keys stable; old blog categories remain readable.
  */
 export type BlogCenterCategory = {
@@ -27,7 +27,6 @@ export const VICTIM_BLOG_CENTER_CATEGORIES: BlogCenterCategory[] = [
   { key: '신체범죄 피해 전담센터', label: '신체범죄 피해 전담센터', group: 'victim', href: '/centers/physical-crime', author: '이유림 변호사' },
   { key: '이혼·가사 전담센터', label: '이혼·가사 전담센터', group: 'victim', href: '/centers/divorce', author: '이유림 변호사' },
   { key: '부동산 피해 전담센터', label: '부동산 피해 전담센터', group: 'victim', href: '/centers/real-estate', author: '노채은 변호사' },
-  { key: '재산회복 전담센터', label: '재산회복 전담센터', group: 'victim', href: '/centers/asset-recovery', author: '노채은 변호사' },
   { key: '손해배상 전담센터', label: '손해배상 전담센터', group: 'victim', href: '/centers/damages', author: '이유림 변호사' },
   { key: '기업법무·개인정보보호센터', label: '기업법무·개인정보보호센터', group: 'victim', href: '/centers/corporate', author: '이유림 변호사' },
   { key: '학교폭력 전문센터', label: '학교폭력 전문센터', group: 'victim', href: '/centers/school-violence', author: '이유림 변호사' },
@@ -43,7 +42,7 @@ export const BLOG_CENTER_CATEGORIES = [
 /** Pre-existing categories continue to display and filter old posts; no DB migration. */
 export const LEGACY_BLOG_CATEGORIES = [
   '형사대응', '성범죄', '재산범죄', '신체범죄', '명예훼손',
-  '개인정보보호', '부동산', '재산회복', '손해배상', '채무구제',
+  '개인정보보호', '부동산', '재산회복', '재산회복 전담센터', '손해배상', '채무구제',
   '학교폭력', '법률정보', '일반',
 ] as const
 
@@ -298,10 +297,6 @@ export const BLOG_TOPIC_CENTERS = [
       {
         "label": "부동산 피해 전담센터",
         "href": "/centers/real-estate"
-      },
-      {
-        "label": "재산회복 전담센터",
-        "href": "/centers/asset-recovery"
       },
       {
         "label": "손해배상 전담센터",

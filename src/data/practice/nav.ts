@@ -18,7 +18,6 @@ export const victimCenters: NavLink[] = [
   { href: '/centers/physical-crime', label: '신체범죄 피해 전담센터' },
   { href: '/centers/divorce', label: '이혼·가사 전담센터' },
   { href: '/centers/real-estate', label: '부동산 피해 전담센터' },
-  { href: '/centers/asset-recovery', label: '재산회복 전담센터' },
   { href: '/centers/damages', label: '손해배상 전담센터' },
   { href: '/centers/corporate', label: '기업법무·개인정보보호센터' },
   { href: '/centers/school-violence', label: '학교폭력 전문센터' },

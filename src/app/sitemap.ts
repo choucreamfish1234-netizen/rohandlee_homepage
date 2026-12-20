@@ -50,7 +50,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
 
     { url: `${baseUrl}/centers/financial-fraud`, lastModified: '2025-08-20', changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${baseUrl}/centers/asset-recovery`, lastModified: '2025-08-20', changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/centers/damages`, lastModified: '2025-08-20', changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/centers/divorce`, lastModified: '2025-08-20', changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/centers/physical-crime`, lastModified: '2025-08-25', changeFrequency: 'monthly', priority: 0.9 },
@@ -157,7 +156,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     'x-default': `${baseUrl}/centers/foreign-victim`,
   }
   const updatedCaseCenters = new Set(["/centers","/administrative","/business","/centers/asset-recovery","/centers/corporate","/centers/damages","/centers/divorce","/centers/financial-fraud","/centers/foreign-victim","/centers/lgbtq-crime","/centers/physical-crime","/centers/real-estate","/centers/school-violence","/centers/sexual-crime","/civil/construction","/civil/contract","/civil/damages","/civil/divorce","/civil","/civil/inheritance","/civil/labor","/civil/loan-deposit","/civil/parenting","/civil/real-estate","/collection/alimony","/collection/construction","/collection/crypto-recovery","/collection/fraud-recovery","/collection/personal-loan","/collection/process","/collection/wage","/crypto/defi","/crypto/exchange-dispute","/crypto/ico-compliance","/crypto/listing","/crypto/seizure","/crypto/tax","/defense/assault","/defense/gambling","/defense/voice-phishing","/family","/inheritance","/labor","/real-estate","/voice-phishing/account-access","/voice-phishing/account-freeze","/voice-phishing/cash-delivery","/voice-phishing","/voice-phishing/investigation","/voice-phishing/job-scam"])
-  const renewalPages: MetadataRoute.Sitemap = renewalRoutes.map(({ source }) => {
+  const renewalPages: MetadataRoute.Sitemap = renewalRoutes.filter(({source}) => source !== '/centers/asset-recovery').map(({ source }) => {
     const url = baseUrl + (source === '/' ? '' : source)
     const isForeignVictimHub = Object.values(foreignVictimLanguages).includes(url)
     return {

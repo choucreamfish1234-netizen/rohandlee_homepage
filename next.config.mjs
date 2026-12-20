@@ -43,8 +43,13 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/centers/asset-recovery',
+        destination: '/collection/process',
+        permanent: true,
+      },
+      {
         source: '/centers/bankruptcy',
-        destination: '/centers/asset-recovery',
+        destination: '/collection/process',
         permanent: true,
       },
       {
