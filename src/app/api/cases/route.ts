@@ -1,25 +1,23 @@
 import { withAssignedCaseImage } from '@/lib/case-image'
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase-admin'
-import { DEFAULT_CASES } from '@/lib/cases'
-import { requireAdmin } from '@/lib/admin-auth'
+import { normalizeOriginalCases, originalCaseDefaults } from '@/lib/original-cases'
+import { requireAdmin, isAdminRequest } from '@/lib/admin-auth'
 
 export const dynamic = 'force-dynamic'
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
-    const { data, error } = await supabaseAdmin
-      .from('success_cases')
-      .select('*')
-      .order('sort_order', { ascending: true })
+    const query = supabaseAdmin.from('success_cases').select('*').order('sort_order', { ascending: true })
+    const { data, error } = await (isAdminRequest(req) ? query : query.eq('published', true))
 
-    if (error || !data || data.length === 0) {
-      return NextResponse.json({ cases: DEFAULT_CASES.map(withAssignedCaseImage), source: 'hardcoded' })
+    if (error || !data) {
+      return NextResponse.json({ cases: [], source: 'unavailable' })
     }
 
-    return NextResponse.json({ cases: data.map(withAssignedCaseImage), source: 'database' })
+    return NextResponse.json({ cases: normalizeOriginalCases(data).map(withAssignedCaseImage), source: 'database' })
   } catch {
-    return NextResponse.json({ cases: DEFAULT_CASES.map(withAssignedCaseImage), source: 'hardcoded' })
+    return NextResponse.json({ cases: [], source: 'unavailable' })
   }
 }
 
@@ -61,6 +59,7 @@ export async function POST(req: NextRequest) {
         published: published ?? true,
         created_at: now,
         updated_at: now,
+        ...Object.fromEntries(['practice_area','representation_side','offense_types','procedure_stages','services_provided','outcome_types','lawyer_ids','challenge','strategy','result_detail','seo_title','seo_description','anonymization_reviewed','status','center_categories'].filter(k => k in body).map(k => [k,body[k]])),
       })
       .select()
       .single()
@@ -88,9 +87,11 @@ export async function PUT(req: NextRequest) {
       return NextResponse.json({ error: 'ID가 필요합니다.' }, { status: 400 })
     }
 
+    const { data: existing } = await supabaseAdmin.from('success_cases').select('slug, center_categories').eq('id', id).maybeSingle()
+    const baseline = existing ? originalCaseDefaults(existing) : {}
     const { data, error } = await supabaseAdmin
       .from('success_cases')
-      .update({ ...updates, updated_at: new Date().toISOString() })
+      .update({ ...baseline, ...updates, updated_at: new Date().toISOString() })
       .eq('id', id)
       .select()
       .single()

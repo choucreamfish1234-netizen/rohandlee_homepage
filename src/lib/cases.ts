@@ -1,3 +1,4 @@
+import caseLinks from '@/data/case-center-links.json'
 import { getRandomImage, getImagePool } from '@/data/random-images'
 
 export interface SuccessCase {
@@ -35,16 +36,17 @@ export interface SuccessCase {
   center_categories?: string[]
 }
 
-export const CENTER_CATEGORY_OPTIONS = [
-  { value: 'sexual-crime', label: '성범죄센터' },
-  { value: 'property-crime', label: '금융사기센터' },
-  { value: 'physical-crime', label: '신체범죄센터' },
-  { value: 'real-estate', label: '부동산센터' },
-  { value: 'damages', label: '손해배상센터' },
-  { value: 'asset-recovery', label: '재산회복센터' },
-  { value: 'privacy', label: '개인정보보호센터' },
-  { value: 'school-violence', label: '학교폭력센터' },
-] as const
+export const CENTER_CATEGORY_OPTIONS = Object.entries(caseLinks.centers)
+  .filter(([href]) => href !== '/' && !/^\/(en|zh|ja|vi|fr)\//.test(href))
+  .map(([href,label]) => ({value:href,href,label}))
+
+const LEGACY_CENTER_PATHS: Record<string,string> = {
+  'property-crime':'/centers/financial-fraud', 'privacy':'/centers/corporate', 'asset-recovery':'/collection/process',
+}
+export function caseCenterPath(value: string) {
+  return value.startsWith('/') ? value : LEGACY_CENTER_PATHS[value] || '/centers/' + value
+}
+
 
 export const PRACTICE_AREAS = [
   { value: 'sexual_crime', label: '성범죄' },
@@ -66,7 +68,7 @@ export const OFFENSE_TYPE_OPTIONS = [
   '딥페이크', '온라인 성적 괴롭힘',
   '스토킹', '데이트폭력', '가정폭력',
   '사기', '횡령', '배임', '보이스피싱', '전세사기',
-  '폭행', '상해', '협박', '명예훼손',
+  '폭행', '상해', '협박', '명예훼손', '정당방위', '특수강간', '특수상해', '특수강제추행', '감금', '온라인 거래 사기', '보증금 반환', '동종영업금지', '상가 영업권', '개인정보보호법 위반', 'CCTV 목적 외 이용', '퇴직금 미지급', '임금 채권',
   '학교폭력',
   '기타',
 ] as const
@@ -76,7 +78,7 @@ export const PROCEDURE_STAGE_OPTIONS = [
   '경찰 수사', '피해자 조사 동석', '검찰 수사',
   '불송치 이의신청', '재정신청',
   '형사재판', '피해자 의견 제출', '증인신문 대비',
-  '합의', '손해배상', '항소심', '학폭위·심의위',
+  '합의', '손해배상', '항소심', '학폭위·심의위', '가압류', '민사소송', '가처분', '접근금지 가처분', '형사조정', '채권 회수',
 ] as const
 
 export const SERVICE_OPTIONS = [
@@ -94,7 +96,7 @@ export const OUTCOME_OPTIONS = [
   '유죄', '실형', '집행유예', '벌금',
   '불송치', '무죄',
   '합의', '손해배상 인정', '접근금지 등 보호조치',
-  '보호처분',
+  '보호처분', '불기소', '약식기소', '전액 회수', '자진 퇴거', '학교폭력 조치', '청구 전액 인용', '실제 회수', '연락 중단',
 ] as const
 
 export const CASE_IMAGE_POOLS: Record<string, string[]> = Object.fromEntries(

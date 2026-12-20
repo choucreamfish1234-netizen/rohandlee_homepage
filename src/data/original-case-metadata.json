@@ -1,0 +1,451 @@
+{
+  "voicephishing-not-guilty": {
+    "category": "보이스피싱",
+    "tag": "보이스피싱",
+    "title": "보이스피싱 현금 수거책 혐의 7건, 경찰 모두 불송치",
+    "summary": "보이스피싱 수거책으로 지목된 피의자를 대리한 사건에서 합의가 아닌 혐의없음으로 7건 모두 경찰 불송치 결정을 받았습니다.",
+    "badge": "7건 불송치(혐의없음)",
+    "representation_side": "defendant",
+    "offense_types": [
+      "보이스피싱",
+      "사기"
+    ],
+    "procedure_stages": [
+      "경찰 수사"
+    ],
+    "outcome_types": [
+      "불송치"
+    ],
+    "lawyer_ids": [
+      "노채은"
+    ],
+    "challenge": "범죄에 가담한다는 인식 여부",
+    "strategy": "대화 기록과 의뢰인이 피해를 입게 된 경위를 정리해 범죄 인식 여부를 다퉜습니다.",
+    "result_detail": "경찰 단계에서 7건 모두 혐의없음 불송치 결정. 법원의 무죄 판결과 구분됩니다.",
+    "center_categories": [
+      "/defense/voice-phishing",
+      "/defense",
+      "/voice-phishing",
+      "/voice-phishing/cash-delivery",
+      "/voice-phishing/investigation"
+    ],
+    "seo_title": "보이스피싱 현금 수거책 혐의 7건, 경찰 모두 불송치",
+    "seo_description": "보이스피싱 수거책으로 지목된 피의자를 대리한 사건에서 합의가 아닌 혐의없음으로 7건 모두 경찰 불송치 결정을 받았습니다."
+  },
+  "sexual-crime-8years": {
+    "category": "성범죄",
+    "tag": "성범죄",
+    "title": "특수강간·감금 피해자 대리, 9개 혐의 사건 징역 8년 선고",
+    "summary": "특수강간·감금 등 9개 혐의 사건에서 피해자를 대리하고 피해자 의견을 제출하여 징역 8년이 선고된 기존 기록입니다.",
+    "badge": "징역 8년 선고",
+    "representation_side": "victim",
+    "offense_types": [
+      "특수강간",
+      "감금"
+    ],
+    "procedure_stages": [
+      "검찰 수사",
+      "형사재판"
+    ],
+    "outcome_types": [
+      "실형"
+    ],
+    "lawyer_ids": [
+      "이유림"
+    ],
+    "challenge": "구속 수사와 피해 사실에 대한 소명",
+    "strategy": "기존 공개 기록에 따르면 피해자를 대리하고 서면을 제출했습니다.",
+    "result_detail": "징역 8년 선고. 판결 확정 여부는 공개 기록에서 확인되지 않습니다.",
+    "center_categories": [
+      "/centers/sexual-crime",
+      "/centers"
+    ],
+    "seo_title": "특수강간·감금 피해자 대리, 9개 혐의 사건 징역 8년 선고",
+    "seo_description": "특수강간·감금 등 9개 혐의 사건에서 피해자를 대리하고 피해자 의견을 제출하여 징역 8년이 선고된 기존 기록입니다."
+  },
+  "jeonse-full-recovery": {
+    "category": "전세사기",
+    "tag": "전세사기",
+    "title": "전세사기 보증금 반환, 가압류·민사소송으로 2억 원 전액 회수",
+    "summary": "전세사기 피해자를 대리해 가압류와 민사소송을 진행하고 전세보증금 2억 원 전액을 회수한 기존 공개 사례입니다.",
+    "badge": "2억 원 전액 회수",
+    "representation_side": "victim",
+    "offense_types": [
+      "전세사기",
+      "보증금 반환"
+    ],
+    "procedure_stages": [
+      "가압류",
+      "민사소송"
+    ],
+    "outcome_types": [
+      "전액 회수"
+    ],
+    "lawyer_ids": [],
+    "challenge": "보증금 반환과 재산 보전",
+    "strategy": "가압류와 민사소송을 병행했습니다.",
+    "result_detail": "보증금 2억 원 전액 회수.",
+    "center_categories": [
+      "/centers/real-estate",
+      "/centers",
+      "/civil/real-estate",
+      "/civil/loan-deposit",
+      "/civil",
+      "/real-estate",
+      "/collection/process",
+      "/collection"
+    ],
+    "seo_title": "전세사기 보증금 반환, 가압류·민사소송으로 2억 원 전액 회수",
+    "seo_description": "전세사기 피해자를 대리해 가압류와 민사소송을 진행하고 전세보증금 2억 원 전액을 회수한 기존 공개 사례입니다."
+  },
+  "stalking-imprisonment": {
+    "category": "스토킹",
+    "tag": "스토킹",
+    "title": "직장 내 스토킹 피해자 대리, 접근금지 명령 및 실형 선고",
+    "summary": "직장 내 반복적인 스토킹 피해 사건에서 접근금지 가처분과 형사 고소를 병행해 접근금지 명령과 실형 선고를 받은 기존 사례입니다.",
+    "badge": "접근금지·실형 선고",
+    "representation_side": "victim",
+    "offense_types": [
+      "스토킹"
+    ],
+    "procedure_stages": [
+      "접근금지 가처분",
+      "경찰 수사",
+      "형사재판"
+    ],
+    "outcome_types": [
+      "접근금지 등 보호조치",
+      "실형"
+    ],
+    "lawyer_ids": [],
+    "challenge": "지속적인 접촉의 차단과 형사 절차",
+    "strategy": "기존 공개 기록에 따르면 접근금지 가처분과 형사 고소를 병행했습니다.",
+    "result_detail": "접근금지 명령 및 실형 선고. 판결 확정 여부는 공개 기록에서 확인되지 않습니다.",
+    "center_categories": [
+      "/centers/physical-crime",
+      "/centers"
+    ],
+    "seo_title": "직장 내 스토킹 피해자 대리, 접근금지 명령 및 실형 선고",
+    "seo_description": "직장 내 반복적인 스토킹 피해 사건에서 접근금지 가처분과 형사 고소를 병행해 접근금지 명령과 실형 선고를 받은 기존 사례입니다."
+  },
+  "쌍방폭행-사건-정당방위-인정-불송치-성공사례": {
+    "category": "폭행·상해",
+    "tag": "폭행·상해",
+    "title": "쌍방폭행 사건 정당방위 인정, 경찰 불송치(죄가안됨)",
+    "summary": "쌍방폭행 피의자를 대리해 가족을 보호하던 방위행위의 경위와 CCTV를 소명하여 정당방위에 따른 경찰 불송치 결정을 받은 사례입니다.",
+    "badge": "불송치(죄가안됨)",
+    "representation_side": "defendant",
+    "offense_types": [
+      "폭행",
+      "정당방위"
+    ],
+    "procedure_stages": [
+      "경찰 수사"
+    ],
+    "outcome_types": [
+      "불송치"
+    ],
+    "lawyer_ids": [
+      "노채은"
+    ],
+    "challenge": "방위행위의 경위 및 상당성",
+    "strategy": "CCTV 등을 토대로 방위행위의 경위와 상당성을 소명했습니다.",
+    "result_detail": "경찰 불송치(죄가안됨). 법원의 무죄 판결이 아닙니다.",
+    "center_categories": [
+      "/defense/assault",
+      "/defense"
+    ],
+    "seo_title": "쌍방폭행 사건 정당방위 인정, 경찰 불송치(죄가안됨)",
+    "seo_description": "쌍방폭행 피의자를 대리해 가족을 보호하던 방위행위의 경위와 CCTV를 소명하여 정당방위에 따른 경찰 불송치 결정을 받은 사례입니다."
+  },
+  "가해자에게-합의서를-써준-상황-합의서-철회하고-처벌된-사": {
+    "category": "성범죄",
+    "tag": "성범죄",
+    "title": "성범죄 피해자 합의서·처벌불원서 철회, 벌금 300만 원 선고",
+    "summary": "성범죄 피해자가 합의서를 작성하게 된 경위와 처벌 의사를 다투어 가해자에게 벌금 300만 원 및 관련 명령이 선고된 사례입니다.",
+    "badge": "벌금 300만 원 선고",
+    "representation_side": "victim",
+    "offense_types": [
+      "강제추행"
+    ],
+    "procedure_stages": [
+      "형사재판",
+      "합의"
+    ],
+    "outcome_types": [
+      "벌금"
+    ],
+    "lawyer_ids": [
+      "이유림"
+    ],
+    "challenge": "합의서 작성의 경위와 피해자의 처벌 의사",
+    "strategy": "합의·처벌불원서 작성 경위 및 피해자의 처벌 의사를 전달했습니다.",
+    "result_detail": "벌금 300만 원, 치료 프로그램 및 취업 제한 관련 명령 선고. 합의서의 모든 법적 효력이 당연히 사라진다는 의미는 아닙니다.",
+    "center_categories": [
+      "/centers/sexual-crime",
+      "/centers"
+    ],
+    "seo_title": "성범죄 피해자 합의서·처벌불원서 철회, 벌금 300만 원 선고",
+    "seo_description": "성범죄 피해자가 합의서를 작성하게 된 경위와 처벌 의사를 다투어 가해자에게 벌금 300만 원 및 관련 명령이 선고된 사례입니다."
+  },
+  "동종영업금지-같은-건물에-들어온-동종-학원-결국-스스로-퇴거했습니다": {
+    "category": "부동산·상가",
+    "tag": "부동산·상가",
+    "title": "상가 동종영업금지 가처분 신청, 상대 학원 자진 퇴거",
+    "summary": "같은 건물의 동종 학원 영업에 대해 금지 가처분을 신청하고 상대방이 결정 전에 스스로 퇴거하여 신청을 취하한 사례입니다.",
+    "badge": "자진 퇴거·신청 취하",
+    "representation_side": "victim",
+    "offense_types": [
+      "동종영업금지",
+      "상가 영업권"
+    ],
+    "procedure_stages": [
+      "가처분"
+    ],
+    "outcome_types": [
+      "자진 퇴거"
+    ],
+    "lawyer_ids": [],
+    "challenge": "상가 내 동종영업 제한과 영업권 분쟁",
+    "strategy": "운영 규약 및 관련 자료를 정리해 동종영업금지 가처분을 신청했습니다.",
+    "result_detail": "가처분 결정 전 상대방이 자진 퇴거해 신청을 취하했습니다. 가처분 인용 결정 사례는 아닙니다.",
+    "center_categories": [
+      "/civil/real-estate",
+      "/civil/contract",
+      "/civil",
+      "/real-estate",
+      "/business",
+      "/business/contract",
+      "/centers/real-estate"
+    ],
+    "seo_title": "상가 동종영업금지 가처분 신청, 상대 학원 자진 퇴거",
+    "seo_description": "같은 건물의 동종 학원 영업에 대해 금지 가처분을 신청하고 상대방이 결정 전에 스스로 퇴거하여 신청을 취하한 사례입니다."
+  },
+  "school-violence-cross-report-response": {
+    "category": "학교폭력",
+    "tag": "학교폭력",
+    "title": "학교폭력 맞신고 대응, 상대 학생 4호·의뢰 학생 1·2호 조치",
+    "summary": "학교폭력 맞신고 사건에서 반복 피해와 대응행위를 구분하여 상대 학생 사회봉사 4호, 의뢰 학생 서면사과·접촉금지 1·2호 조치를 받은 사례입니다.",
+    "badge": "상대 학생 4호·의뢰 학생 1·2호",
+    "representation_side": "victim",
+    "offense_types": [
+      "학교폭력"
+    ],
+    "procedure_stages": [
+      "학폭위·심의위"
+    ],
+    "outcome_types": [
+      "학교폭력 조치"
+    ],
+    "lawyer_ids": [
+      "노채은",
+      "이유림"
+    ],
+    "challenge": "양측 행위와 반복 피해의 구별",
+    "strategy": "심의 자료와 진술을 정리해 양측 행위의 경위와 정도를 설명했습니다.",
+    "result_detail": "상대 학생 4호(사회봉사), 의뢰 학생 1·2호(서면사과·접촉금지) 조치. 의뢰 학생도 조치 대상이었습니다.",
+    "center_categories": [
+      "/centers/school-violence",
+      "/centers"
+    ],
+    "seo_title": "학교폭력 맞신고 대응, 상대 학생 4호·의뢰 학생 1·2호 조치",
+    "seo_description": "학교폭력 맞신고 사건에서 반복 피해와 대응행위를 구분하여 상대 학생 사회봉사 4호, 의뢰 학생 서면사과·접촉금지 1·2호 조치를 받은 사례입니다."
+  },
+  "게임-아이템-사기-2750만-원-가해자-구속시킨-성공사례": {
+    "category": "금융사기",
+    "tag": "금융사기",
+    "title": "게임 아이템 거래 사기 2,750만 원 피해, 사기 기소 및 구속",
+    "summary": "게임 아이템 거래 과정에서 발생한 2,750만 원 사기 피해 사건을 대리해 사기 혐의 기소 및 구속에 이른 사례입니다.",
+    "badge": "사기 기소·구속",
+    "representation_side": "victim",
+    "offense_types": [
+      "사기",
+      "온라인 거래 사기"
+    ],
+    "procedure_stages": [
+      "경찰 수사",
+      "검찰 수사",
+      "형사재판"
+    ],
+    "outcome_types": [
+      "기소",
+      "구속"
+    ],
+    "lawyer_ids": [
+      "이유림",
+      "노채은"
+    ],
+    "challenge": "거래 과정과 사기 피해 사실",
+    "strategy": "고소장과 거래 자료를 정리하고 피해자의 의견을 전달했습니다.",
+    "result_detail": "사기 혐의 기소 및 구속. 일부 다른 혐의는 불기소되었으며 피해금 회수 여부는 확인되지 않습니다.",
+    "center_categories": [
+      "/centers/financial-fraud",
+      "/centers"
+    ],
+    "seo_title": "게임 아이템 거래 사기 2,750만 원 피해, 사기 기소 및 구속",
+    "seo_description": "게임 아이템 거래 과정에서 발생한 2,750만 원 사기 피해 사건을 대리해 사기 혐의 기소 및 구속에 이른 사례입니다."
+  },
+  "특수강제추행특수상해-피해자-사건-형사조정-합의금-1000만원과-검찰-송치를-함께-받아낸-변호사": {
+    "category": "성범죄·상해",
+    "tag": "성범죄·상해",
+    "title": "특수강제추행·특수상해 피해자 대리, 1,000만 원 조건부 합의 및 검찰 송치",
+    "summary": "특수상해 등 분리 사건의 형사조정에서 1,000만 원 이행조건부 합의를 진행하고 성범죄 등 혐의가 검찰에 송치된 사례입니다.",
+    "badge": "1,000만 원 조건부 합의·송치",
+    "representation_side": "victim",
+    "offense_types": [
+      "특수강제추행",
+      "특수상해",
+      "감금"
+    ],
+    "procedure_stages": [
+      "경찰 수사",
+      "형사조정"
+    ],
+    "outcome_types": [
+      "합의",
+      "송치"
+    ],
+    "lawyer_ids": [],
+    "challenge": "피해 배상과 성범죄 처벌 의사의 구분",
+    "strategy": "특수상해 등 분리된 사건의 조정 합의 범위를 정리하고 성범죄 등 혐의에 대한 처벌 의사를 유지했습니다.",
+    "result_detail": "1,000만 원 이행조건부 합의 및 성범죄 등 혐의 송치. 지급 완료나 유죄 확정은 공개 기록에서 확인되지 않습니다.",
+    "center_categories": [
+      "/centers/physical-crime",
+      "/centers/sexual-crime",
+      "/centers/damages",
+      "/civil/damages",
+      "/civil",
+      "/centers"
+    ],
+    "seo_title": "특수강제추행·특수상해 피해자 대리, 1,000만 원 조건부 합의 및 검찰 송치",
+    "seo_description": "특수상해 등 분리 사건의 형사조정에서 1,000만 원 이행조건부 합의를 진행하고 성범죄 등 혐의가 검찰에 송치된 사례입니다."
+  },
+  "산재-사고-cctv-영상을-안전교육-자료로-돌려본-상사-개인정보보호법-위반-구약식-처분-변호사": {
+    "category": "개인정보보호",
+    "tag": "개인정보보호",
+    "title": "산재 CCTV 교육자료 무단 이용, 개인정보보호법 위반 약식기소",
+    "summary": "산재 사고 CCTV 영상의 목적 외 이용을 다투어 개인정보보호법 위반으로 구약식 처분된 사건입니다. 별도 손해배상 청구는 기존 공개 당시 진행 중이었습니다.",
+    "badge": "구약식(약식기소)",
+    "representation_side": "victim",
+    "offense_types": [
+      "개인정보보호법 위반",
+      "CCTV 목적 외 이용"
+    ],
+    "procedure_stages": [
+      "검찰 수사",
+      "민사소송"
+    ],
+    "outcome_types": [
+      "약식기소"
+    ],
+    "lawyer_ids": [],
+    "challenge": "사고 영상의 저장·이용 경위 및 목적 외 이용",
+    "strategy": "영상의 이용 경위를 정리해 형사 절차에 대응하고 별도 손해배상 청구를 진행했습니다.",
+    "result_detail": "2026년 3월 10일 구약식 처분. 벌금 확정과 다른 절차이며 민사소송 결과는 확인되지 않습니다.",
+    "center_categories": [
+      "/centers/corporate",
+      "/centers/damages",
+      "/civil/damages",
+      "/civil",
+      "/centers"
+    ],
+    "seo_title": "산재 CCTV 교육자료 무단 이용, 개인정보보호법 위반 약식기소",
+    "seo_description": "산재 사고 CCTV 영상의 목적 외 이용을 다투어 개인정보보호법 위반으로 구약식 처분된 사건입니다. 별도 손해배상 청구는 기존 공개 당시 진행 중이었습니다."
+  },
+  "건설회사-퇴직금-미지급-소송-근로자-5명-퇴직금-70085684원-전액-인용-판결": {
+    "category": "노동·퇴직금",
+    "tag": "노동·퇴직금",
+    "title": "퇴직금 미지급 소송, 근로자 5명 70,085,684원 전액 인용 및 실제 회수",
+    "summary": "건설회사 근로자 5명의 미지급 퇴직금 70,085,684원 및 지연손해금 청구가 1심 전액 인용되었으며, 로앤이의 추가 확인에 따라 실제 회수도 이루어진 사례입니다.",
+    "badge": "1심 전액 인용·실제 회수",
+    "representation_side": "victim",
+    "offense_types": [
+      "퇴직금 미지급",
+      "임금 채권"
+    ],
+    "procedure_stages": [
+      "민사소송",
+      "채권 회수"
+    ],
+    "outcome_types": [
+      "청구 전액 인용",
+      "실제 회수"
+    ],
+    "lawyer_ids": [],
+    "challenge": "근로관계·근무기간과 퇴직금 청구액",
+    "strategy": "근무관계와 근무기간을 검토하여 퇴직금 청구를 진행했습니다.",
+    "result_detail": "1심에서 퇴직금 70,085,684원 및 지연손해금 청구 전액 인용. 기존 공개 당시 항소 진행 중이었으나, 이후 실제 회수 사실을 로앤이가 확인했습니다. 구체적인 회수액·시기와 항소 결과는 별도 확인되지 않았습니다.",
+    "center_categories": [
+      "/civil/labor",
+      "/civil",
+      "/labor",
+      "/collection/wage",
+      "/collection"
+    ],
+    "seo_title": "퇴직금 미지급 소송, 근로자 5명 70,085,684원 전액 인용 및 실제 회수",
+    "seo_description": "건설회사 근로자 5명의 미지급 퇴직금 70,085,684원 및 지연손해금 청구가 1심 전액 인용되었으며, 로앤이의 추가 확인에 따라 실제 회수도 이루어진 사례입니다."
+  },
+  "보이스피싱-아르바이트에-속아-피의자가-된-의뢰인-혐의없음-불기소-결정-변호사-추천": {
+    "category": "보이스피싱",
+    "tag": "보이스피싱",
+    "title": "보이스피싱 아르바이트 연루 피의자, 검찰 혐의없음 불기소",
+    "summary": "보이스피싱 아르바이트에 속아 피의자가 된 의뢰인을 대리하여 검찰에서 혐의없음(증거불충분) 불기소 처분을 받은 사례입니다.",
+    "badge": "불기소(증거불충분)",
+    "representation_side": "defendant",
+    "offense_types": [
+      "보이스피싱",
+      "사기"
+    ],
+    "procedure_stages": [
+      "경찰 수사",
+      "검찰 수사"
+    ],
+    "outcome_types": [
+      "불기소"
+    ],
+    "lawyer_ids": [],
+    "challenge": "범죄 인식과 아르바이트 업무 경위",
+    "strategy": "메신저 대화와 송금·대가 내역을 검토하여 범죄 인식 여부를 다퉜습니다.",
+    "result_detail": "검찰 혐의없음(증거불충분) 불기소. 경찰 불송치와 법원 무죄 판결은 별개의 절차입니다.",
+    "center_categories": [
+      "/defense/voice-phishing",
+      "/defense",
+      "/voice-phishing",
+      "/voice-phishing/job-scam",
+      "/voice-phishing/investigation",
+      "/voice-phishing/account-access",
+      "/voice-phishing/account-freeze"
+    ],
+    "seo_title": "보이스피싱 아르바이트 연루 피의자, 검찰 혐의없음 불기소",
+    "seo_description": "보이스피싱 아르바이트에 속아 피의자가 된 의뢰인을 대리하여 검찰에서 혐의없음(증거불충분) 불기소 처분을 받은 사례입니다."
+  },
+  "접근금지-가처분-신청서를-넣자-스토킹이-멈췄습니다": {
+    "category": "스토킹",
+    "tag": "스토킹",
+    "title": "스토킹 접근금지 가처분 신청 후 연락 중단·재발 방지 합의",
+    "summary": "반복적 접촉으로 스토킹 피해를 호소한 의뢰인을 대리해 접근금지 가처분을 신청한 뒤 상대방의 연락이 중단되고 재발 방지 조건에 합의한 사례입니다.",
+    "badge": "연락 중단·합의",
+    "representation_side": "victim",
+    "offense_types": [
+      "스토킹"
+    ],
+    "procedure_stages": [
+      "접근금지 가처분",
+      "합의"
+    ],
+    "outcome_types": [
+      "연락 중단",
+      "합의"
+    ],
+    "lawyer_ids": [],
+    "challenge": "반복 연락의 중단과 재발 방지",
+    "strategy": "접근금지 가처분 신청과 재발 방지 조건이 포함된 합의를 진행했습니다.",
+    "result_detail": "가처분 신청 이후 연락 중단 및 합의. 법원의 가처분 인용 결정으로 단정하지 않습니다.",
+    "center_categories": [
+      "/centers/physical-crime",
+      "/centers"
+    ],
+    "seo_title": "스토킹 접근금지 가처분 신청 후 연락 중단·재발 방지 합의",
+    "seo_description": "반복적 접촉으로 스토킹 피해를 호소한 의뢰인을 대리해 접근금지 가처분을 신청한 뒤 상대방의 연락이 중단되고 재발 방지 조건에 합의한 사례입니다."
+  }
+}

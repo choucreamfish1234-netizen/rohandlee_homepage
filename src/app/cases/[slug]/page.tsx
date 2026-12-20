@@ -1,15 +1,15 @@
-import publishedCaseSummaries from '@/data/published-case-summaries.json'
+import { canonicalCaseSlug, normalizeOriginalCase } from '@/lib/original-cases'
+import { permanentRedirect, notFound } from 'next/navigation'
 import CaseContextLinks from '@/components/practice/CaseContextLinks'
 import { brandedTitle } from '@/lib/page-metadata'
 import { withAssignedCaseImage } from '@/lib/case-image'
-import { absoluteCaseImage } from '@/lib/case-image'
-import { practiceCaseImage } from '@/lib/practice-case-image'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { DEFAULT_CASES } from '@/lib/cases'
 import type { Metadata } from 'next'
 import CaseDetailContent from './CaseDetailContent'
 import { findPracticeCase, practiceCases } from '@/data/practice/cases'
-import PracticeCaseDetail from '@/components/practice/PracticeCaseDetail'
+import { caseAreaLink } from '@/data/practice/cases'
+import Link from 'next/link'
 
 const baseUrl = 'https://lawfirmrohandlee.com'
 
@@ -26,33 +26,32 @@ async function findCaseRecord(slugOrId: string) {
     .from('success_cases')
     .select('*')
     .eq('slug', slugOrId)
+    .eq('published', true)
     .maybeSingle()
 
   if (bySlug) return bySlug
 
   // 2. id로 검색 (숫자인 경우)
-  const numId = parseInt(slugOrId)
+  const numId = /^\d+$/.test(slugOrId) ? Number(slugOrId) : NaN
   if (!isNaN(numId)) {
     const { data: byId } = await supabaseAdmin
       .from('success_cases')
       .select('*')
       .eq('id', numId)
+      .eq('published', true)
       .maybeSingle()
 
     if (byId) return byId
   }
 
   // 3. DEFAULT_CASES 폴백
-  return DEFAULT_CASES.find(c => c.slug === slugOrId || String(c.id) === slugOrId) || null
+  return null
 }
 
 async function findCase(slugOrId: string) {
-  const record = await findCaseRecord(slugOrId)
+  const record = await findCaseRecord(canonicalCaseSlug(slugOrId))
   if (!record) return null
-  const summary = (publishedCaseSummaries as Record<string, string>)[record.slug]
-  const isPhoneDefense = ['voicephishing-not-guilty', '보이스피싱-아르바이트에-속아-피의자가-된-의뢰인-혐의없음-불기소-결정-변호사-추천'].includes(record.slug)
-  const isAssaultDefense = record.slug === '쌍방폭행-사건-정당방위-인정-불송치-성공사례'
-  return withAssignedCaseImage({ ...record, ...(summary && !record.content ? {content:summary} : {}), ...((isPhoneDefense || isAssaultDefense) ? {representation_side:'defendant'} : {}), ...(record.slug==='voicephishing-not-guilty' ? {badge:'7건 불송치(혐의없음)',outcome_types:['불송치']} : {}), ...(isAssaultDefense ? {badge:'불송치(죄가안됨)'} : {}), ...(isPhoneDefense && record.slug!=='voicephishing-not-guilty' ? {badge:'불기소(증거불충분)',outcome_types:['불기소']} : {}) })
+  return withAssignedCaseImage(normalizeOriginalCase(record))
 }
 
 export async function generateStaticParams() {
@@ -97,28 +96,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const decodedSlug = decodeURIComponent(slug)
 
-  const practice = findPracticeCase(decodedSlug)
-  if (practice) {
-    const url = `${baseUrl}/cases/${practice.slug}`
-    return {
-      title: { absolute: brandedTitle(practice.title) },
-      description: `${practice.summary}. 결과: ${practice.result}. 법률사무소 로앤이 대응 사례.`,
-      keywords: [practice.category, `${practice.category} 변호사`],
-      twitter: { card: 'summary_large_image', title: brandedTitle(practice.title), description: practice.summary, images: [absoluteCaseImage(practiceCaseImage(practice).src)] },
-      alternates: { canonical: url },
-      openGraph: {
-        title: brandedTitle(practice.title),
-        description: practice.summary,
-        type: 'article',
-        url,
-        siteName: '법률사무소 로앤이',
-        locale: 'ko_KR',
-        images: [{ url: absoluteCaseImage(practiceCaseImage(practice).src), alt: practiceCaseImage(practice).alt }],
-      },
-    }
-  }
-
   const caseData = await findCase(decodedSlug)
+  const practice = findPracticeCase(decodedSlug)
+  if (!caseData && practice) return {title: brandedTitle(practice.category + ' 사건 대응 안내'), robots: {index:false, follow:true}}
 
   if (!caseData) {
     return { title: '사례를 찾을 수 없습니다', robots: { index: false, follow: false } }
@@ -166,11 +146,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const { slug } = await params
   const decodedSlug = decodeURIComponent(slug)
-
-  const practice = findPracticeCase(decodedSlug)
-  if (practice) return <><PracticeCaseDetail c={practice} /><CaseContextLinks slug={practice.slug} /></>
+  const canonicalSlug = canonicalCaseSlug(decodedSlug)
+  if (canonicalSlug !== decodedSlug) permanentRedirect('/cases/' + encodeURIComponent(canonicalSlug))
 
   const caseData = await findCase(decodedSlug)
+  const practice = findPracticeCase(decodedSlug)
+  if (!caseData && practice) { const area = caseAreaLink(practice); return <section className="max-w-3xl mx-auto px-5 py-20"><h1 className="text-3xl font-semibold text-[#1B3B2F]">{practice.category} 사건 대응 안내</h1><p className="mt-5 leading-relaxed">공개된 실제 수행 기록과 확인된 판례·법률 안내를 구분하여 제공합니다. 이 주소의 종전 참고 기록은 실제 사건 결과로 확인되지 않아 공개 사례 목록에서 제외했습니다.</p><div className="mt-8 flex flex-wrap gap-6"><Link className="underline" href={area.href}>{area.label}</Link><Link className="underline" href="/case-guides">공개 판례와 대응 가이드</Link><Link className="underline" href="/cases">실제 수행 사례</Link></div></section> }
+
+  if (!caseData) notFound()
+  if (caseData.slug && caseData.slug !== decodedSlug) permanentRedirect('/cases/' + encodeURIComponent(caseData.slug))
 
   const ldOffenses = caseData?.offense_types?.length
     ? caseData.offense_types.map((t: string) => ({ '@type': 'Thing', name: t }))
@@ -188,13 +172,15 @@ export default async function Page({ params }: Props) {
     image: caseData.image_url,
     ...(caseData.offense_types?.length ? { keywords: caseData.offense_types.join(', ') } : {}),
     author: ldAuthor,
+    articleSection: caseData.category,
+    ...(caseData.result_detail ? {abstract: caseData.result_detail} : {}),
     publisher: {
       '@type': 'Organization',
       name: '법률사무소 로앤이',
       url: baseUrl,
     },
     datePublished: caseData.created_at || undefined,
-    dateModified: caseData.updated_at || caseData.created_at || undefined,
+    dateModified: caseData.updated_at && caseData.updated_at > '2026-12-20' ? caseData.updated_at : (caseData.seo_title ? '2026-12-20' : caseData.created_at),
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': `${baseUrl}/cases/${caseData.slug || decodedSlug}`,
@@ -209,7 +195,7 @@ export default async function Page({ params }: Props) {
       {jsonLd && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
         />
       )}
       <CaseDetailContent slug={decodedSlug} initialCase={caseData} />

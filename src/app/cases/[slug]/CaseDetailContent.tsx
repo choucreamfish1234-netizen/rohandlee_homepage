@@ -7,14 +7,14 @@ import { motion } from 'framer-motion'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import Breadcrumb from '@/components/Breadcrumb'
-import { type SuccessCase, DEFAULT_CASES, CENTER_CATEGORY_OPTIONS } from '@/lib/cases'
+import { type SuccessCase, CENTER_CATEGORY_OPTIONS, caseCenterPath } from '@/lib/cases'
 
 export default function CaseDetailContent({ slug, initialCase }: { slug: string; initialCase?: SuccessCase | null }) {
   const [caseData, setCaseData] = useState<SuccessCase | null>(initialCase ?? null)
   const [loading, setLoading] = useState(!initialCase)
 
   useEffect(() => {
-    if (initialCase?.content) return
+    if (initialCase) return
 
     async function fetchCase() {
       try {
@@ -24,10 +24,7 @@ export default function CaseDetailContent({ slug, initialCase }: { slug: string;
           setCaseData(data.case)
         }
       } catch {
-        if (!initialCase) {
-          const fallback = DEFAULT_CASES.find(c => c.slug === slug)
-          if (fallback) setCaseData(fallback)
-        }
+        // No unverified fallback record.
       } finally {
         setLoading(false)
       }
@@ -92,9 +89,9 @@ export default function CaseDetailContent({ slug, initialCase }: { slug: string;
         {caseData.center_categories && caseData.center_categories.length > 0 && (
           <div className="flex flex-wrap gap-1.5 mb-5">
             {caseData.center_categories.map((cat: string) => {
-              const info = CENTER_CATEGORY_OPTIONS.find(o => o.value === cat)
+              const info = CENTER_CATEGORY_OPTIONS.find(o => o.value === caseCenterPath(cat))
               return info ? (
-                <Link key={cat} href={`/centers/${cat}`} className="text-[10px] font-medium px-2.5 py-1 bg-[#1B3B2F]/8 text-[#1B3B2F] rounded-full hover:bg-[#1B3B2F]/15 transition-colors">
+                <Link key={cat} href={info.href} className="text-[10px] font-medium px-2.5 py-1 bg-[#1B3B2F]/8 text-[#1B3B2F] rounded-full hover:bg-[#1B3B2F]/15 transition-colors">
                   {info.label}
                 </Link>
               ) : null
@@ -140,7 +137,7 @@ export default function CaseDetailContent({ slug, initialCase }: { slug: string;
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {caseData.offense_types && caseData.offense_types.length > 0 && (
                 <div>
-                  <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-2">범죄유형</p>
+                  <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-2">사건 유형</p>
                   <div className="flex flex-wrap gap-1.5">
                     {caseData.offense_types.map((s: string) => (
                       <span key={s} className="text-[10px] px-2 py-0.5 bg-[#1B3B2F] text-white rounded-full font-medium">{s}</span>
@@ -184,17 +181,19 @@ export default function CaseDetailContent({ slug, initialCase }: { slug: string;
           </div>
         )}
 
-        {/* GEO authority sentence */}
-        {caseData.representation_side === 'victim' && caseData.offense_types?.length && (
-          <p className="text-sm text-gray-500 mb-10 leading-relaxed">
-            법률사무소 로앤이는 이 사건에서 {caseData.offense_types.join('·')} 피해자를 대리하여
-            {caseData.services_provided?.length ? ` ${caseData.services_provided.slice(0, 3).join(', ')} 등의 업무를 수행했습니다.` : ' 법률적 조력을 수행했습니다.'}
-          </p>
+        {(caseData.challenge || caseData.strategy || caseData.result_detail) && (
+          <section aria-label="사건 핵심 정리" className="mb-12 border-y border-[#1B3B2F]/15 py-8 space-y-6">
+            <h2 className="text-2xl font-bold text-[#1B3B2F]">사건 핵심 정리</h2>
+            {caseData.challenge && <div><h3 className="font-semibold mb-2">주요 쟁점</h3><p className="leading-relaxed">{caseData.challenge}</p></div>}
+            {caseData.strategy && <div><h3 className="font-semibold mb-2">로앤이의 대응</h3><p className="leading-relaxed">{caseData.strategy}</p></div>}
+            {caseData.result_detail && <div><h3 className="font-semibold mb-2">실제 절차 결과</h3><p className="leading-relaxed">{caseData.result_detail}</p></div>}
+            <p className="text-xs text-gray-500">기존 공개 기록을 토대로 정리한 내용이며 개별 사건의 결과를 보장하지 않습니다.</p>
+          </section>
         )}
 
         {/* Markdown Content */}
         {hasContent ? (
-          <div className="case-content">
+          <div className="case-content"><h2 className="text-2xl font-bold text-[#1B3B2F] mb-6">기존 사건 기록</h2>
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
               components={{

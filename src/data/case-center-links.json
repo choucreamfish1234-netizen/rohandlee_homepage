@@ -2,7 +2,6 @@
   "centers": {
     "/administrative": "행정처분 법률상담 · 영업정지·면허·징계 대응",
     "/business": "기업법무 센터 · 월정액 법률자문·계약검토",
-    "/centers/asset-recovery": "재산회복 전담센터",
     "/centers/corporate": "기업법무 · 개인정보보호센터",
     "/centers/damages": "손해배상 전담센터",
     "/centers/divorce": "이혼 · 가사 전담센터",
@@ -87,44 +86,47 @@
       "/business/compliance"
     ],
     "동종영업금지-같은-건물에-들어온-동종-학원-결국-스스로-퇴거했습니다": [
-      "/business",
-      "/centers/real-estate",
+      "/civil/real-estate",
       "/civil/contract",
       "/civil",
-      "/civil/real-estate",
-      "/real-estate"
+      "/real-estate",
+      "/business",
+      "/business/contract",
+      "/centers/real-estate"
     ],
     "산재-사고-cctv-영상을-안전교육-자료로-돌려본-상사-개인정보보호법-위반-구약식-처분-변호사": [
-      "/business",
       "/centers/corporate",
       "/centers/damages",
-      "/civil/damages"
+      "/civil/damages",
+      "/civil",
+      "/centers"
     ],
     "jeonse-full-recovery": [
-      "/centers/asset-recovery",
       "/centers/real-estate",
-      "/civil",
-      "/civil/loan-deposit",
+      "/centers",
       "/civil/real-estate",
-      "/real-estate"
+      "/civil/loan-deposit",
+      "/civil",
+      "/real-estate",
+      "/collection/process",
+      "/collection"
     ],
     "b2b-receivable-120m": [
-      "/centers/asset-recovery",
       "/collection/b2b",
       "/collection",
       "/collection/process"
     ],
     "recovery-investment-fraud-80m": [
-      "/centers/asset-recovery",
       "/centers/financial-fraud",
       "/collection/fraud-recovery",
       "/collection"
     ],
     "특수강제추행특수상해-피해자-사건-형사조정-합의금-1000만원과-검찰-송치를-함께-받아낸-변호사": [
-      "/centers/damages",
       "/centers/physical-crime",
       "/centers/sexual-crime",
+      "/centers/damages",
       "/civil/damages",
+      "/civil",
       "/centers"
     ],
     "alimony-detention-order": [
@@ -156,23 +158,27 @@
       "/collection/fraud-recovery"
     ],
     "stalking-imprisonment": [
-      "/centers/physical-crime"
+      "/centers/physical-crime",
+      "/centers"
     ],
     "접근금지-가처분-신청서를-넣자-스토킹이-멈췄습니다": [
       "/centers/physical-crime",
       "/centers"
     ],
     "school-violence-cross-report-response": [
-      "/centers/school-violence"
+      "/centers/school-violence",
+      "/centers"
     ],
     "sexual-crime-8years": [
-      "/centers/sexual-crime"
+      "/centers/sexual-crime",
+      "/centers"
     ],
     "digital-sex-crime-deletion": [
       "/centers/sexual-crime"
     ],
     "가해자에게-합의서를-써준-상황-합의서-철회하고-처벌된-사": [
-      "/centers/sexual-crime"
+      "/centers/sexual-crime",
+      "/centers"
     ],
     "construction-interior-40m": [
       "/civil/construction",
@@ -199,10 +205,11 @@
       "/collection/personal-loan"
     ],
     "건설회사-퇴직금-미지급-소송-근로자-5명-퇴직금-70085684원-전액-인용-판결": [
-      "/civil",
       "/civil/labor",
+      "/civil",
+      "/labor",
       "/collection/wage",
-      "/labor"
+      "/collection"
     ],
     "wage-8-months-full": [
       "/civil/labor",
@@ -267,7 +274,8 @@
       "/defense/assault"
     ],
     "쌍방폭행-사건-정당방위-인정-불송치-성공사례": [
-      "/defense/assault"
+      "/defense/assault",
+      "/defense"
     ],
     "corporate-breach-business-judgment": [
       "/defense/corporate"
@@ -356,18 +364,19 @@
     ],
     "voicephishing-not-guilty": [
       "/defense/voice-phishing",
-      "/voice-phishing/cash-delivery",
+      "/defense",
       "/voice-phishing",
-      "/voice-phishing/investigation",
-      "/voice-phishing/job-scam"
+      "/voice-phishing/cash-delivery",
+      "/voice-phishing/investigation"
     ],
     "보이스피싱-아르바이트에-속아-피의자가-된-의뢰인-혐의없음-불기소-결정-변호사-추천": [
       "/defense/voice-phishing",
-      "/voice-phishing/account-access",
-      "/voice-phishing/account-freeze",
+      "/defense",
       "/voice-phishing",
+      "/voice-phishing/job-scam",
       "/voice-phishing/investigation",
-      "/voice-phishing/job-scam"
+      "/voice-phishing/account-access",
+      "/voice-phishing/account-freeze"
     ],
     "voicephishing-account-rental-fine": [
       "/defense/voice-phishing",

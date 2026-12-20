@@ -1,19 +1,16 @@
 'use client'
 
-import { withAssignedCaseImage } from '@/lib/case-image'
 import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { useAdmin } from '@/components/AdminMode'
-import { type SuccessCase, DEFAULT_CASES, getRandomCaseImage } from '@/lib/cases'
+import { type SuccessCase, getRandomCaseImage } from '@/lib/cases'
 
-const categories = ['전체', '성범죄', '재산범죄', '스토킹', '보이스피싱', '전세사기', '학교폭력']
-
-export default function CasesList() {
+export default function CasesList({initialCases = []}: {initialCases?: SuccessCase[]}) {
   const { isEditMode } = useAdmin()
   const reducedMotion = useReducedMotion()
-  const [cases, setCases] = useState<SuccessCase[]>(DEFAULT_CASES.map(withAssignedCaseImage))
+  const [cases, setCases] = useState<SuccessCase[]>(initialCases)
   const [dbReady, setDbReady] = useState(false)
   const [activeCategory, setActiveCategory] = useState('전체')
   const [imagePopupId, setImagePopupId] = useState<number | null>(null)
@@ -30,10 +27,10 @@ export default function CasesList() {
     try {
       const res = await fetch('/api/cases')
       const data = await res.json()
-      setCases(data.cases)
+      if (data.source === 'database') setCases((data.cases || []).filter((c: SuccessCase) => c.published))
       setDbReady(data.source === 'database')
     } catch {
-      setCases(DEFAULT_CASES.map(withAssignedCaseImage))
+      setCases(initialCases)
     }
   }
 
@@ -131,6 +128,7 @@ export default function CasesList() {
     }
   }
 
+  const categories = ['전체', ...Array.from(new Set(cases.map(c => c.category)))]
   const filteredCases = activeCategory === '전체'
     ? cases
     : cases.filter(c => c.category === activeCategory)
@@ -156,6 +154,7 @@ export default function CasesList() {
           </div>
         )}
 
+        <h2 className="text-2xl sm:text-3xl font-serif font-semibold text-[#1B3B2F] mb-4">로앤이 실제 수행 사례</h2><p className="text-sm text-gray-600 mb-8">기존 공개 기록의 결과와 담당 분야를 확인할 수 있습니다.</p>
         {/* Category filter */}
         <div className="archive-filters flex flex-wrap justify-center gap-2 mb-10 sm:mb-16">
           {categories.map((cat) => (
@@ -282,9 +281,9 @@ export default function CasesList() {
                         className="text-lg font-bold text-black leading-snug mb-4"
                       />
                     ) : (
-                      <h2 className="text-lg font-bold text-black leading-snug group-hover:text-accent transition-colors duration-300 mb-4">
+                      <h3 className="text-lg font-bold text-black leading-snug group-hover:text-accent transition-colors duration-300 mb-4">
                         {c.title}
-                      </h2>
+                      </h3>
                     )}
 
                     {canEdit ? (

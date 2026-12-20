@@ -6,9 +6,9 @@ import Link from 'next/link'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import Image from 'next/image'
-import { type SuccessCase, CASE_IMAGE_POOLS, getRandomCaseImage, PRACTICE_AREAS, OFFENSE_TYPE_OPTIONS, PROCEDURE_STAGE_OPTIONS, SERVICE_OPTIONS, OUTCOME_OPTIONS, CENTER_CATEGORY_OPTIONS } from '@/lib/cases'
+import { type SuccessCase, CASE_IMAGE_POOLS, getRandomCaseImage, PRACTICE_AREAS, OFFENSE_TYPE_OPTIONS, PROCEDURE_STAGE_OPTIONS, SERVICE_OPTIONS, OUTCOME_OPTIONS, CENTER_CATEGORY_OPTIONS, caseCenterPath } from '@/lib/cases'
 
-const CATEGORIES = ['성범죄', '보이스피싱', '전세사기', '스토킹', '재산범죄', '학교폭력', '일반']
+const CATEGORIES = ['성범죄', '보이스피싱', '전세사기', '스토킹', '재산범죄', '금융사기', '폭행·상해', '성범죄·상해', '부동산·상가', '개인정보보호', '노동·퇴직금', '학교폭력', '일반']
 
 const BADGE_PRESETS: Record<string, { badge_color: string; tag_color: string }> = {
   '성범죄': { badge_color: 'bg-red-50 text-red-700 border-red-200', tag_color: 'bg-red-50 text-red-600' },
@@ -145,7 +145,7 @@ function AdminCasesPage() {
         setResultDetail(found.result_detail || '')
         setLawyerIds(found.lawyer_ids || [])
         setAnonymizationReviewed(found.anonymization_reviewed || false)
-        setCenterCategories(found.center_categories || [])
+        setCenterCategories((found.center_categories || []).map(caseCenterPath))
         setMode('edit')
       }
     } catch {
@@ -190,6 +190,8 @@ function AdminCasesPage() {
       tag: tag.trim() || category,
       category,
       summary: summary.trim(),
+      seo_title: title.trim(),
+      seo_description: summary.trim(),
       content: content.trim() || null,
       badge: badge.trim(),
       badge_color: badgeColor,
