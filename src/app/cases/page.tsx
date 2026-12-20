@@ -94,6 +94,7 @@ export default async function Page({ searchParams }: Props) {
       </section>
 
       {!active && <CasesList />}
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-12 border-t border-[#1B3B2F]/15"><h2 className="text-2xl font-serif font-semibold text-[#1B3B2F]">공개 판례와 사건 대응 가이드</h2><p className="mt-3 text-sm leading-relaxed">공식 판례 분석과 일반 법률 안내는 실제 수임 사례와 구분하여 제공합니다.</p><Link className="mt-4 inline-block font-semibold underline underline-offset-4 text-[#1B3B2F]" href="/case-guides">판례·사건 대응 가이드 전체 보기 ↗</Link></section>
 
       <ConsultationCTA text="비슷한 상황이시라면, 초기 대응이 결과를 바꿉니다." />
     </>

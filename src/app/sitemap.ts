@@ -1,3 +1,4 @@
+import { caseGuides, CASE_GUIDE_DATE, guideHref } from '@/lib/case-guides'
 import { detentionGuides, GUIDE_DATE } from '@/lib/detention-guides'
 import { publishedGuides } from '@/lib/editorial-guides'
 import renewalRoutes from '@/data/renewal-routes.json'
@@ -107,6 +108,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]
 
   const dynamicPages: MetadataRoute.Sitemap = [
+    { url: baseUrl + '/case-guides', lastModified: CASE_GUIDE_DATE, changeFrequency: 'monthly', priority: 0.8 },
+    ...caseGuides.map(g => ({ url: baseUrl + guideHref(g), lastModified: CASE_GUIDE_DATE, changeFrequency: 'monthly' as const, priority: 0.7 })),
     { url: `${baseUrl}/blog/detention-family-guides`, lastModified: GUIDE_DATE, changeFrequency: 'monthly', priority: 0.8 },
     ...detentionGuides.map(g => ({ url: `${baseUrl}/blog/${g.slug}`, lastModified: GUIDE_DATE, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...publishedGuides().map(g => ({ url: `${baseUrl}/blog/${g.slug}`, lastModified: g.publishedAt, changeFrequency: 'monthly' as const, priority: 0.7 })),
@@ -159,12 +162,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ja: `${baseUrl}/ja/foreign-victim`,
     'x-default': `${baseUrl}/centers/foreign-victim`,
   }
+  const updatedCaseCenters = new Set(["/centers","/administrative","/business","/centers/asset-recovery","/centers/corporate","/centers/damages","/centers/divorce","/centers/financial-fraud","/centers/foreign-victim","/centers/lgbtq-crime","/centers/physical-crime","/centers/real-estate","/centers/school-violence","/centers/sexual-crime","/civil/construction","/civil/contract","/civil/damages","/civil/divorce","/civil","/civil/inheritance","/civil/labor","/civil/loan-deposit","/civil/parenting","/civil/real-estate","/collection/alimony","/collection/construction","/collection/crypto-recovery","/collection/fraud-recovery","/collection/personal-loan","/collection/process","/collection/wage","/crypto/defi","/crypto/exchange-dispute","/crypto/ico-compliance","/crypto/listing","/crypto/seizure","/crypto/tax","/defense/assault","/defense/gambling","/defense/voice-phishing","/family","/inheritance","/labor","/real-estate","/voice-phishing/account-access","/voice-phishing/account-freeze","/voice-phishing/cash-delivery","/voice-phishing","/voice-phishing/investigation","/voice-phishing/job-scam"])
   const renewalPages: MetadataRoute.Sitemap = renewalRoutes.map(({ source }) => {
     const url = baseUrl + (source === '/' ? '' : source)
     const isForeignVictimHub = Object.values(foreignVictimLanguages).includes(url)
     return {
       url,
-      lastModified: isForeignVictimHub ? '2026-10-27' : '2026-10-14',
+      lastModified: updatedCaseCenters.has(source) ? CASE_GUIDE_DATE : isForeignVictimHub ? '2026-10-27' : '2026-10-14',
       changeFrequency: 'monthly',
       priority: source === '/' ? 1 : 0.8,
       ...(isForeignVictimHub ? { alternates: { languages: foreignVictimLanguages } } : {}),

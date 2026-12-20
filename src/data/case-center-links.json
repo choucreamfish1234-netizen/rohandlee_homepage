@@ -1,0 +1,404 @@
+{
+  "centers": {
+    "/administrative": "행정처분 법률상담 · 영업정지·면허·징계 대응",
+    "/business": "기업법무 센터 · 월정액 법률자문·계약검토",
+    "/centers/asset-recovery": "재산회복 전담센터",
+    "/centers/corporate": "기업법무 · 개인정보보호센터",
+    "/centers/damages": "손해배상 전담센터",
+    "/centers/divorce": "이혼 · 가사 전담센터",
+    "/centers/financial-fraud": "금융사기 피해자 전담센터",
+    "/centers/foreign-victim": "외국인 범죄피해 지원센터",
+    "/centers": "범죄 피해자 전문 변호사",
+    "/centers/lgbtq-crime": "성소수자 범죄피해 지원센터",
+    "/centers/physical-crime": "신체범죄 피해 전담센터",
+    "/centers/real-estate": "부동산 피해 전담센터",
+    "/centers/school-violence": "학교폭력 전문센터",
+    "/centers/sexual-crime": "성범죄 피해자 전담센터",
+    "/civil/construction": "공사·하자 분쟁 변호사 상담 · 추가 공사비·정산",
+    "/civil/contract": "계약 분쟁·대금 반환 변호사 상담",
+    "/civil/damages": "손해배상 변호사 상담 · 책임·인과관계·손해액",
+    "/civil/divorce": "이혼·재산분할 변호사 상담 · 협의·소송 쟁점",
+    "/civil": "민사·가사 변호사 상담 · 손해배상·이혼·상속",
+    "/civil/inheritance": "상속·유류분 변호사 상담 · 재산·증여·유언 검토",
+    "/civil/labor": "노동·임금 분쟁 변호사 상담 · 근로관계·급여 검토",
+    "/civil/loan-deposit": "대여금·보증금 반환 분쟁 변호사 상담",
+    "/civil/parenting": "양육권·양육비·면접교섭 변호사 상담",
+    "/civil/real-estate": "부동산·임대차·명도 분쟁 변호사 상담",
+    "/collection/alimony": "미지급 양육비 회수 · 이행 관련 법률상담",
+    "/collection/b2b": "기업 미수금 회수 · 납품·용역대금 채권추심",
+    "/collection/construction": "공사대금 회수 · 미지급 대금 채권추심",
+    "/collection/crypto-recovery": "가상자산 채권추심 · 코인 관련 채권 회수",
+    "/collection/fraud-recovery": "사기 피해금 환수 · 채권 회수 법률상담",
+    "/collection": "채권추심 변호사 · 통장압류·지급명령 비용 안내",
+    "/collection/personal-loan": "개인 대여금 회수 · 빌려준 돈 반환 상담",
+    "/collection/process": "가압류·강제집행 · 채권 회수 절차 상담",
+    "/collection/wage": "미지급 임금·퇴직금 회수 변호사 상담",
+    "/crypto/defi": "DeFi·NFT·DAO 법률자문 · 권리·계약 검토",
+    "/crypto/exchange-dispute": "가상자산 거래소 분쟁 · 계정·출금 법률상담",
+    "/crypto/fraud-defense": "코인 사기 혐의 변호사 상담 · 프로젝트·자금 검토",
+    "/crypto/ico-compliance": "ICO·토큰 발행 법률자문 · 규제 쟁점 검토",
+    "/crypto": "가상자산·코인 법률상담 · 자문·분쟁·수사 대응",
+    "/crypto/listing": "코인 상장 법률자문 · 프로젝트·제출 자료 검토",
+    "/crypto/seizure": "가상자산 압류·가압류 법률상담",
+    "/crypto/tax": "가상자산 과세 법률 쟁점 · 거래 자료 검토",
+    "/defense/assault": "폭행·상해 변호사",
+    "/defense/corporate": "기업 형사 변호사",
+    "/defense/defamation": "명예훼손·모욕 고소당했을 때",
+    "/defense/drugs": "마약 변호사",
+    "/defense/dui": "음주운전 변호사",
+    "/defense/fraud": "사기·횡령·배임 변호사",
+    "/defense/gambling": "도박 혐의 변호사",
+    "/defense": "형사변호사 상담",
+    "/defense/medical": "의료사고 형사 변호사",
+    "/defense/sexual-offense": "성범죄 혐의 변호사",
+    "/defense/traffic": "교통사고 형사 변호사",
+    "/defense/voice-phishing": "보이스피싱 연루 혐의 변호사",
+    "/defense/warrant": "구속영장 실질심사 변호사",
+    "/family": "이혼 법률상담 · 재산분할·위자료 안내",
+    "/": "법률사무소 로앤이",
+    "/inheritance": "상속 분쟁 법률상담 · 증여·유언·유류분 안내",
+    "/labor": "노동 분쟁 법률상담 · 임금·퇴직금 안내",
+    "/real-estate": "부동산 법률상담 · 보증금·임대차·명도 안내",
+    "/voice-phishing/account-access": "보이스피싱 계좌·체크카드 제공 혐의 상담",
+    "/voice-phishing/account-freeze": "보이스피싱 계좌 지급정지 · 명의인 대응 상담",
+    "/voice-phishing/cash-delivery": "보이스피싱 현금 수거책·전달책 변호사 상담",
+    "/voice-phishing": "보이스피싱 변호사 상담 · 수거책·계좌 제공 대응",
+    "/voice-phishing/investigation": "보이스피싱 경찰조사·구속영장·재판 대응",
+    "/voice-phishing/job-scam": "보이스피싱 아르바이트 연루 · 구인광고 수사 대응",
+    "/en/foreign-victim": "Support for foreign victims of crime in Korea",
+    "/zh/foreign-victim": "在韩外国人犯罪受害者支援中心",
+    "/vi/foreign-victim": "Hỗ trợ người nước ngoài là nạn nhân tội phạm tại Hàn Quốc",
+    "/fr/foreign-victim": "Accompagnement des victimes étrangères en Corée",
+    "/ja/foreign-victim": "韓国で犯罪被害に遭った外国人の方へ",
+    "/business/contract": "계약서 검토·작성",
+    "/business/compliance": "컴플라이언스",
+    "/business/startup": "스타트업 자문"
+  },
+  "cases": {
+    "startup-series-a-antidilution": [
+      "/business",
+      "/centers/corporate",
+      "/business/contract",
+      "/business/startup"
+    ],
+    "compliance-privacy-breach-penalty": [
+      "/business",
+      "/centers/corporate",
+      "/business/compliance"
+    ],
+    "동종영업금지-같은-건물에-들어온-동종-학원-결국-스스로-퇴거했습니다": [
+      "/business",
+      "/centers/real-estate",
+      "/civil/contract",
+      "/civil",
+      "/civil/real-estate",
+      "/real-estate"
+    ],
+    "산재-사고-cctv-영상을-안전교육-자료로-돌려본-상사-개인정보보호법-위반-구약식-처분-변호사": [
+      "/business",
+      "/centers/corporate",
+      "/centers/damages",
+      "/civil/damages"
+    ],
+    "jeonse-full-recovery": [
+      "/centers/asset-recovery",
+      "/centers/real-estate",
+      "/civil",
+      "/civil/loan-deposit",
+      "/civil/real-estate",
+      "/real-estate"
+    ],
+    "b2b-receivable-120m": [
+      "/centers/asset-recovery",
+      "/collection/b2b",
+      "/collection",
+      "/collection/process"
+    ],
+    "recovery-investment-fraud-80m": [
+      "/centers/asset-recovery",
+      "/centers/financial-fraud",
+      "/collection/fraud-recovery",
+      "/collection"
+    ],
+    "특수강제추행특수상해-피해자-사건-형사조정-합의금-1000만원과-검찰-송치를-함께-받아낸-변호사": [
+      "/centers/damages",
+      "/centers/physical-crime",
+      "/centers/sexual-crime",
+      "/civil/damages",
+      "/centers"
+    ],
+    "alimony-detention-order": [
+      "/centers/divorce",
+      "/civil/divorce",
+      "/civil/parenting",
+      "/collection/alimony",
+      "/family"
+    ],
+    "alimony-salary-garnishment": [
+      "/centers/divorce",
+      "/civil/divorce",
+      "/civil/parenting",
+      "/collection/alimony",
+      "/family"
+    ],
+    "crypto-fraud-50m-seizure": [
+      "/centers/financial-fraud",
+      "/collection/crypto-recovery",
+      "/collection",
+      "/crypto/seizure"
+    ],
+    "게임-아이템-사기-2750만-원-가해자-구속시킨-성공사례": [
+      "/centers/financial-fraud",
+      "/centers"
+    ],
+    "recovery-used-car-full": [
+      "/centers/financial-fraud",
+      "/collection/fraud-recovery"
+    ],
+    "stalking-imprisonment": [
+      "/centers/physical-crime"
+    ],
+    "접근금지-가처분-신청서를-넣자-스토킹이-멈췄습니다": [
+      "/centers/physical-crime",
+      "/centers"
+    ],
+    "school-violence-cross-report-response": [
+      "/centers/school-violence"
+    ],
+    "sexual-crime-8years": [
+      "/centers/sexual-crime"
+    ],
+    "digital-sex-crime-deletion": [
+      "/centers/sexual-crime"
+    ],
+    "가해자에게-합의서를-써준-상황-합의서-철회하고-처벌된-사": [
+      "/centers/sexual-crime"
+    ],
+    "construction-interior-40m": [
+      "/civil/construction",
+      "/collection/construction"
+    ],
+    "construction-subcontract-direct-payment": [
+      "/civil/construction",
+      "/collection/construction"
+    ],
+    "b2b-overseas-arbitration": [
+      "/civil/contract",
+      "/collection/b2b",
+      "/business/contract"
+    ],
+    "startup-cofounder-exit": [
+      "/civil/contract",
+      "/business/contract",
+      "/business/startup"
+    ],
+    "loan-no-iou-30m": [
+      "/civil",
+      "/civil/loan-deposit",
+      "/collection",
+      "/collection/personal-loan"
+    ],
+    "건설회사-퇴직금-미지급-소송-근로자-5명-퇴직금-70085684원-전액-인용-판결": [
+      "/civil",
+      "/civil/labor",
+      "/collection/wage",
+      "/labor"
+    ],
+    "wage-8-months-full": [
+      "/civil/labor",
+      "/collection/wage",
+      "/labor"
+    ],
+    "wage-freelancer-worker-status": [
+      "/civil/labor",
+      "/collection/wage",
+      "/labor"
+    ],
+    "loan-hidden-assets-50m": [
+      "/civil/loan-deposit",
+      "/collection/personal-loan",
+      "/collection/process"
+    ],
+    "b2b-subcontract-direct-payment": [
+      "/collection/b2b"
+    ],
+    "crypto-p2p-wallet-trace": [
+      "/collection/crypto-recovery",
+      "/crypto/seizure"
+    ],
+    "crypto-nft-rugpull-no-intent": [
+      "/crypto/defi",
+      "/crypto/fraud-defense"
+    ],
+    "crypto-withdrawal-freeze-injunction": [
+      "/crypto/exchange-dispute",
+      "/crypto"
+    ],
+    "crypto-account-suspension-restored": [
+      "/crypto/exchange-dispute"
+    ],
+    "crypto-token-fund-raising-no-charge": [
+      "/crypto/fraud-defense",
+      "/crypto/ico-compliance",
+      "/crypto"
+    ],
+    "crypto-otc-normal-trade": [
+      "/crypto/fraud-defense"
+    ],
+    "crypto-listing-b-security-issue": [
+      "/crypto/ico-compliance",
+      "/crypto/listing"
+    ],
+    "crypto-listing-a-token": [
+      "/crypto",
+      "/crypto/listing"
+    ],
+    "crypto-listing-overseas-entry": [
+      "/crypto/listing",
+      "/business/compliance"
+    ],
+    "assault-self-defense-acquittal": [
+      "/defense/assault"
+    ],
+    "assault-dating-cctv-no-charge": [
+      "/defense/assault"
+    ],
+    "assault-child-discipline-fine": [
+      "/defense/assault"
+    ],
+    "쌍방폭행-사건-정당방위-인정-불송치-성공사례": [
+      "/defense/assault"
+    ],
+    "corporate-breach-business-judgment": [
+      "/defense/corporate"
+    ],
+    "corporate-trade-secret-partial": [
+      "/defense/corporate"
+    ],
+    "corporate-subcontract-suspended-indictment": [
+      "/defense/corporate"
+    ],
+    "defamation-public-interest-acquittal": [
+      "/defense/defamation"
+    ],
+    "defamation-workplace-insult-no-publicity": [
+      "/defense/defamation"
+    ],
+    "defamation-consumer-review-opinion": [
+      "/defense/defamation"
+    ],
+    "drugs-cannabis-first-offense": [
+      "/defense/drugs",
+      "/defense"
+    ],
+    "drugs-hair-test-dispute": [
+      "/defense/drugs"
+    ],
+    "drugs-medical-professional": [
+      "/defense/drugs"
+    ],
+    "dui-008-fine-reduction": [
+      "/defense/dui",
+      "/defense"
+    ],
+    "dui-repeat-probation": [
+      "/defense/dui"
+    ],
+    "dui-hit-and-run-partial": [
+      "/defense/dui"
+    ],
+    "fraud-investment-civil-dispute": [
+      "/defense/fraud"
+    ],
+    "fraud-corporate-card-embezzlement": [
+      "/defense/fraud"
+    ],
+    "fraud-secondhand-delivery-delay": [
+      "/defense/fraud"
+    ],
+    "fraud-account-transfer-aiding": [
+      "/defense/fraud"
+    ],
+    "gambling-sports-first-offense": [
+      "/defense/gambling"
+    ],
+    "gambling-telegram-participation": [
+      "/defense/gambling"
+    ],
+    "sexual-offense-false-accusation": [
+      "/defense",
+      "/defense/sexual-offense"
+    ],
+    "traffic-intersection-suspended-indictment": [
+      "/defense",
+      "/defense/traffic"
+    ],
+    "medical-surgery-negligence-fine": [
+      "/defense/medical"
+    ],
+    "medical-unlicensed-procedure-cleared": [
+      "/defense/medical"
+    ],
+    "medical-license-suspension-reduced": [
+      "/defense/medical"
+    ],
+    "sexual-offense-workplace-harassment": [
+      "/defense/sexual-offense"
+    ],
+    "sexual-offense-digital-allegation": [
+      "/defense/sexual-offense"
+    ],
+    "traffic-unlicensed-sentence-reduction": [
+      "/defense/traffic"
+    ],
+    "traffic-hit-and-run-no-charge": [
+      "/defense/traffic"
+    ],
+    "voicephishing-not-guilty": [
+      "/defense/voice-phishing",
+      "/voice-phishing/cash-delivery",
+      "/voice-phishing",
+      "/voice-phishing/investigation",
+      "/voice-phishing/job-scam"
+    ],
+    "보이스피싱-아르바이트에-속아-피의자가-된-의뢰인-혐의없음-불기소-결정-변호사-추천": [
+      "/defense/voice-phishing",
+      "/voice-phishing/account-access",
+      "/voice-phishing/account-freeze",
+      "/voice-phishing",
+      "/voice-phishing/investigation",
+      "/voice-phishing/job-scam"
+    ],
+    "voicephishing-account-rental-fine": [
+      "/defense/voice-phishing",
+      "/voice-phishing/account-access",
+      "/voice-phishing"
+    ],
+    "voicephishing-company-account-cleared": [
+      "/defense/voice-phishing",
+      "/voice-phishing/account-access",
+      "/voice-phishing/account-freeze",
+      "/voice-phishing"
+    ],
+    "warrant-fraud-dismissed": [
+      "/defense/warrant"
+    ],
+    "warrant-drugs-bail": [
+      "/defense/warrant"
+    ],
+    "warrant-emergency-arrest-release": [
+      "/defense/warrant"
+    ],
+    "voicephishing-courier-no-intent": [
+      "/voice-phishing/cash-delivery",
+      "/voice-phishing"
+    ],
+    "startup-saas-terms": [
+      "/business/contract",
+      "/business/startup"
+    ],
+    "compliance-subcontract-ftc": [
+      "/business/compliance"
+    ]
+  }
+}

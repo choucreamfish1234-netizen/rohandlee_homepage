@@ -177,7 +177,7 @@ export default function CaseDetailContent({ slug, initialCase }: { slug: string;
               {caseData.lawyer_ids && caseData.lawyer_ids.length > 0 && (
                 <div>
                   <p className="text-[10px] text-gray-400 uppercase tracking-wider mb-2">담당 변호사</p>
-                  <p className="text-sm font-medium text-black">{caseData.lawyer_ids.join(', ')}</p>
+                  <p className="text-sm font-medium text-black">{caseData.lawyer_ids.map((name,i) => <span key={name}>{i>0?', ':''}{name==='이유림'||name==='노채은'?<Link className="underline underline-offset-2" href={name==='이유림'?'/lawyers/lee-yurim':'/lawyers/roh-chaeeun'}>{name}</Link>:name}</span>)}</p>
                 </div>
               )}
             </div>

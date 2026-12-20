@@ -1,3 +1,5 @@
+import publishedCaseSummaries from '@/data/published-case-summaries.json'
+import CaseContextLinks from '@/components/practice/CaseContextLinks'
 import { brandedTitle } from '@/lib/page-metadata'
 import { withAssignedCaseImage } from '@/lib/case-image'
 import { absoluteCaseImage } from '@/lib/case-image'
@@ -46,7 +48,11 @@ async function findCaseRecord(slugOrId: string) {
 
 async function findCase(slugOrId: string) {
   const record = await findCaseRecord(slugOrId)
-  return record ? withAssignedCaseImage(record) : null
+  if (!record) return null
+  const summary = (publishedCaseSummaries as Record<string, string>)[record.slug]
+  const isPhoneDefense = ['voicephishing-not-guilty', '보이스피싱-아르바이트에-속아-피의자가-된-의뢰인-혐의없음-불기소-결정-변호사-추천'].includes(record.slug)
+  const isAssaultDefense = record.slug === '쌍방폭행-사건-정당방위-인정-불송치-성공사례'
+  return withAssignedCaseImage({ ...record, ...(summary && !record.content ? {content:summary} : {}), ...((isPhoneDefense || isAssaultDefense) ? {representation_side:'defendant'} : {}), ...(record.slug==='voicephishing-not-guilty' ? {badge:'7건 불송치(혐의없음)',outcome_types:['불송치']} : {}), ...(isAssaultDefense ? {badge:'불송치(죄가안됨)'} : {}), ...(isPhoneDefense && record.slug!=='voicephishing-not-guilty' ? {badge:'불기소(증거불충분)',outcome_types:['불기소']} : {}) })
 }
 
 export async function generateStaticParams() {
@@ -162,7 +168,7 @@ export default async function Page({ params }: Props) {
   const decodedSlug = decodeURIComponent(slug)
 
   const practice = findPracticeCase(decodedSlug)
-  if (practice) return <PracticeCaseDetail c={practice} />
+  if (practice) return <><PracticeCaseDetail c={practice} /><CaseContextLinks slug={practice.slug} /></>
 
   const caseData = await findCase(decodedSlug)
 
@@ -170,7 +176,7 @@ export default async function Page({ params }: Props) {
     ? caseData.offense_types.map((t: string) => ({ '@type': 'Thing', name: t }))
     : undefined
   const ldAuthor = caseData?.lawyer_ids?.length
-    ? caseData.lawyer_ids.map((name: string) => ({ '@type': 'Person', name, worksFor: { '@type': 'LegalService', name: '법률사무소 로앤이' } }))
+    ? caseData.lawyer_ids.map((name: string) => ({ '@type': 'Person', name, ...(name === '이유림' ? {url: `${baseUrl}/lawyers/lee-yurim`} : name === '노채은' ? {url: `${baseUrl}/lawyers/roh-chaeeun`} : {}), worksFor: { '@type': 'LegalService', name: '법률사무소 로앤이' } }))
     : { '@type': 'Organization', name: '법률사무소 로앤이' }
   const ldDesc = caseData?.seo_description || caseData?.summary || ''
 
@@ -207,6 +213,7 @@ export default async function Page({ params }: Props) {
         />
       )}
       <CaseDetailContent slug={decodedSlug} initialCase={caseData} />
+      {caseData && <CaseContextLinks slug={caseData.slug || decodedSlug} />}
     </>
   )
 }

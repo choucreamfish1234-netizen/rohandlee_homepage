@@ -757,6 +757,13 @@ export function findPracticeCase(slug: string) {
 }
 
 export function casesForPage(area: CaseArea, page?: string) {
+  if (area === 'business' && page === 'contract') {
+    const related = new Set(['startup-series-a-antidilution','startup-cofounder-exit','startup-saas-terms','b2b-overseas-arbitration'])
+    return practiceCases.filter(c => related.has(c.slug))
+  }
+  if (area === 'business' && page === 'compliance') {
+    return practiceCases.filter(c => (c.area === area && c.page === page) || c.slug === 'crypto-listing-overseas-entry')
+  }
   return practiceCases.filter((c) => c.area === area && (!page || c.page === page))
 }
 

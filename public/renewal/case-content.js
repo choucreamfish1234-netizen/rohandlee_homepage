@@ -4,12 +4,13 @@
 (()=>{
  document.querySelectorAll('.case-section:not(.case-archive) .case-grid').forEach((belt,index)=>{
   if(belt.querySelectorAll('.case-card').length<2)return;
+  const guide=belt.closest('[data-case-collection="guides"]')!==null;
   belt.id ||= 'case-belt-'+index;
-  belt.tabIndex=0;belt.setAttribute('role','region');belt.setAttribute('aria-label','성공사례 가로 목록');
+  belt.tabIndex=0;belt.setAttribute('role','region');belt.setAttribute('aria-label',guide?'판례·대응 가이드 가로 목록':'사건 기록 가로 목록');
   const controls=document.createElement('div');controls.className='case-belt-controls';
-  const hint=document.createElement('span');hint.textContent='옆으로 넘겨 더 많은 사례 보기';controls.append(hint);
+  const hint=document.createElement('span');hint.textContent=guide?'옆으로 넘겨 더 많은 가이드 보기':'옆으로 넘겨 더 많은 사례 보기';controls.append(hint);
   const prev=document.createElement('button'),next=document.createElement('button');
-  for(const [button,label,text] of [[prev,'이전 성공사례','←'],[next,'다음 성공사례','→']]){
+  for(const [button,label,text] of [[prev,guide?'이전 가이드':'이전 사건 기록','←'],[next,guide?'다음 가이드':'다음 사건 기록','→']]){
    button.type='button';button.setAttribute('aria-label',label);button.setAttribute('aria-controls',belt.id);button.textContent=text;controls.append(button);
   }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
