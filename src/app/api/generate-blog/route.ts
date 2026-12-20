@@ -4,9 +4,11 @@ import { supabaseAdmin } from '@/lib/supabase-admin'
 import { getAuthorByCategory } from '@/lib/geo-prompt'
 import { requireAdmin } from '@/lib/admin-auth'
 import { stripEmphasis } from '@/lib/strip-emphasis'
+import { BLOG_TOPIC_SUBCATEGORIES, BLOG_CENTER_CATEGORIES } from '@/data/blog-center-categories'
+import { blogEditorialPrompt, editorialCheck, appendOfficialReferences } from '@/lib/blog-generation-policy'
 import { DETENTION_CATEGORY, detentionFocusPrompt, isDetentionTopic } from '@/lib/detention-regions'
 
-export const maxDuration = 60
+export const maxDuration = 180
 
 export async function POST(req: NextRequest) {
   const denied = requireAdmin(req)
@@ -14,7 +16,7 @@ export async function POST(req: NextRequest) {
   try {
     const { topic, category } = await req.json()
 
-    if (!topic) {
+    if (typeof topic !== 'string' || !topic.trim() || topic.length>200) {
       return NextResponse.json({ error: '주제를 입력해주세요.' }, { status: 400 })
     }
 
@@ -26,28 +28,12 @@ export async function POST(req: NextRequest) {
     const cat = category || '일반'
     if (cat === DETENTION_CATEGORY && !isDetentionTopic(String(topic))) return NextResponse.json({error:'구속 대응은 인천·서울·수원·서울동부구치소 및 인근 경찰관서를 제목에 포함하세요.'},{status:400})
     const author = getAuthorByCategory(cat)
-    const authorName = author.replace(' 변호사', '')
-
-    // Claude API: request markdown content ONLY (no JSON)
-    const systemPrompt = `당신은 법률사무소 로앤이의 ${author}입니다.
-주어진 주제로 블로그 글 본문을 마크다운으로 작성하세요.
-
-[작성 규칙]
-${cat === DETENTION_CATEGORY ? detentionFocusPrompt : ''}
-- 법조문·판례·사례는 확인된 내용만 명시하고 추측으로 만들어내지 마세요.
-- "${authorName} 변호사"를 담당 변호사로 자연스럽게 소개하고 반복을 피하세요.
-- 하단에 "## 자주 묻는 질문" Q&A 3개 추가 (질문은 "### Q. 질문" 소제목, 답변은 "A. 답변" 문단 형식)
-- 글 상단에 "담당: ${author} (법률사무소 로앤이)" 추가
-- 하단에 "본 글은 일반 법률 정보이며, 사건별 결과는 사실관계에 따라 달라집니다." 추가
-- 따뜻하고 부드러운 말투 (~하셨을 거예요, ~하시면 돼요)
-- 선택된 분야에 맞게 피의자 대응과 피해자 대리를 명확히 구분하고 독자의 질문을 먼저 해결
-- 소제목은 ## 사용
-- 별표(**, *)를 쓰는 굵게·기울임 강조는 절대 사용하지 마세요. 강조가 필요하면 소제목(##)이나 인용(>)을 쓰세요
-- 1500~2500자 분량
-- 마크다운 본문만 응답. JSON 금지. 코드블록으로 감싸지 마세요. 글 본문 텍스트만 응답하세요.`
+    const center = [...BLOG_TOPIC_SUBCATEGORIES,...BLOG_CENTER_CATEGORIES].find(c=>c.key===cat)
+    const systemPrompt = blogEditorialPrompt(cat,author,cat===DETENTION_CATEGORY?detentionFocusPrompt:'')
 
     const response = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
+      signal: AbortSignal.timeout(125_000),
       headers: {
         'Content-Type': 'application/json',
         'x-api-key': apiKey,
@@ -55,7 +41,7 @@ ${cat === DETENTION_CATEGORY ? detentionFocusPrompt : ''}
       },
       body: JSON.stringify({
         model: 'claude-sonnet-4-6',
-        max_tokens: 3000,
+        max_tokens: 4600,
         system: systemPrompt,
         messages: [{ role: 'user', content: `주제: ${topic}\n카테고리: ${cat}\n\n위 주제로 블로그 글 본문을 작성해주세요.` }],
       }),
@@ -68,11 +54,11 @@ ${cat === DETENTION_CATEGORY ? detentionFocusPrompt : ''}
     }
 
     const data = await response.json()
-    const content = stripEmphasis(data.content?.[0]?.text || '')
-
-    if (!content || content.length < 100) {
-      return NextResponse.json({ error: 'AI 응답이 비어있습니다.' }, { status: 500 })
-    }
+    const checked = editorialCheck(stripEmphasis((data.content||[]).filter((block:{type:string})=>block.type==='text').map((block:{text?:string})=>block.text||'').join('\n')),topic)
+    if (!checked.content || checked.content.length<100 || data.stop_reason==='max_tokens') return NextResponse.json({error:'AI 본문 응답이 비어 있거나 완성되지 않았습니다.'},{status:503})
+    const content=appendOfficialReferences(checked.content,cat,center)
+    const excerpt=checked.excerpt || topic
+    const qualityWarnings=[...checked.issues,...checked.risk]
 
     // Generate slug from topic
     const slug = topic
@@ -81,15 +67,6 @@ ${cat === DETENTION_CATEGORY ? detentionFocusPrompt : ''}
       .replace(/\s+/g, '-')
       .toLowerCase()
       .substring(0, 60)
-
-    // Extract excerpt
-    const excerpt = content
-      .split('\n')
-      .filter((line: string) => line.trim() && !line.startsWith('#') && !line.startsWith('>') && !line.startsWith('작성:'))
-      .slice(0, 2)
-      .join(' ')
-      .replace(/\*+/g, '')
-      .substring(0, 200)
 
     // Get thumbnail
     const { data: existing } = await supabaseAdmin
@@ -106,7 +83,8 @@ ${cat === DETENTION_CATEGORY ? detentionFocusPrompt : ''}
       content,
       excerpt,
       tags: [cat, author.replace(' 변호사', ''), '법률사무소 로앤이'],
-      meta_description: `${topic}에 대한 법률 정보. 법률사무소 로앤이 ${author} 감수.`,
+      meta_description: excerpt.slice(0,160),
+      qualityWarnings,
       thumbnail_url: thumbnailUrl,
       author,
     })

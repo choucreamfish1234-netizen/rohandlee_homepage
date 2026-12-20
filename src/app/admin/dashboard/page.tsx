@@ -14,6 +14,7 @@ interface GeneratedTopic {
   status?: 'pending' | 'generating' | 'done' | 'error' | 'skipped'
   error?: string
   slug?: string
+  reviewId?: number
 }
 
 const CENTER_CATEGORIES = BLOG_TOPIC_SUBCATEGORIES
@@ -348,7 +349,7 @@ export default function AdminDashboardPage() {
   }
 
   async function generateWithRetry(topic: string, category: string, index: number, title: string, slug: string) {
-    type Result = { success?: boolean; skipped?: boolean; alreadyPublished?: boolean; retryable?: boolean; error?: string; title?: string; slug?: string; category?: string; author?: string; reason?: string; existingTitle?: string }
+    type Result = { id?: number; review?: boolean; success?: boolean; skipped?: boolean; alreadyPublished?: boolean; retryable?: boolean; error?: string; title?: string; slug?: string; category?: string; author?: string; reason?: string; existingTitle?: string }
     let lastError = '네트워크 오류'
     for (let attempt = 0; attempt < 3; attempt++) {
       if (attempt > 0) {
@@ -357,7 +358,7 @@ export default function AdminDashboardPage() {
         await sleep(2500 * (attempt + 1))
       }
       const controller = new AbortController()
-      const timeout = setTimeout(() => controller.abort(), 170_000)
+      const timeout = setTimeout(() => controller.abort(), 185_000)
       try {
         const res = await fetch('/api/generate-single-blog', {
           method: 'POST',
@@ -392,6 +393,7 @@ export default function AdminDashboardPage() {
           data = await res.json().catch(() => undefined) as Result | undefined
         }
         if (data?.success) return data
+        if (status===401 || status===403) { stopRef.current = true; return {success:false,error:'관리자 로그인 만료 — 다시 로그인 후 이어서 생성하세요.'} }
         lastError = data?.error || `서버 응답 중단 (HTTP ${status})`
         const retryable = !data || data.retryable === true || (data.retryable !== false && [408, 429, 502, 503, 504].includes(status))
         if (!retryable) return data || { success: false, error: lastError }
@@ -467,7 +469,7 @@ export default function AdminDashboardPage() {
       setTopicGenerating(false)
 
       // 확인 메시지
-      if (!confirm(`${data.warning ? `${data.warning}\n\n` : ''}AI가 ${topics.length}개 주제를 생성했습니다. 본문 생성 및 자동 게시를 시작하시겠습니까? (글당 1~2분 정도, 연결 중단 시 이어서 생성할 수 있습니다.)`)) {
+      if (!confirm(`${data.warning ? `${data.warning}\n\n` : ''}AI가 ${topics.length}개 주제를 생성했습니다. 본문 생성 및 자동 게시를 시작하시겠습니까? (검토가 필요한 글은 임시저장됩니다.) (글당 1~2분 정도, 연결 중단 시 이어서 생성할 수 있습니다.)`)) {
         setBulkCurrent('')
         return
       }
@@ -523,7 +525,7 @@ export default function AdminDashboardPage() {
           if (data.skipped) {
             setBulkSkipped((prev) => prev + 1)
             setGeneratedTopics((prev) => prev.map((t, idx) =>
-              idx === i ? { ...t, status: 'skipped' as const, error: data.reason } : t
+              idx === i ? { ...t, status: 'skipped' as const, error: data.reason, reviewId: data.review ? data.id : undefined } : t
             ))
             setBulkResults((prev) => [...prev, {
               type: 'skipped',
@@ -585,7 +587,7 @@ export default function AdminDashboardPage() {
 
         // Briefly pace requests
         if (i < topics.length - 1 && !stopRef.current) {
-          await sleep(1500)
+          await sleep(2500)
         }
       }
 
@@ -979,7 +981,7 @@ export default function AdminDashboardPage() {
         <h2 className="text-sm font-bold text-black mb-3">SEO 블로그 대량 생성 (AI 자동 주제)</h2>
         <p className="text-xs text-gray-500 mb-4">
           AI가 기존 글과 중복되지 않는 새로운 주제 30개를 자동 생성한 뒤, 각 주제별 본문을 작성합니다.
-          카테고리별 담당 변호사 말투가 자동 적용됩니다.
+          센터별 담당 발행자, 핵심 답변, FAQ, 공식 법령 자료가 자동 적용됩니다. 검토가 필요한 법률 수치·판례 등은 임시저장됩니다.
         </p>
         <div className="flex flex-wrap items-center gap-4 mb-4 text-xs">
           <span className="px-3 py-1.5 bg-white border border-gray-200 rounded font-medium text-gray-700">
@@ -1100,9 +1102,10 @@ export default function AdminDashboardPage() {
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0 pl-7 sm:pl-0">
                       <span className="text-gray-500">{t.category}</span>
                       <span className="text-gray-400">{t.author}</span>
-                      {t.error && t.status === 'error' && (
+                      {t.error && (t.status === 'error' || t.status === 'skipped') && (
                         <span className="text-red-600 break-words">{t.error}</span>
                       )}
+                      {t.status === 'skipped' && t.reviewId && <Link href={'/admin/write?id='+t.reviewId} className="text-amber-800 underline font-medium">검토용 글 열기</Link>}
                       {t.status === 'done' && t.slug && <Link href={'/blog/' + encodeURIComponent(t.slug)} target="_blank" className="text-[#1B3B2F] underline font-medium">공개 글 보기</Link>}
                     </div>
                   </div>
@@ -1128,8 +1131,8 @@ export default function AdminDashboardPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-4 text-xs text-gray-500 mb-3">
-              <span className="text-emerald-600 font-medium">성공: {bulkCompleted}</span>
-              {bulkSkipped > 0 && <span className="text-amber-600 font-medium">중복 건너뜀: {bulkSkipped}</span>}
+              <span className="text-emerald-600 font-medium">공개 게시: {bulkCompleted}</span>
+              {bulkSkipped > 0 && <span className="text-amber-600 font-medium">검토 대기·중복: {bulkSkipped}</span>}
               {bulkErrors > 0 && <span className="text-red-500 font-medium">실패: {bulkErrors}</span>}
               {bulkRunning && <span className="animate-pulse">생성 중: {bulkCurrent}</span>}
               {bulkDone && <span className="text-[#1B3B2F] font-semibold">{bulkCurrent}</span>}

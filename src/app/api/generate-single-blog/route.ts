@@ -6,6 +6,9 @@ import { supabaseAdmin } from '@/lib/supabase-admin'
 import { getAuthorByCategory } from '@/lib/geo-prompt'
 import { requireAdmin } from '@/lib/admin-auth'
 import { stripEmphasis } from '@/lib/strip-emphasis'
+import { BLOG_TOPIC_SUBCATEGORIES } from '@/data/blog-center-categories'
+import { blogEditorialPrompt, editorialCheck, appendOfficialReferences, normalizeBlogTitle } from '@/lib/blog-generation-policy'
+import { submitIndexNow } from '@/lib/indexnow'
 import { DETENTION_CATEGORY, detentionFocusPrompt, isDetentionTopic } from '@/lib/detention-regions'
 
 export const maxDuration = 180
@@ -37,7 +40,7 @@ export async function POST(req: NextRequest) {
 
 async function generate(body: { topic?: string; category?: string; index?: number; title?: string; slug?: string }) {
   try {
-    const { topic, category, index, title: preTitle, slug: preSlug } = body
+    const { topic, category, index, title: preTitle } = body
 
     if (typeof topic !== 'string' || !topic.trim() || topic.length > 200) {
       return NextResponse.json({ error: '주제를 입력해주세요.' }, { status: 400 })
@@ -48,14 +51,16 @@ async function generate(body: { topic?: string; category?: string; index?: numbe
       return NextResponse.json({ error: 'API 키가 설정되지 않았습니다.' }, { status: 500 })
     }
 
-    const cat = category || '일반'
+    const cat = category || ''
+    const specialty = BLOG_TOPIC_SUBCATEGORIES.find(c => c.key === cat)
+    if (!specialty) return NextResponse.json({success:false,error:'현재 운영 중인 하위 전문분야를 선택하세요.',retryable:false,index},{status:400})
     const author = getAuthorByCategory(cat)
 
     const finalTitle = (typeof preTitle === 'string' && preTitle.trim() ? preTitle.trim() : topic.trim()).slice(0, 200)
     if (cat === DETENTION_CATEGORY && !isDetentionTopic(finalTitle)) return NextResponse.json({success:false,error:'구속 대응은 인천·서울·수원·서울동부구치소 및 인근 경찰관서를 제목에 포함하세요.',retryable:false,index},{status:400})
-    const rawSlug = (typeof preSlug === 'string' ? preSlug : finalTitle).toLowerCase().replace(/[^a-z0-9가-힣]+/g, '-').replace(/(^-|-$)/g, '').slice(0, 70)
+    const rawSlug = normalizeBlogTitle(finalTitle).slice(0, 70)
     // A deterministic suffix makes retries and collisions safe even with a lost response.
-    const hash = createHash('sha256').update(cat + '\n' + finalTitle).digest('hex').slice(0, 12)
+    const hash = createHash('sha256').update(cat + '\n' + normalizeBlogTitle(finalTitle)).digest('hex').slice(0, 12)
     const slug = `${rawSlug || 'legal-guide'}-${hash}`
     const findPublished = async () => supabaseAdmin.from('blog_posts')
       .select('id, title, slug, category, author')
@@ -69,74 +74,45 @@ async function generate(body: { topic?: string; category?: string; index?: numbe
       return NextResponse.json({ success: true, alreadyPublished: true, ...existing, index })
     }
     const { data: draft, error: draftError } = await supabaseAdmin.from('blog_posts')
-      .select('title').eq('title', finalTitle).eq('category', cat).neq('status', 'published').limit(1).maybeSingle()
+      .select('id, title, slug, status').eq('title', finalTitle).eq('category', cat).neq('status', 'published').limit(1).maybeSingle()
     if (draftError) return NextResponse.json({ success: false, error: '임시글 확인 실패', retryable: true, index }, { status: 503 })
-    if (draft) return NextResponse.json({ success: true, skipped: true, reason: '동일 제목의 임시글이 있어 보존했습니다.', existingTitle: draft.title, index })
+    if (draft) return NextResponse.json({ success: true, skipped: true, review: draft.status === 'draft', reason: draft.status === 'draft' ? '기존 임시글 보존 — 관리자에서 검토 가능' : '동일 제목의 예약글 보존', existingTitle: draft.title, id: draft.id, index })
 
-    // Claude API: request markdown content ONLY (no JSON)
-    const systemPrompt = `당신은 법률사무소 로앤이의 ${author}입니다.
-주어진 주제로 블로그 글 본문을 마크다운으로 작성하세요.
-
-[작성 규칙]
-${cat === DETENTION_CATEGORY ? detentionFocusPrompt : ''}
-- 법조문과 절차는 정확히 확인 가능한 경우만 구체적으로 명시하고, 모르는 조문·판례 번호·성공사례를 지어내지 마세요.
-- 담당 변호사와 법률사무소 명칭을 자연스럽게 소개하되 과도한 반복과 허위 성공 보장을 피하세요.
-- 하단에 "## 자주 묻는 질문" Q&A 3개 추가 (질문은 "### Q. 질문" 소제목, 답변은 "A. 답변" 문단 형식)
-- 글 상단에 "담당: ${author} (법률사무소 로앤이)" 추가
-- 하단에 "본 글은 일반 법률 정보이며, 구체적인 사건의 판단과 결과는 사실관계에 따라 달라질 수 있습니다." 추가
-- 따뜻하고 부드러운 말투 (~하셨을 거예요, ~하시면 돼요)
-- 선택된 분야에 맞춰 피의자 대응과 피해자 대응을 혼동하지 말고 독자의 질문에 답하며 시작
-- 소제목은 ## 사용
-- 별표(**, *)를 쓰는 굵게·기울임 강조는 절대 사용하지 마세요. 강조가 필요하면 소제목(##)이나 인용(>)을 쓰세요
-- 글 분량은 1500~2000자 이내로 작성하세요. 핵심 내용 위주로 간결하게.
-- 마크다운 본문만 응답. JSON 금지. 코드블록으로 감싸지 마세요. 글 본문 텍스트만 응답하세요.`
-
-    console.log('generate-single-blog: calling Claude for', topic)
-
-    const response = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      signal: AbortSignal.timeout(125_000),
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': '2023-06-01',
-      },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-6',
-        max_tokens: 4096,
-        system: systemPrompt,
-        messages: [{
-          role: 'user',
-          content: `주제: ${topic}\n카테고리: ${cat}\n\n위 주제로 블로그 글 본문을 작성해주세요.`,
-        }],
-      }),
-    })
-
-    if (!response.ok) {
-      const err = await response.text()
-      console.error('generate-single-blog: Claude API error', response.status, err.substring(0, 200))
-      return NextResponse.json({
-        success: false,
-        error: `AI 생성 실패 (HTTP ${response.status})`,
-        retryable: response.status === 429 || response.status >= 500,
-        index,
-      }, { status: response.status === 429 || response.status >= 500 ? 503 : 400 })
+    const systemPrompt = blogEditorialPrompt(cat, author, cat === DETENTION_CATEGORY ? detentionFocusPrompt : '')
+    let checked: ReturnType<typeof editorialCheck> | undefined
+    let failure = '본문 생성 실패'
+    for (let attempt=0; attempt<2; attempt++) {
+      if (attempt) await new Promise(resolve=>setTimeout(resolve,3000))
+      try {
+        const response = await fetch('https://api.anthropic.com/v1/messages', {
+          method:'POST', signal:AbortSignal.timeout(63_000),
+          headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01'},
+          body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:4600,system:systemPrompt,
+            messages:[{role:'user',content: '제목: '+finalTitle+'\n카테고리: '+cat+
+              (attempt ? '\n이전 응답은 품질 검사 또는 통신에 실패했습니다. '+failure+'; 모든 작성 규칙을 다시 충족하세요.' : '')}]}),
+        })
+        if (!response.ok) {
+          failure='AI 생성 실패 (HTTP '+response.status+')'
+          console.warn('generate-single-blog: provider status', response.status)
+          if (response.status!==429 && response.status<500) return NextResponse.json({success:false,error:failure,retryable:false,index},{status:400})
+          continue
+        }
+        const data = await response.json() as {content?:{type?:string;text?:string}[];stop_reason?:string}
+        if (data.stop_reason==='max_tokens') { failure='AI 응답이 잘렸습니다.'; continue }
+        checked=editorialCheck(stripEmphasis((data.content||[]).filter(b=>b.type==='text').map(b=>b.text||'').join('\n')),finalTitle)
+        if (!checked.issues.length && !checked.risk.length) break
+        failure=[...checked.issues,...checked.risk].join(' / ')
+        if (attempt===0) continue
+      } catch {
+        failure='AI 응답 지연 또는 일시적 연결 오류'
+        // A prior, complete but review-required response can be saved as a draft.
+      }
     }
-
-    const data = await response.json()
-    const content = stripEmphasis(data.content?.[0]?.text || '')
-
-    if (!content || content.length < 600 || data.stop_reason === 'max_tokens') {
-      console.error('generate-single-blog: empty response for', topic)
-      return NextResponse.json({
-        success: false,
-        error: 'AI 본문 응답이 비어 있거나 완성되지 않았습니다.',
-        retryable: true,
-        index,
-      }, { status: 500 })
-    }
-
-    console.log('generate-single-blog: got content, length:', content.length)
+    if (!checked || checked.issues.length) return NextResponse.json({success:false,error:failure,retryable:true,index},{status:503})
+    const review = checked.risk.length>0
+    const content = appendOfficialReferences(checked.content, cat, specialty)
+    const excerpt = checked.excerpt
+    const seoDesc = (excerpt || finalTitle).slice(0,160)
 
     // Get unique thumbnail
     const { data: existingThumbs } = await supabaseAdmin
@@ -147,17 +123,6 @@ ${cat === DETENTION_CATEGORY ? detentionFocusPrompt : ''}
       .map((p: { thumbnail_url: string | null }) => p.thumbnail_url)
       .filter(Boolean) as string[]
     const thumbnailUrl = getRandomThumbnail(cat, usedUrls)
-
-    // Extract excerpt from content (first non-header paragraph)
-    const excerpt = content
-      .split('\n')
-      .filter((line: string) => line.trim() && !line.startsWith('#') && !line.startsWith('>') && !line.startsWith('작성:'))
-      .slice(0, 2)
-      .join(' ')
-      .replace(/\*+/g, '')
-      .substring(0, 200)
-
-    const seoDesc = `${excerpt || finalTitle} | 법률사무소 로앤이`.slice(0, 160)
 
     // Insert into Supabase - no JSON parsing needed
     const { data: inserted, error: insertError } = await supabaseAdmin
@@ -171,8 +136,8 @@ ${cat === DETENTION_CATEGORY ? detentionFocusPrompt : ''}
         category: cat,
         tags: [cat, author.replace(' 변호사', ''), '법률사무소 로앤이'],
         author,
-        status: 'published',
-        published_at: new Date().toISOString(),
+        status: review ? 'draft' : 'published',
+        published_at: review ? null : new Date().toISOString(),
         thumbnail_url: thumbnailUrl,
         view_count: 0,
         is_featured: false,
@@ -190,7 +155,11 @@ ${cat === DETENTION_CATEGORY ? detentionFocusPrompt : ''}
           return NextResponse.json({ success: true, alreadyPublished: true, ...saved, index })
         }
       }
-      console.error('generate-single-blog: DB error', insertError.message)
+      if (insertError.code === '23505') {
+        const {data:savedDraft} = await supabaseAdmin.from('blog_posts').select('id,title,status').eq('slug',slug).eq('status','draft').maybeSingle()
+        if (savedDraft) return NextResponse.json({success:true,skipped:true,review:true,id:savedDraft.id,reason:'동일 검토용 임시글 보존',index})
+      }
+      console.error('generate-single-blog: DB error', insertError.code)
       return NextResponse.json({
         success: false,
         error: `DB 저장 실패: ${insertError.code === '23505' ? '주소 충돌 (기존 글 보존)' : insertError.message}`,
@@ -199,9 +168,18 @@ ${cat === DETENTION_CATEGORY ? detentionFocusPrompt : ''}
       }, { status: 500 })
     }
 
+    if (review) {
+      return NextResponse.json({success:true,skipped:true,review:true,id:inserted.id,title:inserted.title,reason:'검토 대기: '+checked.risk.join(' / '),index})
+    }
     revalidatePath('/blog')
     revalidatePath('/blog/' + inserted.slug)
-    console.log('generate-single-blog: success', inserted.title)
+    revalidatePath('/sitemap.xml')
+    revalidatePath('/llms.txt')
+    revalidatePath(specialty.href)
+    revalidatePath(author === '노채은 변호사' ? '/lawyers/roh-chaeeun' : '/lawyers/lee-yurim')
+    // Search-engine notification is best effort; the daily job also submits recent posts.
+    try { await submitIndexNow(['https://lawfirmrohandlee.com/blog/'+encodeURIComponent(inserted.slug),'https://lawfirmrohandlee.com/blog']) } catch { /* publication succeeded */ }
+    console.log('generate-single-blog: published', inserted.id)
 
     return NextResponse.json({
       success: true,

@@ -1,3 +1,4 @@
+import { extractBlogFaq, AI_INFO_NOTICE } from '@/lib/blog-generation-policy'
 import { articleAuthor, articleAuthorLabel, firmEntity, resolveLawyer } from '@/lib/lawyer-identity'
 import { brandedTitle } from '@/lib/page-metadata'
 import DetentionGuideArticle from '@/components/DetentionGuideArticle'
@@ -195,28 +196,6 @@ export default async function Page({ params }: Props) {
   // Match the stored byline; a practice-area lead is not automatically an author.
   const authorJsonLd = articleAuthor(post.author)
 
-  // Extract FAQ from markdown content for FAQPage schema
-  function extractFaqFromContent(content: string): { question: string; answer: string }[] {
-    const faqs: { question: string; answer: string }[] = []
-    const lines = content.split('\n')
-    let currentQ = ''
-    for (const line of lines) {
-      // "Q: 질문"·"**Q: 질문**"(이전 형식)과 "### Q. 질문"(현재 형식)을 모두 인식한다.
-      const qMatch = line.match(/^\s*(?:#{1,6}\s*)?\*{0,2}Q[:.]\s*(.+?)\**\s*$/)
-      const aMatch = line.match(/^\s*\*{0,2}A[:.]\*{0,2}\s*(.+)$/)
-      if (qMatch) {
-        currentQ = qMatch[1].replace(/\*+/g, '').trim()
-      } else if (aMatch && currentQ) {
-        const answer = aMatch[1].replace(/\*+/g, '').replace(/\(.+?감수\)/g, '').trim()
-        if (answer) {
-          faqs.push({ question: currentQ, answer })
-        }
-        currentQ = ''
-      }
-    }
-    return faqs
-  }
-
   const topic = topicForCategory(post.category)
   const aboutTopic = topic?.label || (() => {
     switch (post.category) {
@@ -238,7 +217,8 @@ export default async function Page({ params }: Props) {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: post.title,
-    author: authorJsonLd,
+    author: post.content?.includes(AI_INFO_NOTICE) ? firmEntity() : authorJsonLd,
+    ...(post.content?.includes(AI_INFO_NOTICE) ? { citation: [...(post.content||'').matchAll(/\]\((https:\/\/(?:www\.law\.go\.kr|www\.corrections\.go\.kr)\/[^)]+)\)/g)].map(m=>m[1]) } : {}),
     publisher: firmEntity(),
     datePublished: post.published_at || post.created_at,
     dateModified: post.updated_at || post.created_at,
@@ -256,7 +236,7 @@ export default async function Page({ params }: Props) {
     inLanguage: 'ko',
   }
 
-  const faqs = extractFaqFromContent(post.content || '')
+  const faqs = extractBlogFaq(post.content || '')
   const faqJsonLd = faqs.length > 0 ? {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',

@@ -3,6 +3,8 @@ import { supabaseAdmin } from '@/lib/supabase-admin'
 import { requireAdmin } from '@/lib/admin-auth'
 import { BLOG_TOPIC_SUBCATEGORIES } from '@/data/blog-center-categories'
 import { DETENTION_CATEGORY, detentionFocusPrompt, isDetentionTopic } from '@/lib/detention-regions'
+import { similarBlogTitles, normalizeBlogTitle } from '@/lib/blog-generation-policy'
+import { publishedGuides } from '@/lib/editorial-guides'
 import { detentionGuides } from '@/lib/detention-guides'
 
 export const maxDuration = 180
@@ -72,7 +74,7 @@ async function generateBatch(
   signal: AbortSignal,
 ): Promise<Topic[]> {
   const requests = slots.map((slot, i) => `${i + 1}. [${slot.category}] 검색형 법률 블로그 제목 하나`).join('\n')
-  const previous = existingTitles.slice(-100).map(title => `- ${title}`).join('\n')
+  const previous = existingTitles.slice(-180).map(title => `- ${title}`).join('\n')
 
   for (let attempt = 0; attempt < 2; attempt++) {
     const response = await fetch('https://api.anthropic.com/v1/messages', {
@@ -93,6 +95,7 @@ async function generateBatch(
 titles는 요청된 순서대로 정확히 ${slots.length}개의 문자열이어야 합니다.
 카테고리·작성자 값은 출력하지 마세요. 서버가 원래 선택한 값을 직접 적용합니다.
 제목은 25~65자 내외로 구체적이고 서로 중복되지 않게 작성하세요.
+검색자의 역할과 구체적인 질문을 반영하세요. 서로 다른 상황·절차·증거·주의사항을 다루고, 단어만 바꾼 제목은 금지합니다. 확인되지 않은 결과·수치·판례·사례·상단 노출 보장 표현은 금지합니다.
 '형사사건 · 구속영장·긴급체포' 슬롯에만 다음 규칙을 적용하세요: ${detentionFocusPrompt}`,
         messages: [{
           role: 'user',
@@ -173,16 +176,14 @@ async function generateTopics(body: { categories?: unknown }) {
       return NextResponse.json({ success: false, error: '생성할 하위 전문분야를 하나 이상 선택해 주세요.' }, { status: 400 })
     }
 
-    const { data: existing, error: dbError } = await supabaseAdmin
-      .from('blog_posts')
-      .select('title')
-      .eq('status', 'published')
-
-    if (dbError) {
-      return NextResponse.json({ success: false, error: '기존 블로그 제목을 불러오지 못했습니다.' }, { status: 500 })
+    const existingTitles = [...detentionGuides.map(g=>g.title), ...publishedGuides().map(g=>g.title)]
+    // Include drafts and scheduled posts. Page through the database rather than silently truncating at the API's 1000-row limit.
+    for (let offset=0;;offset+=500) {
+      const {data:existing,error:dbError}=await supabaseAdmin.from('blog_posts').select('title').order('id',{ascending:true}).range(offset,offset+499)
+      if (dbError) return NextResponse.json({success:false,error:'기존 블로그 제목을 불러오지 못했습니다.'},{status:503})
+      existingTitles.push(...(existing||[]).map(post=>post.title))
+      if (!existing || existing.length<500) break
     }
-
-    const existingTitles = [...(existing || []).map((post: { title: string }) => post.title), ...detentionGuides.map(g=>g.title)]
     // If more than 30 specialties are selected, distribute the 30 titles across
     // the whole selection instead of assigning zero output silently at the end.
     const chosenKeys = selectedKeys.length > TOTAL_TOPICS
@@ -210,12 +211,16 @@ async function generateTopics(body: { categories?: unknown }) {
       ? [`${index + 1}번째 묶음: ${signal.aborted && result.reason instanceof Error && (result.reason.name === 'TimeoutError' || result.reason.name === 'AbortError') ? 'AI 응답 시간 초과' : result.reason instanceof Error ? result.reason.message : 'AI 요청 실패'}`]
       : [])
 
-    const used = new Set(existingTitles.map(title => title.replace(/\s+/g, '').toLowerCase()))
+    const used = new Set(existingTitles.map(normalizeBlogTitle))
+    const seenTitles = [...existingTitles]
+    const accept = (title: string) => {
+      const key = normalizeBlogTitle(title)
+      if (!key || used.has(key) || seenTitles.some(old=>similarBlogTitles(old,title))) return false
+      used.add(key); seenTitles.push(title); return true
+    }
     const topics: Topic[] = []
     for (const topic of generated) {
-      const normalized = topic.title.replace(/\s+/g, '').toLowerCase()
-      if (!normalized || used.has(normalized)) continue
-      used.add(normalized)
+      if (!accept(topic.title)) continue
       topics.push(topic)
     }
 
@@ -235,9 +240,7 @@ async function generateTopics(body: { categories?: unknown }) {
       for (const result of results) {
         if (result.status !== 'fulfilled') continue
         for (const topic of result.value) {
-          const key = topic.title.replace(/\s+/g, '').toLowerCase()
-          if (!key || used.has(key)) continue
-          used.add(key)
+          if (!accept(topic.title)) continue
           topics.push(topic)
         }
       }

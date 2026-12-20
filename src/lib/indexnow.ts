@@ -8,6 +8,7 @@ export async function submitIndexNow(urls: string[]) {
   if (!urlList.length) return { submitted: 0, status: 0 }
   const res = await fetch('https://api.indexnow.org/indexnow', {
     method: 'POST',
+    signal: AbortSignal.timeout(5000),
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
     body: JSON.stringify({ host: HOST, key: INDEXNOW_KEY, keyLocation: `https://${HOST}/${INDEXNOW_KEY}.txt`, urlList }),
   })

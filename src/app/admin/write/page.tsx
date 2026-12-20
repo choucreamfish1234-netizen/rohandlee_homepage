@@ -45,9 +45,7 @@ function AdminWritePage() {
   const [excerpt, setExcerpt] = useState('')
   const [metaDescription, setMetaDescription] = useState('')
   const [category, setCategory] = useState('형사사건 · 음주운전')
-  const newPostAuthor = !editId && (category === '형사사건' || category.startsWith('형사사건 · '))
-    ? getCenterBlogAuthor(category)
-    : undefined
+  const newPostAuthor = !editId ? getCenterBlogAuthor(category) : undefined
   const [tags, setTags] = useState<string[]>([])
   const [tagInput, setTagInput] = useState('')
   const [thumbnailUrl, setThumbnailUrl] = useState('')
@@ -133,6 +131,7 @@ function AdminWritePage() {
       return
     }
 
+    if (saveStatus === 'published' && content.includes('AI 보조 편집 법률정보') && !confirm('AI 보조 편집 글입니다. 법률 정보·출처·사건 설명을 확인했고 공개하시겠습니까?')) return
     setSaving(true)
     const postData: Partial<BlogPost> = {
       title: title.trim(),
@@ -196,6 +195,7 @@ function AdminWritePage() {
       if (data.tags) setTags(data.tags)
       if (data.meta_description) setMetaDescription(data.meta_description)
       if (data.thumbnail_url) setThumbnailUrl(data.thumbnail_url)
+      if (Array.isArray(data.qualityWarnings) && data.qualityWarnings.length) alert('글이 생성되었습니다. 게시 전에 다음 사항을 확인하세요:\n'+data.qualityWarnings.join('\n'))
       setShowAiPanel(false)
       setAiTopic('')
     } catch (err) {

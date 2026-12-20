@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { publishedGuides } from '@/lib/editorial-guides'
 import { submitIndexNow } from '@/lib/indexnow'
+import { supabaseAdmin } from '@/lib/supabase-admin'
 import { isAdminRequest } from '@/lib/admin-auth'
 
 const BASE = 'https://lawfirmrohandlee.com'
@@ -22,6 +23,11 @@ export async function GET(req: NextRequest) {
   const since = Date.now() - 26 * 60 * 60 * 1000
   const guides = publishedGuides().filter((g) => all || new Date(g.publishedAt).getTime() >= since)
   const urls = guides.map((g) => `${BASE}/blog/${g.slug}`)
+  let query = supabaseAdmin.from('blog_posts').select('slug').eq('status','published').lte('published_at',new Date().toISOString())
+  if (!all) query = query.gte('published_at', new Date(since).toISOString())
+  const {data:posts,error:dbError}=await query.order('published_at',{ascending:false}).limit(1000)
+  if (dbError) return NextResponse.json({error:'Published articles lookup failed'},{status:503})
+  urls.push(...(posts||[]).map(post=>BASE+'/blog/'+encodeURIComponent(post.slug)))
   if (urls.length) urls.push(`${BASE}/blog`, `${BASE}/llms.txt`)
   try {
     const result = await submitIndexNow(urls)
