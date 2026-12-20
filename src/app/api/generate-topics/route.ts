@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { requireAdmin } from '@/lib/admin-auth'
 import { BLOG_TOPIC_SUBCATEGORIES } from '@/data/blog-center-categories'
+import { DETENTION_CATEGORY, detentionFocusPrompt, isDetentionTopic } from '@/lib/detention-regions'
+import { detentionGuides } from '@/lib/detention-guides'
 
 export const maxDuration = 180
 
@@ -90,7 +92,8 @@ async function generateBatch(
 반드시 JSON 객체 {"titles":["제목1","제목2",...]}만 출력하세요.
 titles는 요청된 순서대로 정확히 ${slots.length}개의 문자열이어야 합니다.
 카테고리·작성자 값은 출력하지 마세요. 서버가 원래 선택한 값을 직접 적용합니다.
-제목은 25~65자 내외로 구체적이고 서로 중복되지 않게 작성하세요.`,
+제목은 25~65자 내외로 구체적이고 서로 중복되지 않게 작성하세요.
+'형사사건 · 구속영장·긴급체포' 슬롯에만 다음 규칙을 적용하세요: ${detentionFocusPrompt}`,
         messages: [{
           role: 'user',
           content: `다음 순서대로 각 분야에 대해 제목을 하나씩 작성하세요. 정확히 ${slots.length}개입니다.\n${requests}\n\n이미 게시된 제목 (가능한 한 피하세요):\n${previous}`,
@@ -115,7 +118,7 @@ titles는 요청된 순서대로 정확히 ${slots.length}개의 문자열이어
     const raw = (data.content || []).filter(block => block.type === 'text').map(block => block.text || '').join('\n')
     const titles = getTitles(raw, slots.length)
 
-    if (titles.length === slots.length) {
+    if (titles.length === slots.length && titles.every((title,i)=> slots[i].category !== DETENTION_CATEGORY || isDetentionTopic(title))) {
       return slots.map((slot, index) => ({
         title: titles[index].slice(0, 160),
         category: slot.category,
@@ -179,7 +182,7 @@ async function generateTopics(body: { categories?: unknown }) {
       return NextResponse.json({ success: false, error: '기존 블로그 제목을 불러오지 못했습니다.' }, { status: 500 })
     }
 
-    const existingTitles = (existing || []).map((post: { title: string }) => post.title)
+    const existingTitles = [...(existing || []).map((post: { title: string }) => post.title), ...detentionGuides.map(g=>g.title)]
     // If more than 30 specialties are selected, distribute the 30 titles across
     // the whole selection instead of assigning zero output silently at the end.
     const chosenKeys = selectedKeys.length > TOTAL_TOPICS

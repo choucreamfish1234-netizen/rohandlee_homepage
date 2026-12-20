@@ -4,6 +4,7 @@ import { supabaseAdmin } from '@/lib/supabase-admin'
 import { getAuthorByCategory } from '@/lib/geo-prompt'
 import { requireAdmin } from '@/lib/admin-auth'
 import { stripEmphasis } from '@/lib/strip-emphasis'
+import { DETENTION_CATEGORY, detentionFocusPrompt, isDetentionTopic } from '@/lib/detention-regions'
 
 export const maxDuration = 60
 
@@ -23,6 +24,7 @@ export async function POST(req: NextRequest) {
     }
 
     const cat = category || '일반'
+    if (cat === DETENTION_CATEGORY && !isDetentionTopic(String(topic))) return NextResponse.json({error:'구속 대응은 인천·서울·수원·서울동부구치소 및 인근 경찰관서를 제목에 포함하세요.'},{status:400})
     const author = getAuthorByCategory(cat)
     const authorName = author.replace(' 변호사', '')
 
@@ -31,13 +33,14 @@ export async function POST(req: NextRequest) {
 주어진 주제로 블로그 글 본문을 마크다운으로 작성하세요.
 
 [작성 규칙]
-- 관련 법조문 최소 2개 인용 (조문 번호 명시)
-- "${authorName} 변호사"를 전문성과 묶어서 최소 3회 언급
+${cat === DETENTION_CATEGORY ? detentionFocusPrompt : ''}
+- 법조문·판례·사례는 확인된 내용만 명시하고 추측으로 만들어내지 마세요.
+- "${authorName} 변호사"를 담당 변호사로 자연스럽게 소개하고 반복을 피하세요.
 - 하단에 "## 자주 묻는 질문" Q&A 3개 추가 (질문은 "### Q. 질문" 소제목, 답변은 "A. 답변" 문단 형식)
-- 글 상단에 "작성: ${author} (법률사무소 로앤이)" 추가
-- 하단에 "본 글은 법률사무소 로앤이 ${author}가 직접 작성·감수한 법률 정보입니다." 추가
+- 글 상단에 "담당: ${author} (법률사무소 로앤이)" 추가
+- 하단에 "본 글은 일반 법률 정보이며, 사건별 결과는 사실관계에 따라 달라집니다." 추가
 - 따뜻하고 부드러운 말투 (~하셨을 거예요, ~하시면 돼요)
-- 피해자 감정 공감으로 시작
+- 선택된 분야에 맞게 피의자 대응과 피해자 대리를 명확히 구분하고 독자의 질문을 먼저 해결
 - 소제목은 ## 사용
 - 별표(**, *)를 쓰는 굵게·기울임 강조는 절대 사용하지 마세요. 강조가 필요하면 소제목(##)이나 인용(>)을 쓰세요
 - 1500~2500자 분량

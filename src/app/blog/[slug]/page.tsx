@@ -2,7 +2,7 @@ import { brandedTitle } from '@/lib/page-metadata'
 import DetentionGuideArticle from '@/components/DetentionGuideArticle'
 import EditorialGuideArticle from '@/components/EditorialGuideArticle'
 import { findPublishedGuide, publishedGuides, relatedGuides, SERIES } from '@/lib/editorial-guides'
-import { detentionGuides, findDetentionGuide, GUIDE_BASE, GUIDE_DATE } from '@/lib/detention-guides'
+import { detentionGuides, findDetentionGuide, GUIDE_BASE } from '@/lib/detention-guides'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
@@ -105,9 +105,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: brandedTitle(guide.title) }, description: guide.excerpt,
     alternates: { canonical: `${GUIDE_BASE}/blog/${guide.slug}` },
     openGraph: { type: 'article', title: brandedTitle(guide.title), description: guide.excerpt,
-      url: `${GUIDE_BASE}/blog/${guide.slug}`, publishedTime: GUIDE_DATE,
-      images: [{ url: `${GUIDE_BASE}/og-image.png`, width: 1200, height: 630, alt: guide.title }] },
-    twitter: { card: 'summary_large_image', title: brandedTitle(guide.title), description: guide.excerpt, images: [`${GUIDE_BASE}/og-image.png`] },
+      url: `${GUIDE_BASE}/blog/${guide.slug}`, publishedTime: guide.publishedAt, modifiedTime: guide.publishedAt, authors: ['노채은 변호사'],
+      images: [{ url: `${GUIDE_BASE}${guide.cover}`, width: 1200, height: 630, alt: guide.title }] },
+    twitter: { card: 'summary_large_image', title: brandedTitle(guide.title), description: guide.excerpt, images: [`${GUIDE_BASE}${guide.cover}`] },
     robots: { index: true, follow: true },
   }
 

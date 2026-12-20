@@ -1,5 +1,6 @@
 import { caseGuides, CASE_GUIDE_DATE, guideHref } from '@/lib/case-guides'
-import { detentionGuides, GUIDE_DATE } from '@/lib/detention-guides'
+import { detentionGuides } from '@/lib/detention-guides'
+import { detentionRegions, detentionRegionHref, DETENTION_UPDATED } from '@/lib/detention-regions'
 import { publishedGuides } from '@/lib/editorial-guides'
 import renewalRoutes from '@/data/renewal-routes.json'
 import { MetadataRoute } from 'next'
@@ -103,8 +104,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const dynamicPages: MetadataRoute.Sitemap = [
     { url: baseUrl + '/case-guides', lastModified: CASE_GUIDE_DATE, changeFrequency: 'monthly', priority: 0.8 },
     ...caseGuides.map(g => ({ url: baseUrl + guideHref(g), lastModified: CASE_GUIDE_DATE, changeFrequency: 'monthly' as const, priority: 0.7 })),
-    { url: `${baseUrl}/blog/detention-family-guides`, lastModified: GUIDE_DATE, changeFrequency: 'monthly', priority: 0.8 },
-    ...detentionGuides.map(g => ({ url: `${baseUrl}/blog/${g.slug}`, lastModified: GUIDE_DATE, changeFrequency: 'monthly' as const, priority: 0.7 })),
+    { url: `${baseUrl}/blog/detention-family-guides`, lastModified: DETENTION_UPDATED, changeFrequency: 'monthly', priority: 0.8 },
+    ...detentionRegions.map(r => ({ url: baseUrl + detentionRegionHref(r.slug), lastModified: DETENTION_UPDATED, changeFrequency: 'monthly' as const, priority: 0.85 })),
+    ...detentionGuides.map(g => ({ url: `${baseUrl}/blog/${g.slug}`, lastModified: g.publishedAt, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...publishedGuides().map(g => ({ url: `${baseUrl}/blog/${g.slug}`, lastModified: g.publishedAt, changeFrequency: 'monthly' as const, priority: 0.7 })),
   ]
   try {
@@ -161,7 +163,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const isForeignVictimHub = Object.values(foreignVictimLanguages).includes(url)
     return {
       url,
-      lastModified: updatedCaseCenters.has(source) ? CASE_GUIDE_DATE : isForeignVictimHub ? '2026-10-27' : '2026-10-14',
+      lastModified: ['/', '/defense', '/defense/warrant'].includes(source) ? DETENTION_UPDATED : updatedCaseCenters.has(source) ? CASE_GUIDE_DATE : isForeignVictimHub ? '2026-10-27' : '2026-10-14',
       changeFrequency: 'monthly',
       priority: source === '/' ? 1 : 0.8,
       ...(isForeignVictimHub ? { alternates: { languages: foreignVictimLanguages } } : {}),

@@ -6,6 +6,7 @@ import { supabaseAdmin } from '@/lib/supabase-admin'
 import { getAuthorByCategory } from '@/lib/geo-prompt'
 import { requireAdmin } from '@/lib/admin-auth'
 import { stripEmphasis } from '@/lib/strip-emphasis'
+import { DETENTION_CATEGORY, detentionFocusPrompt, isDetentionTopic } from '@/lib/detention-regions'
 
 export const maxDuration = 180
 
@@ -51,6 +52,7 @@ async function generate(body: { topic?: string; category?: string; index?: numbe
     const author = getAuthorByCategory(cat)
 
     const finalTitle = (typeof preTitle === 'string' && preTitle.trim() ? preTitle.trim() : topic.trim()).slice(0, 200)
+    if (cat === DETENTION_CATEGORY && !isDetentionTopic(finalTitle)) return NextResponse.json({success:false,error:'구속 대응은 인천·서울·수원·서울동부구치소 및 인근 경찰관서를 제목에 포함하세요.',retryable:false,index},{status:400})
     const rawSlug = (typeof preSlug === 'string' ? preSlug : finalTitle).toLowerCase().replace(/[^a-z0-9가-힣]+/g, '-').replace(/(^-|-$)/g, '').slice(0, 70)
     // A deterministic suffix makes retries and collisions safe even with a lost response.
     const hash = createHash('sha256').update(cat + '\n' + finalTitle).digest('hex').slice(0, 12)
@@ -76,6 +78,7 @@ async function generate(body: { topic?: string; category?: string; index?: numbe
 주어진 주제로 블로그 글 본문을 마크다운으로 작성하세요.
 
 [작성 규칙]
+${cat === DETENTION_CATEGORY ? detentionFocusPrompt : ''}
 - 법조문과 절차는 정확히 확인 가능한 경우만 구체적으로 명시하고, 모르는 조문·판례 번호·성공사례를 지어내지 마세요.
 - 담당 변호사와 법률사무소 명칭을 자연스럽게 소개하되 과도한 반복과 허위 성공 보장을 피하세요.
 - 하단에 "## 자주 묻는 질문" Q&A 3개 추가 (질문은 "### Q. 질문" 소제목, 답변은 "A. 답변" 문단 형식)

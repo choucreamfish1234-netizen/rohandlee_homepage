@@ -34,6 +34,7 @@ export default function RenewalHeader() {
       <button ref={toggle} type="button" className="renewal-menu" aria-expanded={open} aria-controls="renewal-navigation" onClick={() => setOpen(!open)}>{open ? '닫기 −' : '메뉴 +'}</button>
       <nav id="renewal-navigation" aria-label="주 메뉴" className={open ? 'is-open' : ''}>
         <a href="/defense">형사 사건 대응</a>
+        <a href="/defense/warrant#detention-regions">구치소·유치장 대응</a>
         <details className="renewal-mega"><summary>업무 분야 <span>+</span></summary><div className="renewal-mega-content">
           {columns.map((column, i) => <div className="renewal-mega-column" key={i}>{column.map((link, j) => <a className={j === 0 ? 'renewal-mega-title' : ''} href={link.href} key={link.href}>{link.label}</a>)}</div>)}
         </div></details>
