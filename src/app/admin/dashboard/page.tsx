@@ -381,9 +381,9 @@ export default function AdminDashboardPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ categories }),
       })
-      const data = await res.json()
+      const data = await res.json().catch(() => ({ success: false, error: `서버 응답 오류 (HTTP ${res.status})` }))
 
-      if (!data.success || !data.topics || data.topics.length === 0) {
+      if (!res.ok || !data.success || !Array.isArray(data.topics) || data.topics.length === 0) {
         alert(`주제 생성 실패: ${data.error || '알 수 없는 오류'}`)
         setTopicGenerating(false)
         setBulkCurrent('')
@@ -399,7 +399,7 @@ export default function AdminDashboardPage() {
       setTopicGenerating(false)
 
       // 확인 메시지
-      if (!confirm(`AI가 ${topics.length}개 주제를 생성했습니다. 본문 생성을 시작하시겠습니까? (약 ${Math.ceil(topics.length / 3)}~${Math.ceil(topics.length / 2)}분 소요)`)) {
+      if (!confirm(`${data.warning ? `${data.warning}\n\n` : ''}AI가 ${topics.length}개 주제를 생성했습니다. 본문 생성을 시작하시겠습니까? (약 ${Math.ceil(topics.length / 3)}~${Math.ceil(topics.length / 2)}분 소요)`)) {
         setBulkCurrent('')
         return
       }
