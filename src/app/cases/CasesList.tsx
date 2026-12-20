@@ -5,14 +5,49 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { useAdmin } from '@/components/AdminMode'
-import { type SuccessCase, getRandomCaseImage } from '@/lib/cases'
+import { type SuccessCase, getRandomCaseImage, caseCenterPath } from '@/lib/cases'
+import { MAIN_BLOG_CENTER_CATEGORIES, VICTIM_BLOG_CENTER_CATEGORIES } from '@/data/blog-center-categories'
+import caseLinks from '@/data/case-center-links.json'
+
+const ALL_CASES = '전체'
+const VICTIM_CENTER = '/centers'
+const MAIN_CASE_CENTERS = [{ href: ALL_CASES, label: ALL_CASES }, ...MAIN_BLOG_CENTER_CATEGORIES]
+const linkedCases = caseLinks.cases as Record<string, string[]>
+const civilAliases = ['/family', '/inheritance', '/labor', '/real-estate']
+
+// Use the saved center route taxonomy, not the historical display tag/category.
+// Preserve cases with older stored center values or existing legacy links.
+function caseRoutes(c: SuccessCase): string[] {
+  const stored = Array.isArray(c.center_categories) ? c.center_categories : []
+  const normalized = stored.map(caseCenterPath)
+  const routes = stored.some(v => v.startsWith('/')) ? normalized : [...normalized, ...(linkedCases[c.slug] || [])]
+  if (routes.some(p => civilAliases.includes(p))) routes.push('/civil')
+  if (routes.length) return [...new Set(routes)]
+  if (c.representation_side === 'defendant') return ['/defense', ...(c.offense_types?.includes('보이스피싱') ? ['/voice-phishing'] : [])]
+  if (c.representation_side === 'victim') {
+    const legacyVictimArea: Record<string,string> = {
+      sexual_crime: '/centers/sexual-crime', digital_sex_crime: '/centers/sexual-crime',
+      stalking: '/centers/physical-crime', physical_crime: '/centers/physical-crime',
+      property_crime: '/centers/financial-fraud', real_estate: '/centers/real-estate',
+      school_violence: '/centers/school-violence', damages: '/centers/damages',
+    }
+    const area = legacyVictimArea[c.practice_area || '']
+    return area ? [VICTIM_CENTER, area] : [VICTIM_CENTER]
+  }
+  return []
+}
+
+function matchesCenter(c: SuccessCase, selected: string) {
+  return selected === ALL_CASES || caseRoutes(c).some(p => p === selected || p.startsWith(selected + '/'))
+}
 
 export default function CasesList({initialCases = []}: {initialCases?: SuccessCase[]}) {
   const { isEditMode } = useAdmin()
   const reducedMotion = useReducedMotion()
   const [cases, setCases] = useState<SuccessCase[]>(initialCases)
   const [dbReady, setDbReady] = useState(false)
-  const [activeCategory, setActiveCategory] = useState('전체')
+  const [activeCategory, setActiveCategory] = useState(ALL_CASES)
+  const [victimExpanded, setVictimExpanded] = useState(false)
   const [imagePopupId, setImagePopupId] = useState<number | null>(null)
   const [uploading, setUploading] = useState(false)
   const [seeding, setSeeding] = useState(false)
@@ -128,10 +163,14 @@ export default function CasesList({initialCases = []}: {initialCases?: SuccessCa
     }
   }
 
-  const categories = ['전체', ...Array.from(new Set(cases.map(c => c.category)))]
-  const filteredCases = activeCategory === '전체'
-    ? cases
-    : cases.filter(c => c.category === activeCategory)
+  const isVictim = activeCategory === VICTIM_CENTER || activeCategory.startsWith(VICTIM_CENTER + '/')
+  const activeMain = isVictim ? VICTIM_CENTER : activeCategory
+  const filteredCases = cases.filter(c => matchesCenter(c, activeCategory))
+
+  function selectMainCenter(href: string) {
+    setActiveCategory(href)
+    setVictimExpanded(href === VICTIM_CENTER)
+  }
 
   const canEdit = isEditMode && dbReady
 
@@ -154,23 +193,54 @@ export default function CasesList({initialCases = []}: {initialCases?: SuccessCa
           </div>
         )}
 
-        <h2 className="text-2xl sm:text-3xl font-serif font-semibold text-[#1B3B2F] mb-4">로앤이 실제 수행 사례</h2><p className="text-sm text-gray-600 mb-8">기존 공개 기록의 결과와 담당 분야를 확인할 수 있습니다.</p>
-        {/* Category filter */}
-        <div className="archive-filters flex flex-wrap justify-center gap-2 mb-10 sm:mb-16">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              aria-pressed={activeCategory === cat}
-              className={`px-5 py-2.5 text-sm font-medium transition-all duration-300 min-h-[44px] ${
-                activeCategory === cat
-                  ? 'bg-accent text-white'
-                  : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        <h2 className="text-2xl sm:text-3xl font-serif font-semibold text-[#1B3B2F] mb-4">로앤이 실제 수행 사례</h2><p className="text-sm text-gray-600 mb-8">원하시는 센터를 선택해 실제 수행 사례와 사건 결과를 확인하세요.</p>
+        {/* Public filter: same center hierarchy as the legal-information archive. */}
+        <div className="mb-8 sm:mb-12">
+          <nav aria-label="센터별 성공사례" className="flex flex-wrap gap-2">
+            {MAIN_CASE_CENTERS.map((center) => (
+              <button
+                type="button"
+                key={center.href}
+                onClick={() => selectMainCenter(center.href)}
+                aria-pressed={activeMain === center.href}
+                aria-expanded={center.href === VICTIM_CENTER ? isVictim && victimExpanded : undefined}
+                aria-controls={center.href === VICTIM_CENTER ? 'victim-case-subcenters' : undefined}
+                className={`inline-flex items-center gap-1.5 min-h-[44px] rounded-full border px-3.5 sm:px-5 py-2.5 text-sm font-medium transition-colors ${
+                  activeMain === center.href
+                    ? 'border-[#1B3B2F] bg-[#1B3B2F] text-white'
+                    : 'border-[#1B3B2F]/20 text-[#1B3B2F] hover:bg-[#1B3B2F]/5'
+                }`}
+              >
+                {center.label}
+                {center.href === VICTIM_CENTER && (
+                  <span className={`text-xs transition-transform ${isVictim && victimExpanded ? 'rotate-180' : ''}`} aria-hidden="true">⌄</span>
+                )}
+              </button>
+            ))}
+          </nav>
+          {isVictim && victimExpanded && (
+            <div id="victim-case-subcenters" className="mt-3 overflow-hidden rounded-lg border border-[#1B3B2F]/20 bg-white">
+              <div className="flex items-center justify-between border-b border-[#1B3B2F]/10 px-4 py-3">
+                <span className="text-sm font-semibold text-[#1B3B2F]">피해자 전문센터 분야 선택</span>
+                <button type="button" onClick={() => setVictimExpanded(false)} className="min-h-[36px] text-xs text-gray-500 px-2 py-1" aria-label="하위 센터 접기">접기 ↑</button>
+              </div>
+              <nav aria-label="피해자 전문센터 하위 분야" className="max-h-56 overflow-y-auto overscroll-contain">
+                {[{ href: VICTIM_CENTER, label: '피해자 전문센터 전체' }, ...VICTIM_BLOG_CENTER_CATEGORIES].map((center) => (
+                  <button
+                    type="button"
+                    key={center.href}
+                    onClick={() => setActiveCategory(center.href)}
+                    aria-pressed={activeCategory === center.href}
+                    className={`flex w-full items-center justify-between gap-2 text-left min-h-[44px] px-4 py-2.5 text-sm border-b border-[#1B3B2F]/10 last:border-b-0 transition-colors ${activeCategory === center.href ? 'bg-[#edf2ed] text-[#1B3B2F] font-semibold' : 'text-gray-600 hover:bg-gray-50'}`}
+                  >
+                    {center.label}
+                    {activeCategory === center.href && <span aria-hidden="true">✓</span>}
+                  </button>
+                ))}
+              </nav>
+            </div>
+          )}
+          <p aria-live="polite" className="mt-4 text-sm text-gray-500">총 {filteredCases.length}건</p>
         </div>
 
         {/* Cases grid */}
