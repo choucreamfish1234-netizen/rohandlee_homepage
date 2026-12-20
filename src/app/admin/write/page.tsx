@@ -11,7 +11,7 @@ import {
   updatePost,
   getCategoryImagePool,
 } from '@/lib/blog'
-import { BLOG_CENTER_CATEGORIES } from '@/data/blog-center-categories'
+import { BLOG_TOPIC_CENTERS, BLOG_TOPIC_SUBCATEGORIES } from '@/data/blog-center-categories'
 
 function generateSlug(title: string): string {
   return title
@@ -44,7 +44,7 @@ function AdminWritePage() {
   const [naverContent, setNaverContent] = useState('')
   const [excerpt, setExcerpt] = useState('')
   const [metaDescription, setMetaDescription] = useState('')
-  const [category, setCategory] = useState('형사사건')
+  const [category, setCategory] = useState('형사사건 · 음주운전')
   const [tags, setTags] = useState<string[]>([])
   const [tagInput, setTagInput] = useState('')
   const [thumbnailUrl, setThumbnailUrl] = useState('')
@@ -506,13 +506,14 @@ function AdminWritePage() {
               onChange={(e) => setCategory(e.target.value)}
               className="w-full px-3 py-2.5 border border-gray-200 text-sm focus:outline-none focus:border-[#1B3B2F] transition-colors bg-white"
             >
-              <optgroup label="메인 홈페이지 · 7개 분야">
-                {BLOG_CENTER_CATEGORIES.filter(c => c.group === 'main').map(cat => <option key={cat.key} value={cat.key}>{cat.label}</option>)}
-              </optgroup>
-              <optgroup label="피해자 전문센터 · 11개 분야">
-                {BLOG_CENTER_CATEGORIES.filter(c => c.group === 'victim').map(cat => <option key={cat.key} value={cat.key}>{cat.label}</option>)}
-              </optgroup>
-              {!BLOG_CENTER_CATEGORIES.some(cat => cat.key === category) && (
+              {BLOG_TOPIC_CENTERS.map(center => (
+                <optgroup label={center.key} key={center.key}>
+                  {BLOG_TOPIC_SUBCATEGORIES.filter(item => item.parentKey === center.key).map(item => (
+                    <option key={item.key} value={item.key}>{item.label}</option>
+                  ))}
+                </optgroup>
+              ))}
+              {!BLOG_TOPIC_SUBCATEGORIES.some(item => item.key === category) && (
                 <option value={category}>기존 글 분류 · {category}</option>
               )}
             </select>
