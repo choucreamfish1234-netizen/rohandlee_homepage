@@ -49,6 +49,12 @@ export default function BlogListClient({
       )
     : posts
 
+  const PAGE_GROUP_SIZE = 5
+  const groupStart = Math.floor((currentPage - 1) / PAGE_GROUP_SIZE) * PAGE_GROUP_SIZE + 1
+  const groupEnd = Math.min(groupStart + PAGE_GROUP_SIZE - 1, totalPages)
+  const visiblePages = Array.from({ length: Math.max(0, groupEnd - groupStart + 1) }, (_, i) => groupStart + i)
+  const paginationArrow = 'w-9 sm:w-11 h-11 shrink-0 border border-gray-200 text-lg inline-flex items-center justify-center transition-colors'
+
   const showFeatured = featured.length > 0 && !debouncedSearch && currentCategory === '전체' && currentPage === 1
 
   return (
@@ -221,24 +227,28 @@ export default function BlogListClient({
             </div>
 
             {totalPages > 1 && (
-              <nav aria-label="페이지 탐색" className="mt-12 flex justify-center items-center gap-2">
-                {currentPage > 1 ? (
+              <nav aria-label="페이지 탐색" className="mt-12 flex justify-center items-center gap-1 sm:gap-2">
+                {groupStart > 1 ? (
                   <Link
-                    href={buildHref(currentPage - 1, currentCategory)}
-                    className="px-4 py-2.5 text-sm border border-gray-200 hover:bg-gray-50 transition-colors min-h-[44px] inline-flex items-center"
+                    href={buildHref(Math.max(1, groupStart - PAGE_GROUP_SIZE), currentCategory)}
+                    aria-label="이전 5개 페이지"
+                    title="이전 5개 페이지"
+                    className={paginationArrow + ' hover:bg-gray-50'}
                   >
-                    이전
+                    <span aria-hidden="true">‹</span>
                   </Link>
                 ) : (
-                  <span className="px-4 py-2.5 text-sm border border-gray-200 opacity-30 min-h-[44px] inline-flex items-center">
-                    이전
+                  <span aria-disabled="true" aria-label="이전 5개 페이지 없음" className={paginationArrow + ' opacity-30'}>
+                    <span aria-hidden="true">‹</span>
                   </span>
                 )}
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+                {visiblePages.map((p) => (
                   <Link
                     key={p}
                     href={buildHref(p, currentCategory)}
-                    className={`w-11 h-11 text-sm font-medium transition-colors inline-flex items-center justify-center ${
+                    aria-current={currentPage === p ? 'page' : undefined}
+                    aria-label={`${p}페이지`}
+                    className={`w-9 sm:w-11 h-11 shrink-0 text-sm font-medium tabular-nums transition-colors inline-flex items-center justify-center ${
                       currentPage === p
                         ? 'bg-[#1B3B2F] text-white'
                         : 'border border-gray-200 hover:bg-gray-50'
@@ -247,16 +257,18 @@ export default function BlogListClient({
                     {p}
                   </Link>
                 ))}
-                {currentPage < totalPages ? (
+                {groupEnd < totalPages ? (
                   <Link
-                    href={buildHref(currentPage + 1, currentCategory)}
-                    className="px-4 py-2.5 text-sm border border-gray-200 hover:bg-gray-50 transition-colors min-h-[44px] inline-flex items-center"
+                    href={buildHref(groupEnd + 1, currentCategory)}
+                    aria-label="다음 5개 페이지"
+                    title="다음 5개 페이지"
+                    className={paginationArrow + ' hover:bg-gray-50'}
                   >
-                    다음
+                    <span aria-hidden="true">›</span>
                   </Link>
                 ) : (
-                  <span className="px-4 py-2.5 text-sm border border-gray-200 opacity-30 min-h-[44px] inline-flex items-center">
-                    다음
+                  <span aria-disabled="true" aria-label="다음 5개 페이지 없음" className={paginationArrow + ' opacity-30'}>
+                    <span aria-hidden="true">›</span>
                   </span>
                 )}
               </nav>
