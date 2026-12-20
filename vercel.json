@@ -1,7 +1,7 @@
 {
   "functions": {
     "src/app/api/generate-single-blog/route.ts": {
-      "maxDuration": 60
+      "maxDuration": 180
     },
     "src/app/api/generate-blog/route.ts": {
       "maxDuration": 60

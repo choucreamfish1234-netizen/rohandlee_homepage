@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   })
 }
 
-export const revalidate = 3600
+export const dynamic = 'force-dynamic'
 
 const POSTS_PER_PAGE = 12
 
@@ -31,6 +31,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
     .select('id, title, slug, excerpt, category, tags, thumbnail_url, author, status, view_count, published_at, created_at, updated_at', { count: 'exact' })
     .eq('status', 'published')
     .order('published_at', { ascending: false, nullsFirst: false })
+    .order('id', { ascending: false })
 
   const categoryKeys = expandedPublicBlogCategories(category)
   if (categoryKeys) {
@@ -42,13 +43,16 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
     ...(showDetentionGuides(category) ? detentionGuides.map(guideAsPost) : []),
   ]
   const from = (page - 1) * POSTS_PER_PAGE
-  const localPosts = guides.slice(from, from + POSTS_PER_PAGE)
-  const remaining = POSTS_PER_PAGE - localPosts.length
+  // Merge both sources by publication date instead of placing all guides before new articles.
+  // At most guides.length earlier database posts can be displaced by curated guides.
   const dbFrom = Math.max(0, from - guides.length)
-  // Fetch count even when the current page consists entirely of editorial guides.
-  query = query.range(dbFrom, dbFrom + Math.max(1, remaining) - 1)
-  const { data: databasePosts, count } = await query
-  const posts = [...localPosts, ...((databasePosts as BlogPost[] | null) || []).slice(0, remaining).map(cleanPostText)]
+  query = query.range(dbFrom, from + POSTS_PER_PAGE - 1)
+  const { data: databasePosts, count, error } = await query
+  if (error) console.error('blog listing database error', error.message)
+  const dateOf = (post: BlogPost) => post.published_at ? (Date.parse(post.published_at) || 0) : 0
+  const posts = [...guides, ...((databasePosts as BlogPost[] | null) || []).map(cleanPostText)]
+    .sort((a, b) => dateOf(b) - dateOf(a) || b.id - a.id)
+    .slice(from - dbFrom, from - dbFrom + POSTS_PER_PAGE)
   const totalCount = (count || 0) + guides.length
 
   const { data: featured } = await supabaseAdmin

@@ -92,6 +92,7 @@ export default function AdminDashboardPage() {
   // AI topic generation state
   const [generatedTopics, setGeneratedTopics] = useState<GeneratedTopic[]>([])
   const [topicGenerating, setTopicGenerating] = useState(false)
+  const [queueRestored, setQueueRestored] = useState(false)
   const [existingPostCount, setExistingPostCount] = useState<number>(0)
   const [showCategoryPicker, setShowCategoryPicker] = useState(false)
   const [expandedTopicCenters, setExpandedTopicCenters] = useState<Set<string>>(new Set())
@@ -120,6 +121,30 @@ export default function AdminDashboardPage() {
     optimized: { title: string; content: string; description: string; tags: string[] }
   } | null>(null)
   const [seoApplying, setSeoApplying] = useState(false)
+
+  // Persist the work list so a mobile browser refresh does not lose completed work.
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('rohandlee-blog-generation-queue-v2')
+      const parsed = raw ? JSON.parse(raw) : []
+      if (Array.isArray(parsed)) {
+        const restored: GeneratedTopic[] = parsed.slice(0, 30)
+          .filter((t: GeneratedTopic) => t && typeof t.title === 'string' && typeof t.category === 'string')
+          .map((t: GeneratedTopic) => ({ ...t, status: t.status === 'generating' ? 'pending' : t.status || 'pending' }))
+        setGeneratedTopics(restored)
+        setBulkTotal(restored.length)
+        setBulkCompleted(restored.filter(t => t.status === 'done').length)
+        setBulkSkipped(restored.filter(t => t.status === 'skipped').length)
+        setBulkErrors(restored.filter(t => t.status === 'error').length)
+        if (restored.length) { setBulkDone(true); setBulkCurrent('저장된 생성 목록') }
+      }
+    } catch { /* Storage can be disabled by the browser. */ }
+    setQueueRestored(true)
+  }, [])
+  useEffect(() => {
+    if (!queueRestored) return
+    try { localStorage.setItem('rohandlee-blog-generation-queue-v2', JSON.stringify(generatedTopics)) } catch {}
+  }, [queueRestored, generatedTopics])
 
   async function fetchExistingPostCount() {
     try {
@@ -322,44 +347,66 @@ export default function AdminDashboardPage() {
     return new Promise((resolve) => setTimeout(resolve, ms))
   }
 
-  async function generateWithRetry(topic: string, category: string, index: number, title: string, slug: string): Promise<Response> {
-    const controller = new AbortController()
-    const timeout = setTimeout(() => controller.abort(), 55000)
-
-    try {
-      const res = await fetch('/api/generate-single-blog', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ topic, category, index, title, slug }),
-        signal: controller.signal,
-      })
-      clearTimeout(timeout)
-      return res
-    } catch {
-      clearTimeout(timeout)
-      // Retry once on failure
-      console.log(`Retrying ${topic}...`)
-      await sleep(2000)
-      const controller2 = new AbortController()
-      const timeout2 = setTimeout(() => controller2.abort(), 55000)
+  async function generateWithRetry(topic: string, category: string, index: number, title: string, slug: string) {
+    type Result = { success?: boolean; skipped?: boolean; alreadyPublished?: boolean; retryable?: boolean; error?: string; title?: string; slug?: string; category?: string; author?: string; reason?: string; existingTitle?: string }
+    let lastError = '네트워크 오류'
+    for (let attempt = 0; attempt < 3; attempt++) {
+      if (attempt > 0) {
+        if (stopRef.current) throw new Error('중지됨 — 다시 시작할 수 있습니다.')
+        setBulkCurrent(`일시 오류로 재시도 중 (${attempt + 1}/3): ${title}`)
+        await sleep(2500 * (attempt + 1))
+      }
+      const controller = new AbortController()
+      const timeout = setTimeout(() => controller.abort(), 170_000)
       try {
         const res = await fetch('/api/generate-single-blog', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ topic, category, index, title, slug }),
-          signal: controller2.signal,
+          body: JSON.stringify({ topic, category, index, title, slug, stream: true }),
+          signal: controller.signal,
+          cache: 'no-store',
         })
-        clearTimeout(timeout2)
-        return res
+        let data: Result | undefined
+        let status = res.status
+        if (res.headers.get('content-type')?.includes('application/x-ndjson') && res.body) {
+          const reader = res.body.getReader()
+          const decoder = new TextDecoder()
+          let buffer = ''
+          while (true) {
+            const { done, value } = await reader.read()
+            buffer += decoder.decode(value, { stream: !done })
+            const lines = buffer.split('\n')
+            buffer = lines.pop() || ''
+            if (done && buffer.trim()) lines.push(buffer)
+            for (const line of lines) {
+              if (!line.trim()) continue
+              const event = JSON.parse(line)
+              if (event.type === 'result') {
+                data = event.data as Result
+                status = event.status
+              }
+            }
+            if (done) break
+          }
+        } else {
+          data = await res.json().catch(() => undefined) as Result | undefined
+        }
+        if (data?.success) return data
+        lastError = data?.error || `서버 응답 중단 (HTTP ${status})`
+        const retryable = !data || data.retryable === true || (data.retryable !== false && [408, 429, 502, 503, 504].includes(status))
+        if (!retryable) return data || { success: false, error: lastError }
       } catch (err) {
-        clearTimeout(timeout2)
-        throw err
+        lastError = err instanceof Error && err.name === 'AbortError' ? '응답 시간 초과' : '연결이 끊겼습니다. 저장 여부를 재확인합니다.'
+      } finally {
+        clearTimeout(timeout)
       }
     }
+    return { success: false, error: lastError + ' (실패한 주제만 다시 시작 가능)' } as Result
   }
 
   function handleBulkGenerateClick() {
     if (bulkRunning || topicGenerating) return
+    if (generatedTopics.some(t => t.status !== 'done' && t.status !== 'skipped') && !confirm('미완료 주제가 있습니다. 새 목록을 만들면 기존 미완료 목록은 교체됩니다. 계속하시겠습니까?')) return
     setSelectedCategories(new Set())
     setShowCategoryPicker(true)
   }
@@ -379,9 +426,30 @@ export default function AdminDashboardPage() {
       const res = await fetch('/api/generate-topics', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ categories }),
+        body: JSON.stringify({ categories, stream: true }),
+        cache: 'no-store',
       })
-      const data = await res.json().catch(() => ({ success: false, error: `서버 응답 오류 (HTTP ${res.status})` }))
+      let data: { success?: boolean; topics?: GeneratedTopic[]; warning?: string; error?: string } = {}
+      if (res.headers.get('content-type')?.includes('application/x-ndjson') && res.body) {
+        const reader = res.body.getReader()
+        const decoder = new TextDecoder()
+        let buffer = ''
+        while (true) {
+          const { done, value } = await reader.read()
+          buffer += decoder.decode(value, { stream: !done })
+          const lines = buffer.split('\n')
+          buffer = lines.pop() || ''
+          if (done && buffer.trim()) lines.push(buffer)
+          for (const line of lines) {
+            if (!line.trim()) continue
+            const event = JSON.parse(line)
+            if (event.type === 'result') data = event.data
+          }
+          if (done) break
+        }
+      } else {
+        data = await res.json().catch(() => ({ success: false, error: `서버 응답 오류 (HTTP ${res.status})` }))
+      }
 
       if (!res.ok || !data.success || !Array.isArray(data.topics) || data.topics.length === 0) {
         alert(`주제 생성 실패: ${data.error || '알 수 없는 오류'}`)
@@ -399,21 +467,33 @@ export default function AdminDashboardPage() {
       setTopicGenerating(false)
 
       // 확인 메시지
-      if (!confirm(`${data.warning ? `${data.warning}\n\n` : ''}AI가 ${topics.length}개 주제를 생성했습니다. 본문 생성을 시작하시겠습니까? (약 ${Math.ceil(topics.length / 3)}~${Math.ceil(topics.length / 2)}분 소요)`)) {
+      if (!confirm(`${data.warning ? `${data.warning}\n\n` : ''}AI가 ${topics.length}개 주제를 생성했습니다. 본문 생성 및 자동 게시를 시작하시겠습니까? (글당 1~2분 정도, 연결 중단 시 이어서 생성할 수 있습니다.)`)) {
         setBulkCurrent('')
         return
       }
 
-      // === 2단계: 각 주제별 본문 생성 ===
-      setBulkRunning(true)
-      setBulkCompleted(0)
-      setBulkErrors(0)
-      setBulkSkipped(0)
-      setBulkTotal(topics.length)
-      setBulkCurrent('본문 생성 시작...')
-      setBulkResults([])
-      stopRef.current = false
+      await runTopics(topics)
+    } catch (err) {
+      alert(`오류 발생: ${err instanceof Error ? err.message : '알 수 없는 오류'}`)
+      setTopicGenerating(false)
+      setBulkRunning(false)
+      setBulkCurrent('')
+    }
+  }
 
+  async function runTopics(topics: GeneratedTopic[]) {
+    if (bulkRunning) return
+    setBulkRunning(true)
+    setBulkDone(false)
+    setBulkCompleted(topics.filter(t => t.status === 'done').length)
+    setBulkErrors(0)
+    setBulkSkipped(topics.filter(t => t.status === 'skipped').length)
+    setBulkTotal(topics.length)
+    setBulkCurrent('본문 생성 시작...')
+    setBulkResults([])
+    setGeneratedTopics(topics.map(t => t.status === 'done' || t.status === 'skipped' ? t : {...t, status: 'pending', error: undefined}))
+    stopRef.current = false
+    try {
       for (let i = 0; i < topics.length; i++) {
         if (stopRef.current) {
           setBulkCurrent('중지됨')
@@ -425,6 +505,7 @@ export default function AdminDashboardPage() {
         }
 
         const topic = topics[i]
+        if (topic.status === 'done' || topic.status === 'skipped') continue
         const title = topic.title
         const slug = generateSlug(title)
         const category = topic.category
@@ -437,8 +518,7 @@ export default function AdminDashboardPage() {
         setBulkCurrent(`${title} (${author})`)
 
         try {
-          const res = await generateWithRetry(title, category, i, title, slug)
-          const data = await res.json()
+          const data = await generateWithRetry(title, category, i, title, slug)
 
           if (data.skipped) {
             setBulkSkipped((prev) => prev + 1)
@@ -457,7 +537,7 @@ export default function AdminDashboardPage() {
           } else if (data.success) {
             setBulkCompleted((prev) => prev + 1)
             setGeneratedTopics((prev) => prev.map((t, idx) =>
-              idx === i ? { ...t, status: 'done' as const, slug: data.slug } : t
+              idx === i ? { ...t, status: 'done' as const, slug: data.slug, error: undefined } : t
             ))
             setBulkResults((prev) => [...prev, {
               type: 'done',
@@ -503,26 +583,17 @@ export default function AdminDashboardPage() {
           bulkLogRef.current?.scrollTo({ top: bulkLogRef.current.scrollHeight, behavior: 'smooth' })
         }, 100)
 
-        // Wait 5 seconds between requests
+        // Briefly pace requests
         if (i < topics.length - 1 && !stopRef.current) {
-          await sleep(5000)
+          await sleep(1500)
         }
       }
 
+    } finally {
       setBulkDone(true)
-      setBulkCurrent(stopRef.current ? '중지됨' : '완료!')
+      setBulkCurrent(stopRef.current ? '중지됨 — 미완료 주제 이어서 생성 가능' : '생성 종료')
       setBulkRunning(false)
-      fetch('/api/revalidate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ paths: ['/blog'] }),
-      }).catch(() => {})
-      fetchData()
-    } catch (err) {
-      alert(`오류 발생: ${err instanceof Error ? err.message : '알 수 없는 오류'}`)
-      setTopicGenerating(false)
-      setBulkRunning(false)
-      setBulkCurrent('')
+      void fetchData()
     }
   }
 
@@ -923,6 +994,11 @@ export default function AdminDashboardPage() {
           >
             {topicGenerating ? '주제 생성 중...' : bulkRunning ? '본문 생성 중...' : '30개 생성'}
           </button>
+          {!bulkRunning && !topicGenerating && generatedTopics.some(t => t.status !== 'done' && t.status !== 'skipped') && (
+            <button onClick={() => runTopics(generatedTopics)} className="px-5 py-2.5 border border-[#1B3B2F] text-[#1B3B2F] text-sm font-medium rounded">
+              미완료·실패 주제 이어서 생성
+            </button>
+          )}
           {bulkRunning && (
             <button
               onClick={handleStopGeneration}
@@ -997,7 +1073,7 @@ export default function AdminDashboardPage() {
             {generatedTopics.length > 0 && (
               <div className="max-h-72 overflow-y-auto border border-gray-200 bg-white rounded text-xs divide-y divide-gray-100">
                 {generatedTopics.map((t, i) => (
-                  <div key={i} className={`px-4 py-2.5 flex items-center justify-between ${
+                  <div key={i} className={`px-3 py-2.5 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between ${
                     t.status === 'error' ? 'bg-red-50' :
                     t.status === 'skipped' ? 'bg-amber-50' :
                     t.status === 'done' ? 'bg-emerald-50/30' :
@@ -1017,16 +1093,17 @@ export default function AdminDashboardPage() {
                           <span className="text-gray-300">{i + 1}</span>
                         )}
                       </span>
-                      <span className={`truncate ${t.status === 'done' ? 'font-medium text-black' : t.status === 'error' ? 'text-red-600' : 'text-gray-700'}`}>
+                      <span className={`break-words ${t.status === 'done' ? 'font-medium text-black' : t.status === 'error' ? 'text-red-600' : 'text-gray-700'}`}>
                         {t.title}
                       </span>
                     </div>
-                    <div className="flex items-center gap-2 flex-shrink-0 ml-3">
-                      <span className="text-gray-400">{t.category}</span>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0 pl-7 sm:pl-0">
+                      <span className="text-gray-500">{t.category}</span>
                       <span className="text-gray-400">{t.author}</span>
                       {t.error && t.status === 'error' && (
-                        <span className="text-red-400 text-[10px]">{t.error}</span>
+                        <span className="text-red-600 break-words">{t.error}</span>
                       )}
+                      {t.status === 'done' && t.slug && <Link href={'/blog/' + encodeURIComponent(t.slug)} target="_blank" className="text-[#1B3B2F] underline font-medium">공개 글 보기</Link>}
                     </div>
                   </div>
                 ))}

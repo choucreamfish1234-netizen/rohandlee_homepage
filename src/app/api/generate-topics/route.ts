@@ -3,7 +3,7 @@ import { supabaseAdmin } from '@/lib/supabase-admin'
 import { requireAdmin } from '@/lib/admin-auth'
 import { BLOG_TOPIC_SUBCATEGORIES } from '@/data/blog-center-categories'
 
-export const maxDuration = 60
+export const maxDuration = 180
 
 type Topic = { title: string; category: string; author: string }
 type TopicSlot = { category: string; author: string }
@@ -135,13 +135,32 @@ export async function POST(req: NextRequest) {
   const denied = requireAdmin(req)
   if (denied) return denied
 
+  const body = await req.json().catch(() => ({})) as { categories?: unknown; stream?: boolean }
+  if (!body.stream) return generateTopics(body)
+  const encoder = new TextEncoder()
+  return new Response(new ReadableStream<Uint8Array>({
+    start(controller) {
+      let disconnected = false
+      const send = (value: object) => { if (!disconnected) { try { controller.enqueue(encoder.encode(JSON.stringify(value) + '\n')) } catch { disconnected = true } } }
+      send({ type: 'progress' })
+      const heartbeat = setInterval(() => send({ type: 'progress' }), 7000)
+      void generateTopics(body).then(async response => {
+        send({ type: 'result', status: response.status, data: await response.json() })
+      }).catch(() => send({ type: 'result', status: 503, data: { success: false, error: '일시적인 서버 오류' } })).finally(() => {
+        clearInterval(heartbeat)
+        if (!disconnected) { try { controller.close() } catch {} }
+      })
+    },
+  }), { headers: { 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-cache, no-store, no-transform', 'X-Accel-Buffering': 'no' } })
+}
+
+async function generateTopics(body: { categories?: unknown }) {
   try {
     const apiKey = process.env.ANTHROPIC_API_KEY
     if (!apiKey) {
       return NextResponse.json({ success: false, error: 'AI API 키가 설정되지 않았습니다.' }, { status: 500 })
     }
 
-    const body = await req.json().catch(() => ({})) as { categories?: unknown }
     const selected = Array.isArray(body.categories) ? body.categories : []
     const allowed = new Map(BLOG_TOPIC_SUBCATEGORIES.map(category => [category.key, category]))
     const selectedKeys = Array.from(new Set(selected.filter((key): key is string => typeof key === 'string')))
@@ -179,7 +198,7 @@ export async function POST(req: NextRequest) {
     )
 
     // A provider timeout or temporary rate limit must not discard other completed batches.
-    const signal = AbortSignal.timeout(45_000)
+    const signal = AbortSignal.timeout(130_000)
     const settled = await Promise.allSettled(
       batches.map((batch, i) => generateBatch(apiKey, batch, existingTitles, i + 1, signal)),
     )
@@ -195,6 +214,30 @@ export async function POST(req: NextRequest) {
       if (!normalized || used.has(normalized)) continue
       used.add(normalized)
       topics.push(topic)
+    }
+
+    // Refill missing slots (provider failure or duplicate titles) in the same requested specialty.
+    // Avoid shifting the category/author assignments or silently returning 29 instead of 30.
+    for (let refill = 0; refill < 2 && topics.length < TOTAL_TOPICS && !signal.aborted; refill++) {
+      const remaining = new Map<string, number>()
+      for (const t of topics) remaining.set(t.category, (remaining.get(t.category) || 0) + 1)
+      const missing = slots.filter(slot => {
+        const count = remaining.get(slot.category) || 0
+        if (!count) return true
+        remaining.set(slot.category, count - 1)
+        return false
+      })
+      const extraBatches = Array.from({ length: Math.ceil(missing.length / BATCH_SIZE) }, (_, i) => missing.slice(i * BATCH_SIZE, (i + 1) * BATCH_SIZE))
+      const results = await Promise.allSettled(extraBatches.map((batch, i) => generateBatch(apiKey, batch, [...existingTitles, ...topics.map(t => t.title)], 4 + refill * 3 + i, signal)))
+      for (const result of results) {
+        if (result.status !== 'fulfilled') continue
+        for (const topic of result.value) {
+          const key = topic.title.replace(/\s+/g, '').toLowerCase()
+          if (!key || used.has(key)) continue
+          used.add(key)
+          topics.push(topic)
+        }
+      }
     }
 
     if (!topics.length) {
