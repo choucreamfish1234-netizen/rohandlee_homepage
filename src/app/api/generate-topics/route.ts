@@ -3,52 +3,67 @@ import { supabaseAdmin } from '@/lib/supabase-admin'
 import { requireAdmin } from '@/lib/admin-auth'
 import { BLOG_TOPIC_SUBCATEGORIES } from '@/data/blog-center-categories'
 
-export const maxDuration = 30
+export const maxDuration = 60
 
+type Topic = { title: string; category: string; author: string }
+type TopicSlot = { category: string; author: string }
+type AnthropicResponse = {
+  content?: Array<{ type?: string; text?: string }>
+  stop_reason?: string
+}
 
-export async function POST(req: NextRequest) {
-  const denied = requireAdmin(req)
-  if (denied) return denied
-  try {
-    const apiKey = process.env.ANTHROPIC_API_KEY
-    if (!apiKey) {
-      return NextResponse.json({ success: false, error: 'API 키가 설정되지 않았습니다.' }, { status: 500 })
-    }
+const TOTAL_TOPICS = 30
+const BATCH_SIZE = 10
 
-    let categories: string[] = []
+function getTitles(raw: string): string[] {
+  const cleaned = raw.replace(/```(?:json)?/gi, '').trim()
+  const candidates = [cleaned]
+  const objectStart = cleaned.indexOf('{')
+  const objectEnd = cleaned.lastIndexOf('}')
+  const arrayStart = cleaned.indexOf('[')
+  const arrayEnd = cleaned.lastIndexOf(']')
+  if (objectStart >= 0 && objectEnd > objectStart) candidates.push(cleaned.slice(objectStart, objectEnd + 1))
+  if (arrayStart >= 0 && arrayEnd > arrayStart) candidates.push(cleaned.slice(arrayStart, arrayEnd + 1))
+
+  for (const candidate of candidates) {
     try {
-      const body = await req.json()
-      categories = body.categories || []
+      const parsed: unknown = JSON.parse(candidate)
+      const list = Array.isArray(parsed)
+        ? parsed
+        : parsed && typeof parsed === 'object' && 'titles' in parsed
+          ? (parsed as { titles?: unknown }).titles
+          : null
+      if (Array.isArray(list)) {
+        const titles = list.map((item: unknown) =>
+          typeof item === 'string' ? item :
+          item && typeof item === 'object' && 'title' in item && typeof (item as { title: unknown }).title === 'string'
+            ? (item as { title: string }).title : ''
+        ).map(title => title.replace(/^\s*[\d]+[.)]\s*/, '').trim()).filter(Boolean)
+        if (titles.length) return titles
+      }
     } catch {
-      // no body
+      // A fenced or annotated reply may still contain readable numbered lines.
     }
+  }
 
-    const allowed = new Set(BLOG_TOPIC_SUBCATEGORIES.map(c => c.key))
-    categories = Array.isArray(categories) ? Array.from(new Set(categories)).filter(cat => typeof cat === 'string' && allowed.has(cat)) : []
-    if (!categories.length) categories = BLOG_TOPIC_SUBCATEGORIES.map(c => c.key)
+  return cleaned.split('\n').map(line => line
+    .replace(/^\s*(?:[-*]|\d+[.)])\s*/, '')
+    .replace(/^["'“”]+|["'“”]+$/g, '')
+    .trim()
+  ).filter(line => line.length >= 12 && !/[{}\[\]]/.test(line))
+}
 
-    const totalTopics = 30
-    const perCategory = Math.floor(totalTopics / categories.length)
-    const remainder = totalTopics % categories.length
+async function generateBatch(
+  apiKey: string,
+  slots: TopicSlot[],
+  existingTitles: string[],
+  batchNumber: number,
+): Promise<Topic[]> {
+  const requests = slots.map((slot, i) => `${i + 1}. [${slot.category}] 검색형 법률 블로그 제목 하나`).join('\n')
+  const previous = existingTitles.slice(-100).map(title => `- ${title}`).join('\n')
 
-    const distribution = categories.map((cat, i) => {
-      const count = perCategory + (i < remainder ? 1 : 0)
-      const author = BLOG_TOPIC_SUBCATEGORIES.find(item => item.key === cat)?.author || '이유림 변호사'
-      return `- ${cat} ${count}개 (작성자: ${author})`
-    }).join('\n')
-
-    const { data: existing, error: dbError } = await supabaseAdmin
-      .from('blog_posts')
-      .select('title')
-      .eq('status', 'published')
-
-    if (dbError) {
-      return NextResponse.json({ success: false, error: `DB 조회 실패: ${dbError.message}` }, { status: 500 })
-    }
-
-    const existingTitles = (existing || []).map((p: { title: string }) => p.title)
-
-    const topicResponse = await fetch('https://api.anthropic.com/v1/messages', {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -57,77 +72,127 @@ export async function POST(req: NextRequest) {
       },
       body: JSON.stringify({
         model: 'claude-sonnet-4-6',
-        max_tokens: 2000,
-        system: `법률사무소 로앤이의 블로그 주제를 생성하세요.
-
-카테고리별 배분:
-${distribution}
-
-규칙:
-- 센터별 업무에 맞는 주제를 생성하며 형사 피의자 대응과 피해자 대응을 혼동하지 마세요.
-- 검색에 잘 걸리는 구체적인 제목
-- 아래 기존 제목과 절대 중복 금지
-
-반드시 아래 JSON 형식으로만 응답:
-[{"title":"제목","category":"카테고리","author":"작성자"}]
-JSON만 응답. 다른 텍스트 금지.`,
+        max_tokens: attempt === 0 ? 1800 : 2600,
+        system: `당신은 한국 법률사무소의 블로그 편집자입니다.
+아래 분야별로 검색 의도가 구체적인 법률 블로그 제목을 생성합니다.
+형사 피의자 대응과 범죄 피해자 대응을 구별하고, 실제 판례나 성공 결과는 지어내지 마세요.
+반드시 JSON 객체 {"titles":["제목1","제목2",...]}만 출력하세요.
+titles는 요청된 순서대로 정확히 ${slots.length}개의 문자열이어야 합니다.
+카테고리·작성자 값은 출력하지 마세요. 서버가 원래 선택한 값을 직접 적용합니다.
+제목은 25~65자 내외로 구체적이고 서로 중복되지 않게 작성하세요.`,
         messages: [{
           role: 'user',
-          content: `기존 블로그 제목 목록 (중복 금지):\n${existingTitles.join('\n')}\n\n위 제목과 겹치지 않는 새로운 주제 ${totalTopics}개를 JSON 배열로 생성해주세요.`,
+          content: `다음 순서대로 각 분야에 대해 제목을 하나씩 작성하세요. 정확히 ${slots.length}개입니다.\n${requests}\n\n이미 게시된 제목 (가능한 한 피하세요):\n${previous}`,
         }],
       }),
     })
 
-    if (!topicResponse.ok) {
-      const err = await topicResponse.text()
-      console.error('generate-topics: Claude API error', topicResponse.status, err.substring(0, 200))
+    if (!response.ok) {
+      const errorText = await response.text()
+      console.error('generate-topics: provider failure', {
+        batch: batchNumber, status: response.status, attempt: attempt + 1,
+        detail: errorText.slice(0, 250),
+      })
+      if (attempt === 0 && (response.status === 429 || response.status >= 500)) continue
+      throw new Error(`AI 호출 실패 (HTTP ${response.status}, ${batchNumber}번째 묶음)`)
+    }
+
+    const data = await response.json() as AnthropicResponse
+    const raw = (data.content || []).filter(block => block.type === 'text').map(block => block.text || '').join('\n')
+    const titles = getTitles(raw)
+
+    if (titles.length >= slots.length) {
+      return slots.map((slot, index) => ({
+        title: titles[index].slice(0, 160),
+        category: slot.category,
+        author: slot.author,
+      }))
+    }
+
+    console.warn('generate-topics: incomplete batch', {
+      batch: batchNumber, received: titles.length, expected: slots.length,
+      stopReason: data.stop_reason, attempt: attempt + 1, rawLength: raw.length,
+    })
+  }
+  throw new Error(`${batchNumber}번째 묶음에서 AI가 필요한 제목 수를 반환하지 않았습니다. 다시 시도해 주세요.`)
+}
+
+export async function POST(req: NextRequest) {
+  const denied = requireAdmin(req)
+  if (denied) return denied
+
+  try {
+    const apiKey = process.env.ANTHROPIC_API_KEY
+    if (!apiKey) {
+      return NextResponse.json({ success: false, error: 'AI API 키가 설정되지 않았습니다.' }, { status: 500 })
+    }
+
+    const body = await req.json().catch(() => ({})) as { categories?: unknown }
+    const selected = Array.isArray(body.categories) ? body.categories : []
+    const allowed = new Map(BLOG_TOPIC_SUBCATEGORIES.map(category => [category.key, category]))
+    const selectedKeys = Array.from(new Set(selected.filter((key): key is string => typeof key === 'string')))
+      .filter(key => allowed.has(key))
+
+    if (!selectedKeys.length) {
+      return NextResponse.json({ success: false, error: '생성할 하위 전문분야를 하나 이상 선택해 주세요.' }, { status: 400 })
+    }
+
+    const { data: existing, error: dbError } = await supabaseAdmin
+      .from('blog_posts')
+      .select('title')
+      .eq('status', 'published')
+
+    if (dbError) {
+      return NextResponse.json({ success: false, error: '기존 블로그 제목을 불러오지 못했습니다.' }, { status: 500 })
+    }
+
+    const existingTitles = (existing || []).map((post: { title: string }) => post.title)
+    // If more than 30 specialties are selected, distribute the 30 titles across
+    // the whole selection instead of assigning zero output silently at the end.
+    const chosenKeys = selectedKeys.length > TOTAL_TOPICS
+      ? Array.from({ length: TOTAL_TOPICS }, (_, i) =>
+          selectedKeys[Math.floor((i + 0.5) * selectedKeys.length / TOTAL_TOPICS)])
+      : Array.from({ length: TOTAL_TOPICS }, (_, i) => selectedKeys[i % selectedKeys.length])
+
+    const slots: TopicSlot[] = chosenKeys.map(key => ({
+      category: key,
+      author: allowed.get(key)?.author || '이유림 변호사',
+    }))
+
+    const batches = Array.from(
+      { length: Math.ceil(TOTAL_TOPICS / BATCH_SIZE) },
+      (_, i) => slots.slice(i * BATCH_SIZE, (i + 1) * BATCH_SIZE),
+    )
+
+    const generated = (await Promise.all(
+      batches.map((batch, i) => generateBatch(apiKey, batch, existingTitles, i + 1)),
+    )).flat()
+
+    const used = new Set(existingTitles.map(title => title.replace(/\s+/g, '').toLowerCase()))
+    const topics: Topic[] = []
+    for (const topic of generated) {
+      const normalized = topic.title.replace(/\s+/g, '').toLowerCase()
+      if (!normalized || used.has(normalized)) continue
+      used.add(normalized)
+      topics.push(topic)
+    }
+
+    if (!topics.length) {
       return NextResponse.json({
         success: false,
-        error: `AI 주제 생성 실패 (HTTP ${topicResponse.status})`,
-      }, { status: 500 })
-    }
-
-    const topicData = await topicResponse.json()
-    let topicsText = topicData.content?.[0]?.text || ''
-
-    topicsText = topicsText.replace(/```json|```/g, '').trim()
-
-    let topics: { title: string; category: string; author: string }[]
-    try {
-      topics = JSON.parse(topicsText)
-    } catch {
-      const lines = topicsText.split('\n').filter((l: string) => l.includes('"title"'))
-      topics = lines.map((line: string) => {
-        const match = line.match(/"title"\s*:\s*"([^"]+)"/)
-        const catMatch = line.match(/"category"\s*:\s*"([^"]+)"/)
-        const authMatch = line.match(/"author"\s*:\s*"([^"]+)"/)
-        return match ? {
-          title: match[1],
-          category: catMatch?.[1] || '일반',
-          author: authMatch?.[1] || '이유림 변호사',
-        } : null
-      }).filter(Boolean) as { title: string; category: string; author: string }[]
-    }
-
-    // Prevent invented or obsolete categories from being saved by bulk generation.
-    topics = topics.filter(t => t && typeof t.title === 'string' && t.title.trim() && categories.includes(t.category))
-      .map(t => ({ ...t, author: BLOG_TOPIC_SUBCATEGORIES.find(item => item.key === t.category)?.author || '이유림 변호사' }))
-
-    if (topics.length === 0) {
-      return NextResponse.json({ success: false, error: '주제 생성 실패: AI 응답을 파싱할 수 없습니다.' })
+        error: 'AI가 기존 글과 다른 새 주제를 생성하지 못했습니다. 다시 시도해 주세요.',
+      }, { status: 502 })
     }
 
     return NextResponse.json({
       success: true,
       topics,
       existingCount: existingTitles.length,
+      requestedCount: TOTAL_TOPICS,
     })
   } catch (error) {
-    console.error('generate-topics: error', error)
     const message = error instanceof Error ? error.message : '알 수 없는 오류'
-    return NextResponse.json({
-      success: false,
-      error: `서버 오류: ${message}`,
-    }, { status: 500 })
+    console.error('generate-topics: failure', message)
+    return NextResponse.json({ success: false, error: message }, { status: 502 })
   }
 }
