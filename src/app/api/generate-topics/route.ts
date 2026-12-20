@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { requireAdmin } from '@/lib/admin-auth'
-import { BLOG_CENTER_CATEGORIES, getCenterBlogAuthor } from '@/data/blog-center-categories'
+import { BLOG_TOPIC_SUBCATEGORIES } from '@/data/blog-center-categories'
 
 export const maxDuration = 30
 
@@ -23,9 +23,9 @@ export async function POST(req: NextRequest) {
       // no body
     }
 
-    const allowed = new Set(BLOG_CENTER_CATEGORIES.map(c => c.key))
+    const allowed = new Set(BLOG_TOPIC_SUBCATEGORIES.map(c => c.key))
     categories = Array.isArray(categories) ? Array.from(new Set(categories)).filter(cat => typeof cat === 'string' && allowed.has(cat)) : []
-    if (!categories.length) categories = BLOG_CENTER_CATEGORIES.map(c => c.key)
+    if (!categories.length) categories = BLOG_TOPIC_SUBCATEGORIES.map(c => c.key)
 
     const totalTopics = 30
     const perCategory = Math.floor(totalTopics / categories.length)
@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
 
     const distribution = categories.map((cat, i) => {
       const count = perCategory + (i < remainder ? 1 : 0)
-      const author = getCenterBlogAuthor(cat) || '이유림 변호사'
+      const author = BLOG_TOPIC_SUBCATEGORIES.find(item => item.key === cat)?.author || '이유림 변호사'
       return `- ${cat} ${count}개 (작성자: ${author})`
     }).join('\n')
 
@@ -111,7 +111,7 @@ JSON만 응답. 다른 텍스트 금지.`,
 
     // Prevent invented or obsolete categories from being saved by bulk generation.
     topics = topics.filter(t => t && typeof t.title === 'string' && t.title.trim() && categories.includes(t.category))
-      .map(t => ({ ...t, author: getCenterBlogAuthor(t.category) || '이유림 변호사' }))
+      .map(t => ({ ...t, author: BLOG_TOPIC_SUBCATEGORIES.find(item => item.key === t.category)?.author || '이유림 변호사' }))
 
     if (topics.length === 0) {
       return NextResponse.json({ success: false, error: '주제 생성 실패: AI 응답을 파싱할 수 없습니다.' })
