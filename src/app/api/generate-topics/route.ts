@@ -15,7 +15,7 @@ type AnthropicResponse = {
 const TOTAL_TOPICS = 30
 const BATCH_SIZE = 10
 
-function getTitles(raw: string): string[] {
+function getTitles(raw: string, expectedCount: number): string[] {
   const cleaned = raw.replace(/```(?:json)?/gi, '').trim()
   const candidates = [cleaned]
   const objectStart = cleaned.indexOf('{')
@@ -38,19 +38,28 @@ function getTitles(raw: string): string[] {
           typeof item === 'string' ? item :
           item && typeof item === 'object' && 'title' in item && typeof (item as { title: unknown }).title === 'string'
             ? (item as { title: string }).title : ''
-        ).map(title => title.replace(/^\s*[\d]+[.)]\s*/, '').trim()).filter(Boolean)
-        if (titles.length) return titles
+        ).map(title => title.replace(/^\s*[\d]+[.)]\s*/, '').trim())
+        if (titles.length === expectedCount && titles.every(title => title.length >= 12)) return titles
       }
     } catch {
       // A fenced or annotated reply may still contain readable numbered lines.
     }
   }
 
-  return cleaned.split('\n').map(line => line
-    .replace(/^\s*(?:[-*]|\d+[.)])\s*/, '')
-    .replace(/^["'“”]+|["'“”]+$/g, '')
-    .trim()
-  ).filter(line => line.length >= 12 && !/[{}\[\]]/.test(line))
+  // Numbered lines are accepted only if all requested slots are present once.
+  // Never treat explanatory prose as a title or shift a title into another specialty.
+  const numbered = new Map<number, string>()
+  for (const line of cleaned.split('\n')) {
+    const match = line.match(/^\s*(\d+)[.)]\s+(.+?)\s*$/)
+    if (!match) continue
+    const index = Number(match[1])
+    const title = match[2].replace(/^["'“”]+|["'“”]+$/g, '').trim()
+    if (index < 1 || index > expectedCount || numbered.has(index) || title.length < 12 || /[{}\[\]]/.test(title)) return []
+    numbered.set(index, title)
+  }
+  return numbered.size === expectedCount
+    ? Array.from({ length: expectedCount }, (_, index) => numbered.get(index + 1)!)
+    : []
 }
 
 async function generateBatch(
@@ -58,6 +67,7 @@ async function generateBatch(
   slots: TopicSlot[],
   existingTitles: string[],
   batchNumber: number,
+  signal: AbortSignal,
 ): Promise<Topic[]> {
   const requests = slots.map((slot, i) => `${i + 1}. [${slot.category}] 검색형 법률 블로그 제목 하나`).join('\n')
   const previous = existingTitles.slice(-100).map(title => `- ${title}`).join('\n')
@@ -65,6 +75,7 @@ async function generateBatch(
   for (let attempt = 0; attempt < 2; attempt++) {
     const response = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
+      signal,
       headers: {
         'Content-Type': 'application/json',
         'x-api-key': apiKey,
@@ -93,15 +104,18 @@ titles는 요청된 순서대로 정확히 ${slots.length}개의 문자열이어
         batch: batchNumber, status: response.status, attempt: attempt + 1,
         detail: errorText.slice(0, 250),
       })
-      if (attempt === 0 && (response.status === 429 || response.status >= 500)) continue
+      if (attempt === 0 && (response.status === 429 || response.status >= 500) && !signal.aborted) {
+        await new Promise(resolve => setTimeout(resolve, 1200))
+        continue
+      }
       throw new Error(`AI 호출 실패 (HTTP ${response.status}, ${batchNumber}번째 묶음)`)
     }
 
     const data = await response.json() as AnthropicResponse
     const raw = (data.content || []).filter(block => block.type === 'text').map(block => block.text || '').join('\n')
-    const titles = getTitles(raw)
+    const titles = getTitles(raw, slots.length)
 
-    if (titles.length >= slots.length) {
+    if (titles.length === slots.length) {
       return slots.map((slot, index) => ({
         title: titles[index].slice(0, 160),
         category: slot.category,
@@ -164,9 +178,15 @@ export async function POST(req: NextRequest) {
       (_, i) => slots.slice(i * BATCH_SIZE, (i + 1) * BATCH_SIZE),
     )
 
-    const generated = (await Promise.all(
-      batches.map((batch, i) => generateBatch(apiKey, batch, existingTitles, i + 1)),
-    )).flat()
+    // A provider timeout or temporary rate limit must not discard other completed batches.
+    const signal = AbortSignal.timeout(45_000)
+    const settled = await Promise.allSettled(
+      batches.map((batch, i) => generateBatch(apiKey, batch, existingTitles, i + 1, signal)),
+    )
+    const generated = settled.flatMap(result => result.status === 'fulfilled' ? result.value : [])
+    const batchErrors = settled.flatMap((result, index) => result.status === 'rejected'
+      ? [`${index + 1}번째 묶음: ${signal.aborted && result.reason instanceof Error && (result.reason.name === 'TimeoutError' || result.reason.name === 'AbortError') ? 'AI 응답 시간 초과' : result.reason instanceof Error ? result.reason.message : 'AI 요청 실패'}`]
+      : [])
 
     const used = new Set(existingTitles.map(title => title.replace(/\s+/g, '').toLowerCase()))
     const topics: Topic[] = []
@@ -180,7 +200,7 @@ export async function POST(req: NextRequest) {
     if (!topics.length) {
       return NextResponse.json({
         success: false,
-        error: 'AI가 기존 글과 다른 새 주제를 생성하지 못했습니다. 다시 시도해 주세요.',
+        error: batchErrors.length ? batchErrors.join(' / ') : 'AI가 기존 글과 다른 새 주제를 생성하지 못했습니다. 다시 시도해 주세요.',
       }, { status: 502 })
     }
 
@@ -189,6 +209,9 @@ export async function POST(req: NextRequest) {
       topics,
       existingCount: existingTitles.length,
       requestedCount: TOTAL_TOPICS,
+      warning: topics.length < TOTAL_TOPICS
+        ? `30개 중 ${topics.length}개 생성 완료. ${batchErrors.length ? batchErrors.join(' / ') : '중복 제목 제외'}`
+        : undefined,
     })
   } catch (error) {
     const message = error instanceof Error ? error.message : '알 수 없는 오류'
