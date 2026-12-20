@@ -163,7 +163,7 @@ function AdminWritePage() {
           const refreshed = await fetch('/api/revalidate', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ paths: [...new Set(['/blog', `/blog/${slug}`, `/blog/${encodeURIComponent(slug)}`, '/sitemap.xml', '/llms.txt'])] }),
+            body: JSON.stringify({ paths: Array.from(new Set(['/blog', `/blog/${slug}`, `/blog/${encodeURIComponent(slug)}`, '/sitemap.xml', '/llms.txt'])) }),
           })
           if (!refreshed.ok) throw new Error('Public cache refresh failed')
         } catch {
