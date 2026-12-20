@@ -97,7 +97,7 @@ export function editorialCheck(raw: string, title: string) {
   if (/https?:\/\/|<[^>]+>|\]\(/i.test(content)) risk.push('AI 생성 링크 또는 HTML 확인 필요')
   if (/제\s*\d+\s*조|\d{4}\s*(?:도|다|노|고합|고단|가합|가단|두|헌바|헌마)\s*\d+/.test(content)) risk.push('법조문·판례 번호 확인 필요')
   if (/(?:\d+|[일이삼사오육칠팔구십백천]+)\s*(?:년|개월|일|시간|만원|억원|%|퍼센트)\s*(?:이내|이상|이하|까지|의 징역|의 벌금|경과|내에|형|부터|정도)|(?:징역|벌금|합의금|과태료|법정형|공소시효|고소기간|접견시간)[^。\n.!?]{0,20}\d/.test(title+'\n'+content)) risk.push('법적 기한·금액·형량 등 구체적 수치 확인 필요')
-  if (/\d+\s*(?:년|개월|시간|만원|억원|퍼센트|%)|\d+\s*일(?:\s|[이내동안])/u.test(title+'\n'+content) && !risk.includes('법적 기한·금액·형량 등 구체적 수치 확인 필요')) risk.push('구체적인 기간·금액·비율 확인 필요')
+  if (/\d+\s*(?:년|개월|시간|만원|억원|퍼센트|%)|\d+\s*일(?:\s|[이내동안])/.test(title+'\n'+content) && !risk.includes('법적 기한·금액·형량 등 구체적 수치 확인 필요')) risk.push('구체적인 기간·금액·비율 확인 필요')
   if (/(?:직접\s*(?:작성|감수|수행)|변호사가\s*(?:감수|검토)한|로앤이(?:에서|가|는)\s*(?:수행한|승소한|회수한)|실제\s*(?:수행|성공)\s*사례|무조건\s*(?:승소|무죄|기소|회수)|100%\s*(?:승소|회수))/.test(title+'\n'+content) || /성공사례|실제\s*수행\s*사례/.test(title)) risk.push('실제 수행·감수·결과 주장 확인 필요')
   return {content,excerpt,faqs,issues,risk}
 }
