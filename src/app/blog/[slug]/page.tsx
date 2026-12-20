@@ -68,7 +68,8 @@ function buildDescription(post: { seo_description?: string | null; meta_descript
   return '법률사무소 로앤이 법률상식에서 자세한 내용을 확인하세요.'
 }
 
-export const revalidate = 3600
+// Legal articles can be corrected at any time; cap stale content even if on-demand invalidation fails.
+export const revalidate = 60
 
 interface Props {
   params: Promise<{ slug: string }>

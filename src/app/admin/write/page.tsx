@@ -158,11 +158,17 @@ function AdminWritePage() {
       }
       if (saveStatus === 'published') {
         const slug = postData.slug || ''
-        fetch('/api/revalidate', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ paths: ['/blog', `/blog/${slug}`] }),
-        }).catch(() => {})
+        // Await the refresh before navigating away, including the URI-encoded route for Korean slugs.
+        try {
+          const refreshed = await fetch('/api/revalidate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ paths: [...new Set(['/blog', `/blog/${slug}`, `/blog/${encodeURIComponent(slug)}`, '/sitemap.xml', '/llms.txt'])] }),
+          })
+          if (!refreshed.ok) throw new Error('Public cache refresh failed')
+        } catch {
+          alert('글은 저장됐습니다. 공개 페이지 캐시 갱신에 실패했습니다. 잠시 후 실제 공개 화면에서 수정 내용이 표시되는지 확인해주세요.')
+        }
       }
       router.push('/admin/dashboard')
     } catch {
