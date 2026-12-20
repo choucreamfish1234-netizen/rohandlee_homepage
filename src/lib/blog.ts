@@ -1,7 +1,7 @@
 import { supabase } from './supabase'
 import { getRandomImage, getImagePool } from '@/data/random-images'
 import { cleanPostText } from './strip-emphasis'
-import { BLOG_CENTER_CATEGORIES, LEGACY_BLOG_CATEGORIES } from '@/data/blog-center-categories'
+import { BLOG_CENTER_CATEGORIES, BLOG_TOPIC_SUBCATEGORIES, LEGACY_BLOG_CATEGORIES } from '@/data/blog-center-categories'
 
 export interface BlogPost {
   id: number
@@ -27,6 +27,7 @@ export interface BlogPost {
 
 export const CATEGORIES = [
   '전체',
+  ...BLOG_TOPIC_SUBCATEGORIES.map(c => c.key),
   ...BLOG_CENTER_CATEGORIES.map(c => c.key),
   ...LEGACY_BLOG_CATEGORIES,
 ] as const
