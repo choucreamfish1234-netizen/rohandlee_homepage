@@ -8,7 +8,7 @@ import remarkGfm from 'remark-gfm'
 import Image from 'next/image'
 import { type SuccessCase, CASE_IMAGE_POOLS, getRandomCaseImage, PRACTICE_AREAS, OFFENSE_TYPE_OPTIONS, PROCEDURE_STAGE_OPTIONS, SERVICE_OPTIONS, OUTCOME_OPTIONS, CENTER_CATEGORY_OPTIONS, caseCenterPath } from '@/lib/cases'
 
-const CATEGORIES = ['성범죄', '보이스피싱', '전세사기', '스토킹', '재산범죄', '금융사기', '폭행·상해', '성범죄·상해', '부동산·상가', '개인정보보호', '노동·퇴직금', '학교폭력', '일반']
+const CATEGORIES = ['성범죄', '보이스피싱', '전세사기', '스토킹', '재산범죄', '금융사기', '폭행·상해', '성범죄·상해', '부동산·상가', '개인정보보호', '노동·퇴직금', '학교폭력', '성소수자 범죄피해', '일반']
 
 const BADGE_PRESETS: Record<string, { badge_color: string; tag_color: string }> = {
   '성범죄': { badge_color: 'bg-red-50 text-red-700 border-red-200', tag_color: 'bg-red-50 text-red-600' },
@@ -46,6 +46,47 @@ function AdminCasesPage() {
   const [mode, setMode] = useState<'list' | 'edit'>(editId ? 'edit' : 'list')
   const [cases, setCases] = useState<SuccessCase[]>([])
   const [loading, setLoading] = useState(true)
+
+  const [bulkText, setBulkText] = useState('')
+  const [bulkReview, setBulkReview] = useState(false)
+  const [bulkBusy, setBulkBusy] = useState(false)
+  const [bulkResult, setBulkResult] = useState('')
+  const [bulkOpen, setBulkOpen] = useState(false)
+  let bulkItems: Record<string, unknown>[] = []
+  let bulkError = ''
+  if (bulkText.trim()) {
+    try {
+      const value = JSON.parse(bulkText)
+      if (!Array.isArray(value) || !value.length || value.length > 30) throw new Error('1~30개 사례 배열을 입력하세요.')
+      if (value.some(v => !v || typeof v !== 'object' || typeof v.title !== 'string' || !v.title.trim() || typeof v.summary !== 'string' || !v.summary.trim() || typeof v.slug !== 'string' || !/^[a-z0-9가-힣-]+$/.test(v.slug))) throw new Error('각 사례에 제목, 요약, 유효한 slug가 필요합니다.')
+      if (new Set(value.map(v => v.slug)).size !== value.length) throw new Error('중복 slug가 있습니다.')
+      bulkItems = value
+    } catch (e) { bulkError = e instanceof Error ? e.message : 'JSON을 확인하세요.' }
+  }
+  async function importCases() {
+    if (!bulkItems.length || !bulkReview || bulkBusy) return
+    setBulkBusy(true); setBulkResult('')
+    let added = 0, skipped = 0
+    try {
+      const r = await fetch('/api/cases', {cache:'no-store'})
+      const json = await r.json()
+      if (!r.ok || json.source !== 'database') throw new Error('기존 사례 확인 실패. 로그인 상태를 확인하세요.')
+      const known = new Set((json.cases || []).map((c: SuccessCase) => c.slug))
+      for (const item of bulkItems) {
+        if (known.has(item.slug as string)) {skipped++;continue}
+        const allowed = ['slug','title','tag','category','summary','content','badge','badge_color','tag_color','image_url','practice_area','representation_side','offense_types','procedure_stages','services_provided','outcome_types','lawyer_ids','challenge','strategy','result_detail','seo_title','seo_description','center_categories']
+        const payload = Object.fromEntries(allowed.filter(k => k in item).map(k => [k,item[k]]))
+        const post = await fetch('/api/cases',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,published:true,status:'published',anonymization_reviewed:true})})
+        const result = await post.json()
+        if (!post.ok || result.error) throw new Error(result.error || '저장 실패')
+        added++; known.add(item.slug as string)
+        setBulkResult('등록 '+added+'건 · 기존 '+skipped+'건 건너뜀')
+      }
+      setBulkResult('등록 완료: '+added+'건 · 기존 '+skipped+'건 건너뜀')
+      setBulkText('');setBulkReview(false)
+    } catch(e) {setBulkResult('등록 '+added+'건 · 중단: '+(e instanceof Error ? e.message : '오류'))}
+    finally {setBulkBusy(false);fetchCases()}
+  }
 
   // Editor state
   const [title, setTitle] = useState('')
@@ -394,6 +435,19 @@ function AdminCasesPage() {
           >
             + 새 성공사례 작성
           </button>
+        </div>
+
+        <div className="mb-6 border border-gray-200 rounded-lg p-4">
+          <button type="button" className="font-semibold text-sm text-[#1B3B2F] underline" onClick={()=>setBulkOpen(v=>!v)}>{bulkOpen?'일괄 등록 닫기':'성공사례 일괄 등록'}</button>
+          {bulkOpen && <div className="mt-4 space-y-3">
+            <label htmlFor="bulk-case-json" className="block text-sm font-medium">사례 JSON 배열</label>
+            <textarea id="bulk-case-json" className="w-full border border-gray-300 p-3 text-xs min-h-[150px]" value={bulkText} onChange={e=>{setBulkText(e.target.value);setBulkReview(false)}} placeholder="등록할 사례 JSON 배열을 붙여넣으세요." disabled={bulkBusy}/>
+            {bulkError && <p role="alert" className="text-sm text-red-700">{bulkError}</p>}
+            {bulkItems.length>0 && <div><p className="text-sm font-bold">{bulkItems.length}건 등록 예정</p><ul className="text-sm space-y-1 mt-2">{bulkItems.map(item=><li key={String(item.slug)}>{String(item.title)}</li>)}</ul></div>}
+            <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={bulkReview} onChange={e=>setBulkReview(e.target.checked)} disabled={bulkBusy}/> 실제 사건 결과 및 비식별화 검토를 완료했고 홈페이지 공개에 동의합니다.</label>
+            <button type="button" disabled={!bulkReview || !bulkItems.length || bulkBusy} onClick={importCases} className="px-4 py-2 bg-[#1B3B2F] text-white text-sm disabled:opacity-40">{bulkBusy?'등록 중...':'검토한 사례 게시하기'}</button>
+            {bulkResult && <p role="status" className="text-sm">{bulkResult}</p>}
+          </div>}
         </div>
 
         {/* 메인 노출 선택 안내 */}

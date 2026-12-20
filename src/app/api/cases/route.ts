@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache'
 import { withAssignedCaseImage } from '@/lib/case-image'
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase-admin'
@@ -68,6 +69,9 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: error.message }, { status: 500 })
     }
 
+    revalidatePath('/cases')
+    revalidatePath('/sitemap.xml')
+    if (data?.slug) revalidatePath('/cases/' + data.slug)
     return NextResponse.json({ case: data })
   } catch (error) {
     const message = error instanceof Error ? error.message : '알 수 없는 오류'

@@ -190,8 +190,12 @@ export default async function Page({ params }: Props) {
     inLanguage: 'ko',
   } : null
 
+  const faqBlock = caseData.content?.split('## 자주 묻는 질문\n')[1]?.split(/\n(?:## |법률 참고:|---)/)[0] || ''
+  const faq = Array.from(faqBlock.matchAll(/### ([^\n]+)\n\n([\s\S]+?)(?=\n\n### |$)/g), m => ({question: m[1].trim(), answer: m[2].trim()}))
+  const faqLd = faq.length ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(q => ({ '@type':'Question', name:q.question, acceptedAnswer:{'@type':'Answer',text:q.answer} })) } : null
   return (
     <>
+      {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, '\\u003c') }} />}
       {jsonLd && (
         <script
           type="application/ld+json"

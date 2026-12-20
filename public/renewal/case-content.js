@@ -2,8 +2,10 @@
 
 // Native horizontal scrolling keeps touch, keyboard and trackpad navigation responsive.
 (()=>{
- document.querySelectorAll('.case-section:not(.case-archive) .case-grid').forEach((belt,index)=>{
+ function initBelts(){ document.querySelectorAll('.case-section:not(.case-archive) .case-grid').forEach((belt,index)=>{
+  if(belt.dataset.beltInitialized)return;
   if(belt.querySelectorAll('.case-card').length<2)return;
+  belt.dataset.beltInitialized='true';
   const guide=belt.closest('[data-case-collection="guides"]')!==null;
   belt.id ||= 'case-belt-'+index;
   belt.tabIndex=0;belt.setAttribute('role','region');belt.setAttribute('aria-label',guide?'판례·대응 가이드 가로 목록':'사건 기록 가로 목록');
@@ -20,5 +22,27 @@
   belt.addEventListener('scroll',update,{passive:true});
   if('ResizeObserver'in window)new ResizeObserver(update).observe(belt);else addEventListener('resize',update);
   belt.insertAdjacentElement('afterend',controls);update();
- });
+ }); }
+ initBelts();
+ const sections=[...document.querySelectorAll('[data-live-case-center]')];
+ if(!sections.length)return;
+ fetch('/api/cases',{credentials:'same-origin'}).then(r=>r.ok?r.json():Promise.reject()).then(data=>{
+  const records=Array.isArray(data.cases)?data.cases:[];
+  for(const section of sections){
+   const path=section.dataset.liveCaseCenter;
+   const cases=records.filter(c=>c.published===true&&typeof c.slug==='string'&&Array.isArray(c.center_categories)&&c.center_categories.includes(path));
+   if(!cases.length)continue;
+   const grid=section.querySelector('.case-grid');if(!grid)continue;
+   for(const c of cases){
+    const a=document.createElement('a');a.className='case-card';a.href='/cases/'+encodeURIComponent(c.slug);
+    for(const [tag,cls,value] of [['span','eyebrow','실제 수행 사례 · '+(c.tag||'피해자 대리')],['h3','',c.title],['p','',c.summary],['strong','',c.badge],['span','case-read','사례 자세히 보기 ↗']]){
+      const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=String(value||'');a.append(el);
+    }
+    grid.append(a);
+   }
+   section.hidden=false;section.style.removeProperty('display');
+   document.querySelectorAll('[data-live-case-nav]').forEach(n=>{n.hidden=false;n.style.removeProperty('display')});
+  }
+  initBelts();
+ }).catch(()=>{});
 })();
