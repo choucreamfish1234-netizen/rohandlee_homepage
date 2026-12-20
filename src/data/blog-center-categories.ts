@@ -12,7 +12,7 @@ export type BlogCenterCategory = {
 }
 
 export const MAIN_BLOG_CENTER_CATEGORIES: BlogCenterCategory[] = [
-  { key: '형사사건', label: '형사사건', group: 'main', href: '/defense', author: '이유림 변호사' },
+  { key: '형사사건', label: '형사사건', group: 'main', href: '/defense', author: '노채은 변호사' },
   { key: '민사·가사', label: '민사·가사', group: 'main', href: '/civil', author: '이유림 변호사' },
   { key: '채권추심', label: '채권추심', group: 'main', href: '/collection', author: '노채은 변호사' },
   { key: '가상자산·코인', label: '가상자산·코인', group: 'main', href: '/crypto', author: '노채은 변호사' },

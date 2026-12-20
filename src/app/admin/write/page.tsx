@@ -11,7 +11,7 @@ import {
   updatePost,
   getCategoryImagePool,
 } from '@/lib/blog'
-import { BLOG_TOPIC_CENTERS, BLOG_TOPIC_SUBCATEGORIES } from '@/data/blog-center-categories'
+import { BLOG_TOPIC_CENTERS, BLOG_TOPIC_SUBCATEGORIES, getCenterBlogAuthor } from '@/data/blog-center-categories'
 
 function generateSlug(title: string): string {
   return title
@@ -45,6 +45,9 @@ function AdminWritePage() {
   const [excerpt, setExcerpt] = useState('')
   const [metaDescription, setMetaDescription] = useState('')
   const [category, setCategory] = useState('형사사건 · 음주운전')
+  const newPostAuthor = !editId && (category === '형사사건' || category.startsWith('형사사건 · '))
+    ? getCenterBlogAuthor(category)
+    : undefined
   const [tags, setTags] = useState<string[]>([])
   const [tagInput, setTagInput] = useState('')
   const [thumbnailUrl, setThumbnailUrl] = useState('')
@@ -139,6 +142,7 @@ function AdminWritePage() {
       excerpt: excerpt.trim() || content.trim().substring(0, 200),
       meta_description: metaDescription.trim() || excerpt.trim() || title.trim(),
       category,
+      ...(newPostAuthor ? { author: newPostAuthor } : {}),
       tags,
       thumbnail_url: thumbnailUrl.trim() || getCategoryImagePool(category)[0],
       status: saveStatus,
