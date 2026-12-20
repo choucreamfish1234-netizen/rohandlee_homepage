@@ -4,3 +4,5 @@
 .case-article{color:#28342a}.case-article .eyebrow{color:#87937e}
 
 .case-guide-section{background:#edf0e9}.case-guide-card .eyebrow{color:#34543b}.case-guide-card .case-read{margin-top:auto;padding-top:18px}.case-section .case-card:focus-visible,.case-heading>a:focus-visible{outline:2px solid #34543b;outline-offset:5px}.case-guide-section .case-heading h2{max-width:22em}
+
+.case-section .case-thumbnail{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin:0 0 20px;background:#e6e9e3;border-radius:4px}.case-section .case-card:has(.case-thumbnail){padding-top:16px}

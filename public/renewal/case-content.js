@@ -24,24 +24,51 @@
   belt.insertAdjacentElement('afterend',controls);update();
  }); }
  initBelts();
+ // The refreshed center pages may contain a static, formerly published case belt.
+ // Keep it as a fallback if the service is unavailable, but synchronize the
+ // visible belt from the published database on every successful load.
+ const centerPath=location.pathname.replace(/\/$/,'');
+ if(/^\/centers\/[^/]+$/.test(centerPath)){
+  document.querySelectorAll('section.case-section#cases:not([data-case-collection])').forEach(section=>{
+   if(!section.dataset.liveCaseCenter)section.dataset.liveCaseCenter=centerPath;
+  });
+ }
  const sections=[...document.querySelectorAll('[data-live-case-center]')];
  if(!sections.length)return;
- fetch('/api/cases',{credentials:'same-origin'}).then(r=>r.ok?r.json():Promise.reject()).then(data=>{
-  const records=Array.isArray(data.cases)?data.cases:[];
+ fetch('/api/cases',{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(data=>{
+  if(data.source!=='database'||!Array.isArray(data.cases))return;
+  const records=data.cases;
   for(const section of sections){
    const path=section.dataset.liveCaseCenter;
-   const cases=records.filter(c=>c.published===true&&typeof c.slug==='string'&&Array.isArray(c.center_categories)&&c.center_categories.includes(path));
-   if(!cases.length)continue;
+   const cases=records.filter(c=>c.published===true&&typeof c.slug==='string'&&Array.isArray(c.center_categories)&&c.center_categories.some(v=>typeof v==='string'&&(v===path||v.startsWith(path+'/')||(c.representation_side==='victim'&&v===path.slice('/centers/'.length))))).sort((a,b)=>(b.sort_order??b.id??0)-(a.sort_order??a.id??0));
    const grid=section.querySelector('.case-grid');if(!grid)continue;
+   if(!cases.length){
+    section.hidden=true;section.style.display='none';
+    document.querySelectorAll('[data-live-case-nav],.section-nav a').forEach(n=>{if(n.getAttribute('href')==='#'+section.id){n.hidden=true;n.style.display='none'}});
+    continue;
+   }
+   const cards=[];
    for(const c of cases){
     const a=document.createElement('a');a.className='case-card';a.href='/cases/'+encodeURIComponent(c.slug);
+    if(typeof c.image_url==='string'&&c.image_url){
+     try{
+      const url=new URL(c.image_url,location.origin);
+      if(url.protocol==='https:'||url.origin===location.origin){
+       const img=document.createElement('img');img.className='case-thumbnail';img.src=url.href;
+       img.alt='법률 사건 설명용 이미지';img.loading='lazy';img.decoding='async';img.width=800;img.height=450;
+       img.addEventListener('error',()=>img.remove(),{once:true});a.append(img);
+      }
+     }catch{}
+    }
     for(const [tag,cls,value] of [['span','eyebrow','실제 수행 사례 · '+(c.tag||'피해자 대리')],['h3','',c.title],['p','',c.summary],['strong','',c.badge],['span','case-read','사례 자세히 보기 ↗']]){
       const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=String(value||'');a.append(el);
     }
-    grid.append(a);
+    cards.push(a);
    }
+   grid.replaceChildren(...cards);grid.scrollLeft=0;
    section.hidden=false;section.style.removeProperty('display');
-   document.querySelectorAll('[data-live-case-nav]').forEach(n=>{n.hidden=false;n.style.removeProperty('display')});
+   document.querySelectorAll('[data-live-case-nav],.section-nav a').forEach(n=>{if(n.getAttribute('href')==='#'+section.id){n.hidden=false;n.style.removeProperty('display')}});
+   grid.dispatchEvent(new Event('scroll'));
   }
   initBelts();
  }).catch(()=>{});
