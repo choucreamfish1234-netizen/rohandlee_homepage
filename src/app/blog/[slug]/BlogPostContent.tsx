@@ -16,6 +16,7 @@ import {
   getReadingTime,
   formatDate,
 } from '@/lib/blog'
+import { resolveLawyer, lawyers, articleAuthorLabel } from '@/lib/lawyer-identity'
 import { topicForCategory } from '@/lib/topic-clusters'
 import { useConsultation } from '@/components/ConsultationProvider'
 
@@ -123,7 +124,7 @@ export default function BlogPostContent({ slug, initialPost }: { slug: string; i
               <circle cx="12" cy="7" r="4" />
               <path d="M5.5 21a6.5 6.5 0 0 1 13 0" />
             </svg>
-            {post.author}
+            {resolveLawyer(post.author) ? <Link className="underline underline-offset-2" href={lawyers[resolveLawyer(post.author)!].path}>{articleAuthorLabel(post.author)}</Link> : articleAuthorLabel(post.author)}
           </span>
           <span className="flex items-center gap-1.5">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -309,28 +310,27 @@ export default function BlogPostContent({ slug, initialPost }: { slug: string; i
 
 function AuthorProfileBox({ author, category, images }: { author: string; category: string; images: Record<string, string> }) {
   const topic = topicForCategory(category)
-  const isLee = (topic?.author || author || '').includes('이유림')
-  const name = isLee ? '이유림' : '노채은'
-  const profileUrl = isLee ? '/lawyers/lee-yurim' : '/lawyers/roh-chaeeun'
-  const specialty = isLee ? '성범죄·범죄피해 법률 조력' : '형사사건·재산범죄 대응'
-  const desc = isLee
-    ? '성폭력·스토킹·디지털성범죄 피해자를 대리하며, 베스트셀러 《피해자 감별사회》 공동저자(박영사). 피해자 지원 앱 《진심의 무게》를 직접 개발.'
-    : '중앙대·경북대 법전원 졸업. 대법원 국선변호인. 보이스피싱·전세사기 피해 구제 전문. 《피해자 감별사회》 공동저자(박영사).'
+  const authorName = resolveLawyer(author)
+  const fieldName = resolveLawyer(topic?.author)
+  const name = authorName || fieldName
+  const profile = name ? lawyers[name] : null
   const center = topic ? { name: topic.label, href: topic.path } : undefined
 
   return (
     <div className="mt-12 space-y-4">
-      <div className="p-5 sm:p-6 bg-gray-50 rounded-2xl flex flex-col sm:flex-row gap-4 items-center sm:items-start">
-        <Link href={profileUrl} className="flex-shrink-0">
-          <Image src={images[name] || '/images/lawyers/lawyer-lee.svg'} alt={`${name} 변호사`} width={64} height={64} className="w-16 h-16 rounded-full object-cover" />
+      {profile && name && <div className="p-5 sm:p-6 bg-gray-50 rounded-2xl flex flex-col sm:flex-row gap-4 items-center sm:items-start">
+        <Link href={profile.path} className="flex-shrink-0">
+          <Image src={images[name] || getFallbackImage(name)} alt={name+' 대표변호사'} width={64} height={64} className="w-16 h-16 rounded-full object-cover" unoptimized />
         </Link>
         <div className="text-center sm:text-left">
-          <Link href={profileUrl} className="font-medium text-gray-900 hover:text-[#1B3B2F] transition-colors">{name} 변호사</Link>
-          <p className="text-sm text-gray-500">법률사무소 로앤이 대표변호사 | {specialty}</p>
-          <p className="text-xs text-gray-400 mt-1 leading-relaxed">{desc}</p>
-          <Link href={profileUrl} className="inline-block mt-2 text-xs text-[#1B3B2F] font-medium hover:underline">프로필 보기 &rarr;</Link>
+          <p className="text-xs text-gray-500 mb-1">{authorName ? '발행 변호사' : '관련 업무 담당 변호사'}</p>
+          <Link href={profile.path} className="font-medium text-gray-900 hover:text-[#1B3B2F]">{name} 대표변호사</Link>
+          <p className="text-sm text-gray-600">{profile.specialty}</p>
+          <p className="text-xs text-gray-500 mt-1 leading-relaxed">{profile.bio}</p>
+          {fieldName && authorName && fieldName !== authorName && <Link href={lawyers[fieldName].path} className="block mt-2 text-sm text-[#1B3B2F] underline">해당 분야 담당: {fieldName} 변호사</Link>}
+          <Link href={profile.path} className="inline-block mt-2 text-xs text-[#1B3B2F] font-medium hover:underline">프로필 보기 &rarr;</Link>
         </div>
-      </div>
+      </div>}
 
       <div className="p-5 sm:p-6 bg-[#1B3B2F] rounded-2xl text-center">
         <p className="text-white font-semibold text-sm mb-3">법률 상담이 필요하신가요?</p>

@@ -1,3 +1,4 @@
+import { firmEntity, lawyerReference } from '@/lib/lawyer-identity'
 import GuideConsultationButton from './GuideConsultationButton'
 import Link from 'next/link'
 import ReactMarkdown from 'react-markdown'
@@ -12,8 +13,9 @@ export default function DetentionGuideArticle({ guide }: { guide: DetentionGuide
   const schema = {
     '@context': 'https://schema.org', '@type': 'Article', headline: guide.title,
     description: guide.excerpt, datePublished: guide.publishedAt, dateModified: guide.publishedAt,
-    author: { '@type': 'Organization', name: '법률사무소 로앤이', url: GUIDE_BASE },
-    publisher: { '@type': 'Organization', name: '법률사무소 로앤이', url: GUIDE_BASE },
+    author: firmEntity(),
+    publisher: firmEntity(),
+    mentions: lawyerReference('노채은'),
     mainEntityOfPage: url, inLanguage: 'ko-KR', image: `${GUIDE_BASE}${guide.cover}`,
     citation: guide.sources.map(s => s.url),
   }
@@ -24,7 +26,7 @@ export default function DetentionGuideArticle({ guide }: { guide: DetentionGuide
       <p className="text-sm tracking-widest mb-4">{guide.city} · 가족을 위한 안내</p>
       <h1 className="text-[2rem] sm:text-5xl font-semibold leading-[1.35] tracking-tight break-keep">{guide.title}</h1>
       <p className="mt-6 text-lg leading-8 text-[#46594d]">{guide.excerpt}</p>
-      <p className="text-sm text-[#59695d] mt-6">형사 피의자 대응 담당 <Link className="underline" href="/lawyers/roh-chaeeun">노채은 대표변호사</Link> · <time dateTime={guide.publishedAt}>{guide.publishedAt.slice(0,10)}</time></p>
+      <p className="text-sm text-[#59695d] mt-6">발행: 법률사무소 로앤이 · 형사 피의자 대응 담당 <Link className="underline" href="/lawyers/roh-chaeeun">노채은 대표변호사</Link> · <time dateTime={guide.publishedAt}>{guide.publishedAt.slice(0,10)}</time></p>
       {region && <Link href={detentionRegionHref(region.slug)} className="block mt-5 border border-[#afc1ae] p-4 font-medium bg-white/70">{region.name} 변호인접견·경찰서 유치장 대응 바로가기 ↗</Link>}
       <img src={guide.cover} alt={`${guide.city} 가족 안내: ${guide.title}`} width="1200" height="630" className="w-full h-auto my-10" />
       <div className="prose prose-lg max-w-none prose-headings:text-[#263c30] prose-headings:tracking-tight prose-h2:text-2xl prose-h2:mt-12 prose-p:leading-[1.9] prose-li:leading-[1.9] prose-strong:text-[#183b29] text-[#384c40] break-keep">

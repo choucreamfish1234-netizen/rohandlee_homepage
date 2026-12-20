@@ -1,3 +1,4 @@
+import { firmEntity, resolveLawyer, lawyerReference } from '@/lib/lawyer-identity'
 import { canonicalCaseSlug, normalizeOriginalCase } from '@/lib/original-cases'
 import { permanentRedirect, notFound } from 'next/navigation'
 import TopicClusterLinks from '@/components/TopicClusterLinks'
@@ -153,12 +154,9 @@ export default async function Page({ params }: Props) {
     : undefined
   const aeo = caseAeo(caseData)
   const pageUrl = baseUrl + casePath(caseData)
-  const firm = { '@type': 'Organization', '@id': baseUrl + '/#organization', name: '법률사무소 로앤이', url: baseUrl }
+  const firm = firmEntity()
   const ldDesc = caseDescription(caseData)
-  const profiles = aeo.actualLawyers.map(name => ({
-    '@type': 'Person', name,
-    ...(name === '이유림' ? { url: baseUrl + '/lawyers/lee-yurim' } : name === '노채은' ? { url: baseUrl + '/lawyers/roh-chaeeun' } : {}),
-  }))
+  const profiles = aeo.actualLawyers.map(name => { const known = resolveLawyer(name); return known ? lawyerReference(known) : { '@type':'Person', name } })
 
   const jsonLd = caseData ? {
     '@context': 'https://schema.org',

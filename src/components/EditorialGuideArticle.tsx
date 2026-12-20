@@ -1,3 +1,4 @@
+import { firmEntity, lawyerReference } from '@/lib/lawyer-identity'
 import GuideConsultationButton from './GuideConsultationButton'
 import Link from 'next/link'
 import ReactMarkdown from 'react-markdown'
@@ -24,8 +25,9 @@ export default function EditorialGuideArticle({
     {
       '@context': 'https://schema.org', '@type': 'Article', headline: guide.title,
       description: guide.excerpt, datePublished: published, dateModified: published,
-      author: { '@type': 'Organization', name: '법률사무소 로앤이', url: GUIDE_BASE },
-      publisher: { '@type': 'Organization', name: '법률사무소 로앤이', url: GUIDE_BASE },
+      author: firmEntity(),
+      publisher: firmEntity(),
+      ...(series.key === 'defense' ? { mentions: lawyerReference('노채은') } : {}),
       mainEntityOfPage: url, inLanguage: 'ko-KR', image: `${GUIDE_BASE}${guide.cover}`,
       keywords: guide.keyword, articleSection: series.category,
       citation: guide.sources.map((s) => s.url),
@@ -54,7 +56,7 @@ export default function EditorialGuideArticle({
       <p className="text-sm tracking-widest mb-4">{series.category} · {guide.keyword}</p>
       <h1 className="text-[2rem] sm:text-5xl font-semibold leading-[1.35] tracking-tight break-keep">{guide.title}</h1>
       <p className="mt-6 text-lg leading-8 text-[#46594d]">{guide.excerpt}</p>
-      <p className="text-sm text-[#59695d] mt-6">법률사무소 로앤이 {series.team} · <time dateTime={published}>{dateLabel}</time></p>
+      <p className="text-sm text-[#59695d] mt-6">법률사무소 로앤이 {series.team}{series.key === 'defense' && <> · 형사 피의자 대응 담당 <Link className="underline" href="/lawyers/roh-chaeeun">노채은 대표변호사</Link></>} · <time dateTime={published}>{dateLabel}</time></p>
       <img src={guide.cover} alt={guide.title} width="1200" height="630" className="w-full h-auto my-10" />
       <div className="prose prose-lg max-w-none prose-headings:text-[#263c30] prose-headings:tracking-tight prose-h2:text-2xl prose-h2:mt-12 prose-h3:text-lg prose-p:leading-[1.9] prose-li:leading-[1.9] prose-a:text-[#1B3B2F] prose-a:underline-offset-4 text-[#384c40] break-keep">
         <ReactMarkdown remarkPlugins={[remarkGfm]}>{guide.body}</ReactMarkdown>

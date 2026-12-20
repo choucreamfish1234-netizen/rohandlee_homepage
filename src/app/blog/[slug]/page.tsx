@@ -1,3 +1,4 @@
+import { articleAuthor, articleAuthorLabel, firmEntity, resolveLawyer } from '@/lib/lawyer-identity'
 import { brandedTitle } from '@/lib/page-metadata'
 import DetentionGuideArticle from '@/components/DetentionGuideArticle'
 import EditorialGuideArticle from '@/components/EditorialGuideArticle'
@@ -105,7 +106,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: brandedTitle(guide.title) }, description: guide.excerpt,
     alternates: { canonical: `${GUIDE_BASE}/blog/${guide.slug}` },
     openGraph: { type: 'article', title: brandedTitle(guide.title), description: guide.excerpt,
-      url: `${GUIDE_BASE}/blog/${guide.slug}`, publishedTime: guide.publishedAt, modifiedTime: guide.publishedAt, authors: ['노채은 변호사'],
+      url: `${GUIDE_BASE}/blog/${guide.slug}`, publishedTime: guide.publishedAt, modifiedTime: guide.publishedAt, authors: ['법률사무소 로앤이'],
       images: [{ url: `${GUIDE_BASE}${guide.cover}`, width: 1200, height: 630, alt: guide.title }] },
     twitter: { card: 'summary_large_image', title: brandedTitle(guide.title), description: guide.excerpt, images: [`${GUIDE_BASE}${guide.cover}`] },
     robots: { index: true, follow: true },
@@ -151,7 +152,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: 'ko_KR',
       publishedTime: post.published_at || post.created_at,
       modifiedTime: post.updated_at || post.published_at || post.created_at,
-      authors: [post.author || '이유림 변호사'],
+      authors: [articleAuthorLabel(post.author)],
       images: [ogImage],
     },
     twitter: {
@@ -191,35 +192,8 @@ export default async function Page({ params }: Props) {
 
   const postDescription = buildDescription(post)
 
-  // Author info mapping for JSON-LD
-  const authorName = post.author || '이유림 변호사'
-  const isLeeYurim = authorName.includes('이유림')
-  const victimBook = {
-    '@type': 'Book' as const,
-    name: '피해자 감별사회',
-    publisher: { '@type': 'Organization' as const, name: '박영사' },
-    url: 'https://product.kyobobook.co.kr/detail/S000220843163',
-  }
-  const authorJsonLd = {
-    '@type': 'Person' as const,
-    '@id': isLeeYurim ? 'https://lawfirmrohandlee.com/lawyers/lee-yurim' : 'https://lawfirmrohandlee.com/lawyers/roh-chaeeun',
-    name: isLeeYurim ? '이유림' : '노채은',
-    url: isLeeYurim ? 'https://lawfirmrohandlee.com/lawyers/lee-yurim' : 'https://lawfirmrohandlee.com/lawyers/roh-chaeeun',
-    jobTitle: '대표변호사',
-    affiliation: {
-      '@type': 'LegalService' as const,
-      name: '법률사무소 로앤이',
-    },
-    knowsAbout: isLeeYurim
-      ? ['성폭력 피해자 대리', '스토킹 피해자 대리', '디지털성범죄 피해자 대리', '피해자 권리']
-      : ['보이스피싱 피해 구제', '전세사기', '개인회생', '개인파산'],
-    author: isLeeYurim
-      ? [victimBook, { '@type': 'Book' as const, name: '바이브코딩 바이블' }]
-      : victimBook,
-    ...(isLeeYurim ? {
-      creator: { '@type': 'SoftwareApplication' as const, name: '진심의무게', applicationCategory: 'LegalService', url: 'https://lawfirmrohandlee.com/apps/sincerity' },
-    } : {}),
-  }
+  // Match the stored byline; a practice-area lead is not automatically an author.
+  const authorJsonLd = articleAuthor(post.author)
 
   // Extract FAQ from markdown content for FAQPage schema
   function extractFaqFromContent(content: string): { question: string; answer: string }[] {
@@ -265,11 +239,7 @@ export default async function Page({ params }: Props) {
     '@type': 'Article',
     headline: post.title,
     author: authorJsonLd,
-    publisher: {
-      '@type': 'Organization',
-      name: '법률사무소 로앤이',
-      url: baseUrl,
-    },
+    publisher: firmEntity(),
     datePublished: post.published_at || post.created_at,
     dateModified: post.updated_at || post.created_at,
     image: post.thumbnail_url || undefined,
@@ -304,7 +274,7 @@ export default async function Page({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       {faqJsonLd && (
         <script
@@ -314,7 +284,7 @@ export default async function Page({ params }: Props) {
       )}
       <ViewCounter postId={post.id} />
       <BlogPostContent slug={decodedSlug} initialPost={post as BlogPost} />
-      {topic && <TopicClusterLinks topics={[topic]} excludeBlog={decodedSlug} author={topic.author} />}
+      {topic && <TopicClusterLinks topics={[topic]} excludeBlog={decodedSlug} author={resolveLawyer(post.author) || topic.author} />}
     </>
   )
 }

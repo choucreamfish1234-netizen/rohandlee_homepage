@@ -94,9 +94,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       })),
     ]),
 
-    { url: `${baseUrl}/lawyers/lee-yurim`, lastModified: '2025-08-15', changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${baseUrl}/lawyers/roh-chaeeun`, lastModified: '2025-08-25', changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${baseUrl}/lawyers`, lastModified: '2025-08-25', changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${baseUrl}/lawyers/lee-yurim`, lastModified: '2026-12-20', changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${baseUrl}/lawyers/roh-chaeeun`, lastModified: '2026-12-20', changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${baseUrl}/lawyers`, lastModified: '2026-12-20', changeFrequency: 'monthly', priority: 0.8 },
 
     { url: `${baseUrl}/cases`, lastModified: PRACTICE_LASTMOD, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${baseUrl}/blog`, lastModified: new Date().toISOString(), changeFrequency: 'daily', priority: 0.8 },
