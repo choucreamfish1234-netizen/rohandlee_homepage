@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { type BlogPost, getAllPosts, getAdminStats, deletePost, updatePost, formatDate } from '@/lib/blog'
 import { supabase } from '@/lib/supabase'
-import { BLOG_CENTER_CATEGORIES, getCenterBlogAuthor } from '@/data/blog-center-categories'
+import { BLOG_TOPIC_CENTERS, BLOG_TOPIC_SUBCATEGORIES, BLOG_TOPIC_CATEGORY_KEYS, getCenterBlogAuthor } from '@/data/blog-center-categories'
 
 interface GeneratedTopic {
   title: string
@@ -16,7 +16,7 @@ interface GeneratedTopic {
   slug?: string
 }
 
-const CENTER_CATEGORIES = BLOG_CENTER_CATEGORIES
+const CENTER_CATEGORIES = BLOG_TOPIC_SUBCATEGORIES
 
 function getAuthorByCategory(category: string): string {
   return getCenterBlogAuthor(category) || '이유림 변호사'
@@ -94,6 +94,7 @@ export default function AdminDashboardPage() {
   const [topicGenerating, setTopicGenerating] = useState(false)
   const [existingPostCount, setExistingPostCount] = useState<number>(0)
   const [showCategoryPicker, setShowCategoryPicker] = useState(false)
+  const [expandedTopicCenters, setExpandedTopicCenters] = useState<Set<string>>(new Set())
   const [selectedCategories, setSelectedCategories] = useState<Set<string>>(new Set())
 
   // Delete all state
@@ -1332,57 +1333,60 @@ export default function AdminDashboardPage() {
 
       {/* Category Picker Modal */}
       {showCategoryPicker && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={() => setShowCategoryPicker(false)}>
-          <div className="bg-white rounded-xl p-8 max-w-md w-full shadow-2xl" onClick={e => e.stopPropagation()}>
-            <h3 className="text-lg font-bold text-black mb-2">블로그 주제 카테고리 선택</h3>
-            <p className="text-sm text-gray-500 mb-6">
-              현재 홈페이지의 메인 7개 분야와 피해자 전문센터 11개 분야 중 선택하세요. 선택한 분야에 30개 주제를 배분합니다.
-            </p>
-            <div className="space-y-2 mb-6">
-              {CENTER_CATEGORIES.map((cat, index) => (
-                <div key={cat.key}>
-                  {(index === 0 || index === 7) && <p className="text-xs font-semibold text-[#1B3B2F] pt-3 pb-2">{index === 0 ? '메인 홈페이지 · 7개 분야' : '피해자 전문센터 · 11개 분야'}</p>}
-                <label key={cat.key} className={`flex items-center gap-3 px-4 py-3 border rounded cursor-pointer transition-colors ${selectedCategories.has(cat.key) ? 'border-[#1B3B2F] bg-[#1B3B2F]/5' : 'border-gray-200 hover:bg-gray-50'}`}>
-                  <input
-                    type="checkbox"
-                    checked={selectedCategories.has(cat.key)}
-                    onChange={() => {
-                      setSelectedCategories(prev => {
-                        const next = new Set(prev)
-                        if (next.has(cat.key)) next.delete(cat.key)
-                        else next.add(cat.key)
-                        return next
-                      })
-                    }}
-                    className="w-4 h-4 accent-[#1B3B2F]"
-                  />
-                  <div className="flex-1">
-                    <span className="text-sm font-medium text-black">{cat.label}</span>
-                    <span className="text-xs text-gray-400 ml-2">({cat.author})</span>
-                  </div>
-                </label>
-                </div>
-              ))}
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-3 sm:p-4" onClick={() => setShowCategoryPicker(false)}>
+          <div role="dialog" aria-modal="true" aria-labelledby="blog-topic-title" className="bg-white rounded-xl w-full max-w-xl shadow-2xl flex flex-col min-h-0 max-h-[calc(100dvh-24px)] sm:max-h-[85dvh]" onClick={e => e.stopPropagation()}>
+            <div className="shrink-0 px-5 pt-5 pb-3 sm:px-7 sm:pt-6 border-b border-gray-100">
+              <h3 id="blog-topic-title" className="text-lg font-bold text-black">블로그 주제 선택</h3>
+              <p className="text-sm text-gray-500 mt-2">홈페이지에 게시된 센터를 눌러 하위 전문 분야를 선택하세요. 총 30개 주제를 배분합니다.</p>
             </div>
-            <div className="flex items-center justify-between">
-              <button
-                onClick={() => {
-                  if (selectedCategories.size === CENTER_CATEGORIES.length) setSelectedCategories(new Set())
-                  else setSelectedCategories(new Set(CENTER_CATEGORIES.map(c => c.key)))
-                }}
-                className="text-xs text-[#1B3B2F] font-medium hover:underline"
-              >
-                {selectedCategories.size === CENTER_CATEGORIES.length ? '전체 해제' : '전체 선택'}
-              </button>
-              <div className="flex items-center gap-3">
-                <button onClick={() => setShowCategoryPicker(false)} className="px-5 py-2.5 border border-gray-200 text-sm text-gray-600 hover:bg-gray-50 transition-colors rounded">취소</button>
-                <button
-                  onClick={() => handleBulkGenerate(Array.from(selectedCategories))}
-                  disabled={selectedCategories.size === 0}
-                  className="px-5 py-2.5 bg-[#1B3B2F] text-white text-sm font-medium hover:bg-[#1B3B2F]/90 disabled:opacity-50 transition-colors rounded"
-                >
-                  {selectedCategories.size > 0 ? `${selectedCategories.size}개 카테고리로 30개 생성` : '카테고리를 선택하세요'}
-                </button>
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-3 sm:px-7" style={{WebkitOverflowScrolling:'touch'}}>
+              {BLOG_TOPIC_CENTERS.map(center => {
+                const isOpen = expandedTopicCenters.has(center.key)
+                const children = CENTER_CATEGORIES.filter(item => item.parentKey === center.key)
+                const selectedCount = children.filter(item => selectedCategories.has(item.key)).length
+                return (
+                  <div key={center.key} className="border-b border-gray-200">
+                    <button type="button" aria-expanded={isOpen} onClick={() => setExpandedTopicCenters(prev => {
+                      const next = new Set(prev)
+                      if (next.has(center.key)) next.delete(center.key)
+                      else next.add(center.key)
+                      return next
+                    })} className="w-full flex items-center justify-between gap-2 text-left py-4">
+                      <span className="font-semibold text-[#1B3B2F] text-sm">{center.key}
+                        <span className="ml-2 text-xs text-gray-400 font-normal">{selectedCount ? `${selectedCount}개 선택 / ` : ''}{children.length}개 하위 분야</span>
+                      </span>
+                      <span aria-hidden="true" className="text-xl text-[#1B3B2F]">{isOpen ? '−' : '+'}</span>
+                    </button>
+                    {isOpen && (
+                      <div className="pl-2 pb-4 space-y-2">
+                        <button type="button" className="text-xs text-[#1B3B2F] underline py-1" onClick={() => setSelectedCategories(prev => {
+                          const next = new Set(prev)
+                          const allSelected = children.every(item => next.has(item.key))
+                          children.forEach(item => allSelected ? next.delete(item.key) : next.add(item.key))
+                          return next
+                        })}>{children.every(item => selectedCategories.has(item.key)) ? '이 센터 전체 해제' : '이 센터 전체 선택'}</button>
+                        {children.map(item => (
+                          <label key={item.key} className="flex items-start gap-3 rounded border border-gray-200 p-3 cursor-pointer hover:bg-gray-50">
+                            <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-[#1B3B2F]" checked={selectedCategories.has(item.key)} onChange={() => setSelectedCategories(prev => {
+                              const next = new Set(prev)
+                              if (next.has(item.key)) next.delete(item.key)
+                              else next.add(item.key)
+                              return next
+                            })}/>
+                            <span className="flex-1 text-sm text-gray-800">{item.label}<span className="block mt-1 text-xs text-gray-400">{item.author}</span></span>
+                          </label>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )
+              })}
+            </div>
+            <div className="shrink-0 border-t border-gray-200 bg-white px-5 py-4 sm:px-7 flex items-center justify-between gap-3">
+              <button type="button" className="text-xs text-[#1B3B2F] underline shrink-0" onClick={() => setSelectedCategories(prev => prev.size === BLOG_TOPIC_CATEGORY_KEYS.length ? new Set() : new Set(BLOG_TOPIC_CATEGORY_KEYS))}>{selectedCategories.size === BLOG_TOPIC_CATEGORY_KEYS.length ? '전체 해제' : '전체 선택'}</button>
+              <div className="flex items-center gap-2">
+                <button type="button" onClick={() => setShowCategoryPicker(false)} className="px-3 py-2.5 text-sm border rounded">취소</button>
+                <button type="button" disabled={!selectedCategories.size} onClick={() => handleBulkGenerate(Array.from(selectedCategories))} className="px-4 py-2.5 text-sm text-white bg-[#1B3B2F] rounded disabled:opacity-50">{selectedCategories.size ? `${selectedCategories.size}개 분야로 30개 생성` : '분야를 선택하세요'}</button>
               </div>
             </div>
           </div>

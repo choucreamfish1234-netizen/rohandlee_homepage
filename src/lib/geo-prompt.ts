@@ -1,4 +1,4 @@
-import { getCenterBlogAuthor } from '@/data/blog-center-categories'
+import { getCenterBlogAuthor, BLOG_TOPIC_SUBCATEGORIES } from '@/data/blog-center-categories'
 
 /**
  * GEO (Generative Engine Optimization) 프롬프트 모듈
@@ -6,7 +6,7 @@ import { getCenterBlogAuthor } from '@/data/blog-center-categories'
  */
 
 export function getAuthorByCategory(category: string): string {
-  const author = getCenterBlogAuthor(category)
+  const author = BLOG_TOPIC_SUBCATEGORIES.find(item => item.key === category)?.author || getCenterBlogAuthor(category)
   if (author) return author
   return ['재산범죄', '재산회복', '채권추심', '부동산', '채무구제'].includes(category)
     ? '노채은 변호사'
