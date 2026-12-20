@@ -6,10 +6,10 @@ import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   type BlogPost,
-  CATEGORIES,
   getCategoryImagePool,
   formatDate,
 } from '@/lib/blog'
+import { PUBLIC_BLOG_CATEGORIES, PUBLIC_VICTIM_SUBCATEGORIES, publicBlogSelection, VICTIM_BLOG_KEY } from '@/lib/blog-category-filter'
 
 function buildHref(page: number, category: string) {
   const params = new URLSearchParams()
@@ -36,6 +36,10 @@ export default function BlogListClient({
 }) {
   const [search, setSearch] = useState('')
   const [debouncedSearch, setDebouncedSearch] = useState('')
+  const selection = publicBlogSelection(currentCategory)
+  const isVictim = selection.main === VICTIM_BLOG_KEY
+  const [victimExpanded, setVictimExpanded] = useState(isVictim)
+  useEffect(() => { setVictimExpanded(isVictim) }, [isVictim, currentCategory])
 
   useEffect(() => {
     const timer = setTimeout(() => setDebouncedSearch(search), 300)
@@ -140,21 +144,58 @@ export default function BlogListClient({
             />
           </div>
 
-          <nav aria-label="카테고리 필터" className="flex flex-wrap gap-2">
-            {CATEGORIES.map((cat) => (
+          <nav aria-label="센터별 법률정보" className="flex flex-wrap gap-2">
+            {PUBLIC_BLOG_CATEGORIES.map((cat) => (
               <Link
                 key={cat}
                 href={buildHref(1, cat)}
-                className={`px-4 py-2.5 text-xs font-medium transition-colors min-h-[40px] inline-flex items-center ${
-                  currentCategory === cat
+                scroll={false}
+                aria-current={selection.main === cat ? 'page' : undefined}
+                aria-expanded={cat === VICTIM_BLOG_KEY ? isVictim && victimExpanded : undefined}
+                aria-controls={cat === VICTIM_BLOG_KEY ? 'victim-blog-subcategories' : undefined}
+                onClick={() => { if (cat === VICTIM_BLOG_KEY) setVictimExpanded(true) }}
+                className={`px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-medium transition-colors min-h-[40px] inline-flex items-center gap-1.5 ${
+                  selection.main === cat
                     ? 'bg-[#1B3B2F] text-white'
                     : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                 }`}
               >
                 {cat}
+                {cat === VICTIM_BLOG_KEY && (
+                  <span className={`text-[11px] transition-transform ${isVictim && victimExpanded ? 'rotate-180' : ''}`} aria-hidden="true">⌄</span>
+                )}
               </Link>
             ))}
           </nav>
+          {isVictim && victimExpanded && (
+            <div id="victim-blog-subcategories" className="mt-3 border border-gray-200 bg-white">
+              <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
+                <span className="text-sm font-semibold text-[#1B3B2F]">피해자 전문센터 분야 선택</span>
+                <button type="button" onClick={() => setVictimExpanded(false)} className="text-xs text-gray-500 px-2 py-1" aria-label="하위 센터 접기">접기 ↑</button>
+              </div>
+              <nav aria-label="피해자 전문센터 하위 분야" className="max-h-56 overflow-y-auto overscroll-contain">
+                {[
+                  {key:VICTIM_BLOG_KEY,label:'피해자 전문센터 전체'},
+                  ...PUBLIC_VICTIM_SUBCATEGORIES,
+                ].map((sub) => {
+                  const active = (selection.victimSub || VICTIM_BLOG_KEY) === sub.key
+                  return (
+                    <Link
+                      key={sub.key}
+                      href={buildHref(1, sub.key)}
+                      scroll={false}
+                      aria-current={active ? 'page' : undefined}
+                      className={`flex justify-between items-center min-h-[44px] px-4 py-2.5 text-sm border-b border-gray-100 last:border-b-0 transition-colors ${active ? 'bg-[#edf2ed] text-[#1B3B2F] font-semibold' : 'text-gray-600 hover:bg-gray-50'}`}
+                    >
+                      {sub.label}
+                      {active && <span aria-hidden="true">✓</span>}
+                    </Link>
+                  )
+                })}
+              </nav>
+            </div>
+          )}
+
         </motion.div>
 
         <p className="text-xs text-gray-400 mb-6">

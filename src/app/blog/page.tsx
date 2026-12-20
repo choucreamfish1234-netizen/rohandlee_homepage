@@ -1,11 +1,12 @@
 import { detentionGuides, guideAsPost } from '@/lib/detention-guides'
-import { categorySeries, guideAsPost as editorialAsPost, publishedGuides } from '@/lib/editorial-guides'
+import { guideAsPost as editorialAsPost, publishedGuides, SERIES } from '@/lib/editorial-guides'
 import type { Metadata } from 'next'
 import { getPageSeo } from '@/lib/seo'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import type { BlogPost } from '@/lib/blog'
 import BlogListClient from './BlogListClient'
 import { cleanPostText } from '@/lib/strip-emphasis'
+import { expandedPublicBlogCategories, isEditorialGuideInPublicFilter, showDetentionGuides } from '@/lib/blog-category-filter'
 
 export async function generateMetadata(): Promise<Metadata> {
   return getPageSeo('/blog', {
@@ -31,13 +32,14 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
     .eq('status', 'published')
     .order('published_at', { ascending: false, nullsFirst: false })
 
-  if (category !== '전체') {
-    query = query.eq('category', category)
+  const categoryKeys = expandedPublicBlogCategories(category)
+  if (categoryKeys) {
+    query = query.in('category', categoryKeys)
   }
 
   const guides = [
-    ...(category === '전체' ? publishedGuides() : categorySeries(category) ? publishedGuides(categorySeries(category)) : []).map(editorialAsPost),
-    ...(category === '전체' || category === '법률정보' ? detentionGuides.map(guideAsPost) : []),
+    ...publishedGuides().filter(guide => isEditorialGuideInPublicFilter(category, SERIES[guide.series].category, guide.link)).map(editorialAsPost),
+    ...(showDetentionGuides(category) ? detentionGuides.map(guideAsPost) : []),
   ]
   const from = (page - 1) * POSTS_PER_PAGE
   const localPosts = guides.slice(from, from + POSTS_PER_PAGE)
