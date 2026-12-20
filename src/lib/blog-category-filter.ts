@@ -54,6 +54,8 @@ export function expandedPublicBlogCategories(category: string): string[] | null 
   if (victim && (victim.key === category || victim.label === category)) {
     return unique([victim.key, victim.label, ...(victimLegacy[victim.label] || [])])
   }
+  // Preserve old recovery articles in the actual collection process category.
+  if (category === '채권추심 · 가압류·강제집행·회수 절차') return [category, '재산회복', '재산회복 전담센터', '채무구제']
   // Existing deep category URLs retain their exact historical filter.
   return [category]
 }

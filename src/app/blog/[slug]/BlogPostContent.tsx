@@ -12,18 +12,17 @@ import {
   type BlogPost,
   getPostBySlug,
   getAdjacentPosts,
-  getRelatedPosts,
   getCategoryImagePool,
   getReadingTime,
   formatDate,
 } from '@/lib/blog'
+import { topicForCategory } from '@/lib/topic-clusters'
 import { useConsultation } from '@/components/ConsultationProvider'
 
 export default function BlogPostContent({ slug, initialPost }: { slug: string; initialPost?: BlogPost | null }) {
   const [post, setPost] = useState<BlogPost | null>(initialPost ?? null)
   const [loading, setLoading] = useState(!initialPost)
   const [adjacent, setAdjacent] = useState<{ prev: { title: string; slug: string } | null; next: { title: string; slug: string } | null }>({ prev: null, next: null })
-  const [related, setRelated] = useState<BlogPost[]>([])
   const [lawyerImages, setLawyerImages] = useState<Record<string, string>>({ '이유림': getFallbackImage('이유림'), '노채은': getFallbackImage('노채은') })
 
   useEffect(() => {
@@ -37,7 +36,6 @@ export default function BlogPostContent({ slug, initialPost }: { slug: string; i
       if (initialPost.published_at) {
         getAdjacentPosts(initialPost.published_at).then(setAdjacent)
       }
-      getRelatedPosts(initialPost.category, initialPost.id).then(setRelated)
       return
     }
 
@@ -50,7 +48,6 @@ export default function BlogPostContent({ slug, initialPost }: { slug: string; i
           if (data.published_at) {
             getAdjacentPosts(data.published_at).then(setAdjacent)
           }
-          getRelatedPosts(data.category, data.id).then(setRelated)
         }
       } catch {
         setPost(null)
@@ -292,13 +289,13 @@ export default function BlogPostContent({ slug, initialPost }: { slug: string; i
         <div className="rounded-2xl bg-gradient-to-br from-[#1B3B2F] to-[#2d5a47] p-6 sm:p-10 text-center shadow-xl">
           <h3 className="text-lg sm:text-xl font-bold text-white mb-3">법률사무소 로앤이에 상담하기</h3>
           <p className="text-sm text-white/70 mb-6 sm:mb-8 max-w-md mx-auto">
-            전문 변호사가 끝까지 함께합니다. 지금 바로 무료 상담을 신청하세요.
+            전문 변호사가 끝까지 함께합니다. 현재 상황에 맞는 상담을 예약하세요.
           </p>
           <button
             onClick={() => openConsultation()}
             className="bg-white text-[#1B3B2F] text-sm font-semibold px-8 py-3.5 rounded-full hover:bg-white/90 transition-colors shadow-md min-h-[48px]"
           >
-            무료 상담 신청
+            상담 예약 바로가기
           </button>
         </div>
 
@@ -306,67 +303,20 @@ export default function BlogPostContent({ slug, initialPost }: { slug: string; i
         <AuthorProfileBox author={post.author} category={post.category} images={lawyerImages} />
       </motion.article>
 
-      {/* Related Posts */}
-      {related.length > 0 && (
-        <div className="max-w-5xl mx-auto px-6 md:px-4 mt-16">
-          <h2 className="text-lg font-bold text-black mb-8 flex items-center gap-2">
-            <span className="w-1.5 h-1.5 bg-[#1B3B2F] rounded-full" />
-            관련 글 더보기
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {related.map((r) => (
-              <Link key={r.id} href={`/blog/${r.slug}`} className="group block bg-white border border-gray-100 rounded-xl overflow-hidden hover:shadow-lg transition-all duration-300">
-                <div className="aspect-[16/10] bg-gray-100 overflow-hidden">
-                  <Image
-                    src={r.thumbnail_url || getCategoryImagePool(r.category)[0]}
-                    alt={r.title}
-                    width={800}
-                    height={500}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-5">
-                  <span className="text-xs text-[#1B3B2F] font-semibold">{r.category}</span>
-                  <h3 className="mt-1.5 text-sm font-semibold text-black group-hover:text-[#1B3B2F] transition-colors line-clamp-2">
-                    {r.title}
-                  </h3>
-                  {r.excerpt && (
-                    <p className="mt-2 text-xs text-gray-500 line-clamp-2">{r.excerpt}</p>
-                  )}
-                  <p className="mt-3 text-xs text-gray-400">
-                    {formatDate(r.published_at || r.created_at)}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
     </section>
   )
 }
 
-const CATEGORY_TO_CENTER: Record<string, { name: string; href: string }> = {
-  '성범죄': { name: '성범죄 피해자 전담센터', href: '/centers/sexual-crime' },
-  '재산범죄': { name: '금융사기 피해자 전담센터', href: '/centers/financial-fraud' },
-  '신체범죄': { name: '신체범죄 피해 전담센터', href: '/centers/physical-crime' },
-  '명예훼손': { name: '성범죄 피해자 전담센터', href: '/centers/sexual-crime' },
-  '부동산': { name: '부동산 피해 전담센터', href: '/centers/real-estate' },
-  '재산회복': { name: '재산회복 전담센터', href: '/centers/asset-recovery' },
-  '손해배상': { name: '손해배상 전담센터', href: '/centers/damages' },
-  '학교폭력': { name: '학교폭력 전문센터', href: '/centers/school-violence' },
-  '채무구제': { name: '재산회복 전담센터', href: '/centers/asset-recovery' },
-}
-
 function AuthorProfileBox({ author, category, images }: { author: string; category: string; images: Record<string, string> }) {
-  const isLee = author?.includes('이유림') || ['성범죄', '일반'].includes(category)
+  const topic = topicForCategory(category)
+  const isLee = (topic?.author || author || '').includes('이유림')
   const name = isLee ? '이유림' : '노채은'
   const profileUrl = isLee ? '/lawyers/lee-yurim' : '/lawyers/roh-chaeeun'
-  const specialty = isLee ? '성범죄 피해자 전문' : '재산범죄·재산회복 전문'
+  const specialty = isLee ? '성범죄·범죄피해 법률 조력' : '형사사건·재산범죄 대응'
   const desc = isLee
     ? '성폭력·스토킹·디지털성범죄 피해자를 대리하며, 베스트셀러 《피해자 감별사회》 공동저자(박영사). 피해자 지원 앱 《진심의 무게》를 직접 개발.'
     : '중앙대·경북대 법전원 졸업. 대법원 국선변호인. 보이스피싱·전세사기 피해 구제 전문. 《피해자 감별사회》 공동저자(박영사).'
-  const center = CATEGORY_TO_CENTER[category]
+  const center = topic ? { name: topic.label, href: topic.path } : undefined
 
   return (
     <div className="mt-12 space-y-4">

@@ -5,49 +5,22 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { useAdmin } from '@/components/AdminMode'
-import { type SuccessCase, getRandomCaseImage, caseCenterPath } from '@/lib/cases'
+import { type SuccessCase, getRandomCaseImage } from '@/lib/cases'
 import { MAIN_BLOG_CENTER_CATEGORIES, VICTIM_BLOG_CENTER_CATEGORIES } from '@/data/blog-center-categories'
-import caseLinks from '@/data/case-center-links.json'
+import { caseMatchesTopic, topicForPath } from '@/lib/topic-clusters'
 
 const ALL_CASES = '전체'
 const VICTIM_CENTER = '/centers'
 const MAIN_CASE_CENTERS = [{ href: ALL_CASES, label: ALL_CASES }, ...MAIN_BLOG_CENTER_CATEGORIES]
-const linkedCases = caseLinks.cases as Record<string, string[]>
-const civilAliases = ['/family', '/inheritance', '/labor', '/real-estate']
+function matchesCenter(c: SuccessCase, selected: string) { return selected === ALL_CASES || caseMatchesTopic(c,selected) }
 
-// Use the saved center route taxonomy, not the historical display tag/category.
-// Preserve cases with older stored center values or existing legacy links.
-function caseRoutes(c: SuccessCase): string[] {
-  const stored = Array.isArray(c.center_categories) ? c.center_categories : []
-  const normalized = stored.map(caseCenterPath)
-  const routes = stored.some(v => v.startsWith('/')) ? normalized : [...normalized, ...(linkedCases[c.slug] || [])]
-  if (routes.some(p => civilAliases.includes(p))) routes.push('/civil')
-  if (routes.length) return Array.from(new Set(routes))
-  if (c.representation_side === 'defendant') return ['/defense', ...(c.offense_types?.includes('보이스피싱') ? ['/voice-phishing'] : [])]
-  if (c.representation_side === 'victim') {
-    const legacyVictimArea: Record<string,string> = {
-      sexual_crime: '/centers/sexual-crime', digital_sex_crime: '/centers/sexual-crime',
-      stalking: '/centers/physical-crime', physical_crime: '/centers/physical-crime',
-      property_crime: '/centers/financial-fraud', real_estate: '/centers/real-estate',
-      school_violence: '/centers/school-violence', damages: '/centers/damages',
-    }
-    const area = legacyVictimArea[c.practice_area || '']
-    return area ? [VICTIM_CENTER, area] : [VICTIM_CENTER]
-  }
-  return []
-}
-
-function matchesCenter(c: SuccessCase, selected: string) {
-  return selected === ALL_CASES || caseRoutes(c).some(p => p === selected || p.startsWith(selected + '/'))
-}
-
-export default function CasesList({initialCases = []}: {initialCases?: SuccessCase[]}) {
+export default function CasesList({initialCases = [], initialCenter = ALL_CASES}: {initialCases?: SuccessCase[]; initialCenter?: string}) {
   const { isEditMode } = useAdmin()
   const reducedMotion = useReducedMotion()
   const [cases, setCases] = useState<SuccessCase[]>(initialCases)
   const [dbReady, setDbReady] = useState(false)
-  const [activeCategory, setActiveCategory] = useState(ALL_CASES)
-  const [victimExpanded, setVictimExpanded] = useState(false)
+  const [activeCategory, setActiveCategory] = useState(initialCenter)
+  const [victimExpanded, setVictimExpanded] = useState(initialCenter.startsWith('/centers'))
   const [imagePopupId, setImagePopupId] = useState<number | null>(null)
   const [uploading, setUploading] = useState(false)
   const [seeding, setSeeding] = useState(false)
@@ -164,7 +137,7 @@ export default function CasesList({initialCases = []}: {initialCases?: SuccessCa
   }
 
   const isVictim = activeCategory === VICTIM_CENTER || activeCategory.startsWith(VICTIM_CENTER + '/')
-  const activeMain = isVictim ? VICTIM_CENTER : activeCategory
+  const activeMain = isVictim ? VICTIM_CENTER : MAIN_CASE_CENTERS.find(c=>activeCategory===c.href||activeCategory.startsWith(c.href + '/'))?.href || activeCategory
   const filteredCases = cases.filter(c => matchesCenter(c, activeCategory))
 
   function selectMainCenter(href: string) {
@@ -240,7 +213,7 @@ export default function CasesList({initialCases = []}: {initialCases?: SuccessCa
               </nav>
             </div>
           )}
-          <p aria-live="polite" className="mt-4 text-sm text-gray-500">총 {filteredCases.length}건</p>
+          <p aria-live="polite" className="mt-4 text-sm text-gray-500">{activeCategory !== ALL_CASES && topicForPath(activeCategory) ? topicForPath(activeCategory)?.label + ' · ' : ''}총 {filteredCases.length}건</p>
         </div>
 
         {/* Cases grid */}

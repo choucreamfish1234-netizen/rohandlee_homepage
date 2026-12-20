@@ -8,6 +8,7 @@ import { supabaseAdmin } from '@/lib/supabase-admin'
 import { normalizeOriginalCases } from '@/lib/original-cases'
 import { withAssignedCaseImage } from '@/lib/case-image'
 import type { SuccessCase } from '@/lib/cases'
+import { topicForPath, caseMatchesTopic } from '@/lib/topic-clusters'
 
 export const revalidate = 3600
 export async function generateMetadata(): Promise<Metadata> {
@@ -17,13 +18,15 @@ export async function generateMetadata(): Promise<Metadata> {
   })
 }
 
-export default async function Page() {
+export default async function Page({searchParams}: {searchParams: Promise<{center?: string}>}) {
+  const {center} = await searchParams
+  const selectedTopic = typeof center === 'string' ? topicForPath(center) : undefined
   let records: SuccessCase[] = []
   try {
     const { data } = await supabaseAdmin.from('success_cases').select('*').eq('published',true).order('sort_order',{ascending:true})
     if (data) records = normalizeOriginalCases(data).map(withAssignedCaseImage)
   } catch { /* The public list can recover on the client. */ }
-  const itemList = {'@context':'https://schema.org','@type':'ItemList',name:'법률사무소 로앤이 실제 수행 사례',itemListElement:records.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.title,url:'https://lawfirmrohandlee.com/cases/'+encodeURIComponent(c.slug)}))}
+  const itemList = {'@context':'https://schema.org','@type':'ItemList',name:'법률사무소 로앤이 실제 수행 사례',itemListElement:(selectedTopic ? records.filter(c=>caseMatchesTopic(c,selectedTopic.path)) : records).map((c,i)=>({'@type':'ListItem',position:i+1,name:c.title,url:'https://lawfirmrohandlee.com/cases/'+encodeURIComponent(c.slug)}))}
   return <>
     <JsonLd data={itemList} />
     <Breadcrumb items={[{name:'홈',href:'/'},{name:'성공사례'}]} />
@@ -33,7 +36,7 @@ export default async function Page() {
         <div className="lg:col-span-5"><p className="text-sm sm:text-base text-[#1C1C1A]/65 leading-relaxed">실제 공개 사건 기록에서 확인할 수 있는 쟁점과 대응, 절차 결과를 정리했습니다. 사건별 결과는 사실관계와 입증자료에 따라 다릅니다.</p></div>
       </div>
     </section>
-    <CasesList initialCases={records} />
+    <CasesList initialCases={records} initialCenter={selectedTopic?.path} />
     <section className="max-w-7xl mx-auto px-5 sm:px-8 py-12 border-t border-[#1B3B2F]/15"><h2 className="text-2xl font-serif font-semibold text-[#1B3B2F]">공개 판례와 사건 대응 가이드</h2><p className="mt-3 text-sm leading-relaxed">공식 판례 분석과 일반 법률 안내는 실제 수임 사례와 구분하여 제공합니다.</p><Link className="mt-4 inline-block font-semibold underline underline-offset-4 text-[#1B3B2F]" href="/case-guides">판례·사건 대응 가이드 전체 보기 ↗</Link></section>
   </>
 }

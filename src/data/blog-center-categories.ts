@@ -329,7 +329,7 @@ export const BLOG_TOPIC_SUBCATEGORIES: BlogTopicSubcategory[] = BLOG_TOPIC_CENTE
     label: child.label,
     href: child.href,
     parentKey: center.key,
-    author,
+    author: center.key === '형사사건' ? '노채은 변호사' : (VICTIM_BLOG_CENTER_CATEGORIES.find(c => c.href === child.href)?.author || author),
   }))
 })
 

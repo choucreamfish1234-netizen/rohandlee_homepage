@@ -10,6 +10,8 @@ import type { BlogPost } from '@/lib/blog'
 import BlogPostContent from './BlogPostContent'
 import ViewCounter from '@/components/ViewCounter'
 import { cleanPostText } from '@/lib/strip-emphasis'
+import TopicClusterLinks from '@/components/TopicClusterLinks'
+import { topicForCategory, topicForPath } from '@/lib/topic-clusters'
 
 const baseUrl = 'https://lawfirmrohandlee.com'
 
@@ -116,14 +118,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     .eq('status', 'published')
     .maybeSingle()
 
-  if (!post) {
-    const fallback = await supabaseAdmin
-      .from('blog_posts')
-      .select('*')
-      .eq('slug', decodedSlug)
-      .maybeSingle()
-    post = fallback.data
-  }
   post = cleanPostText(post)
 
   if (!post) {
@@ -177,9 +171,9 @@ export default async function Page({ params }: Props) {
   const { slug } = await params
   const decodedSlug = decodeURIComponent(slug)
   const guide = findDetentionGuide(decodedSlug)
-  if (guide) return <DetentionGuideArticle guide={guide} />
+  if (guide) { const topic = topicForPath('/defense/warrant'); return <><DetentionGuideArticle guide={guide} />{topic && <TopicClusterLinks topics={[topic]} excludeBlog={guide.slug} />}</> }
   const collection = findPublishedGuide(decodedSlug)
-  if (collection) return <EditorialGuideArticle guide={collection} related={relatedGuides(collection)} series={SERIES[collection.series]} />
+  if (collection) { const topic = topicForPath(collection.link || SERIES[collection.series].centerHref); return <><EditorialGuideArticle guide={collection} related={relatedGuides(collection)} series={SERIES[collection.series]} />{topic && <TopicClusterLinks topics={[topic]} excludeBlog={collection.slug} />}</> }
 
 
   let { data: post } = await supabaseAdmin
@@ -189,14 +183,6 @@ export default async function Page({ params }: Props) {
     .eq('status', 'published')
     .maybeSingle()
 
-  if (!post) {
-    const fallback = await supabaseAdmin
-      .from('blog_posts')
-      .select('*')
-      .eq('slug', decodedSlug)
-      .maybeSingle()
-    post = fallback.data
-  }
   post = cleanPostText(post)
 
   if (!post) {
@@ -257,7 +243,8 @@ export default async function Page({ params }: Props) {
     return faqs
   }
 
-  const aboutTopic = (() => {
+  const topic = topicForCategory(post.category)
+  const aboutTopic = topic?.label || (() => {
     switch (post.category) {
       case '성범죄': return '성범죄 피해자 법률 상담'
       case '재산범죄': return '금융사기 피해 법률 상담'
@@ -283,7 +270,7 @@ export default async function Page({ params }: Props) {
       name: '법률사무소 로앤이',
       url: baseUrl,
     },
-    datePublished: post.created_at,
+    datePublished: post.published_at || post.created_at,
     dateModified: post.updated_at || post.created_at,
     image: post.thumbnail_url || undefined,
     description: postDescription,
@@ -327,6 +314,7 @@ export default async function Page({ params }: Props) {
       )}
       <ViewCounter postId={post.id} />
       <BlogPostContent slug={decodedSlug} initialPost={post as BlogPost} />
+      {topic && <TopicClusterLinks topics={[topic]} excludeBlog={decodedSlug} author={topic.author} />}
     </>
   )
 }

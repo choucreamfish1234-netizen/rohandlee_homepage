@@ -1,6 +1,7 @@
 import { canonicalCaseSlug, normalizeOriginalCase } from '@/lib/original-cases'
 import { permanentRedirect, notFound } from 'next/navigation'
-import CaseContextLinks from '@/components/practice/CaseContextLinks'
+import TopicClusterLinks from '@/components/TopicClusterLinks'
+import { caseTopicPaths, topicForPath, type Topic } from '@/lib/topic-clusters'
 import { brandedTitle } from '@/lib/page-metadata'
 import { withAssignedCaseImage } from '@/lib/case-image'
 import { supabaseAdmin } from '@/lib/supabase-admin'
@@ -203,7 +204,7 @@ export default async function Page({ params }: Props) {
         />
       )}
       <CaseDetailContent slug={decodedSlug} initialCase={caseData} />
-      {caseData && <CaseContextLinks slug={caseData.slug || decodedSlug} />}
+      <TopicClusterLinks topics={caseTopicPaths(caseData).map(topicForPath).filter((t):t is Topic=>!!t)} excludeCase={caseData.slug || decodedSlug} caseLawyers={caseData.lawyer_ids || []} />
     </>
   )
 }
