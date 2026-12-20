@@ -85,6 +85,11 @@ export function initConsultation() {
   dialog.querySelector('.rl-book')!.addEventListener('click', () => trackConversion('rapid_consultation_click'))
   dialog.querySelector('.rl-other')!.addEventListener('click', () => trackConversion('kakao_click'))
   document.querySelectorAll<HTMLAnchorElement>('[data-consultation],a[href="/consultation"],a[href="/consultation#inquiry"],.hero-action,.nav-cta,.detail-hero>.pill').forEach(link => {
+    // The main hero booking CTA goes directly to the existing booking page.
+    if (link.hasAttribute('data-direct-booking')) {
+      link.addEventListener('click', () => trackConversion('rapid_consultation_click'))
+      return
+    }
     if (!/상담|문의/.test(link.textContent || '')) return
     // Preserve the existing CTA layout and replace only its behavior.
     link.href = '#rl-consult'
