@@ -22,7 +22,7 @@ function caseRoutes(c: SuccessCase): string[] {
   const normalized = stored.map(caseCenterPath)
   const routes = stored.some(v => v.startsWith('/')) ? normalized : [...normalized, ...(linkedCases[c.slug] || [])]
   if (routes.some(p => civilAliases.includes(p))) routes.push('/civil')
-  if (routes.length) return [...new Set(routes)]
+  if (routes.length) return Array.from(new Set(routes))
   if (c.representation_side === 'defendant') return ['/defense', ...(c.offense_types?.includes('보이스피싱') ? ['/voice-phishing'] : [])]
   if (c.representation_side === 'victim') {
     const legacyVictimArea: Record<string,string> = {
