@@ -16,6 +16,14 @@ export function originalCaseDefaults(c: Pick<SuccessCase,'slug'|'center_categori
 }
 export function normalizeOriginalCase(c: SuccessCase): SuccessCase {
   const data = {...c, ...originalCaseDefaults(c)}
+  if (c.slug === 'voicephishing-not-guilty') {
+    data.title = '보이스피싱 현금 수거책 불송치 성공사례 | 7건 전부 혐의없음'
+    data.seo_title = data.title
+    data.summary = '법률사무소 로앤이가 보이스피싱 현금 수거책으로 지목된 피의자를 변호하여 합의가 아닌 혐의없음으로 경찰 단계에서 7건 모두 불송치 결정을 받은 실제 수행 사례입니다.'
+    data.seo_description = data.summary
+    data.services_provided = (data.services_provided || []).filter(s => s !== '피해자 조사 동석')
+    data.content = data.content?.replace(/오직 피해자만 변호합니다[.!。]?/g, '법률사무소 로앤이') || null
+  }
   const summary = (summaries as Record<string,string>)[c.slug]
   return {...data, ...(summary && !c.content ? {content:summary} : {})}
 }
