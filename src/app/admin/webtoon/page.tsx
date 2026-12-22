@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback, useRef } from 'react'
 import { useRouter } from 'next/navigation'
-import Link from 'next/link'
+import AdminNavigation from '@/components/AdminNavigation'
 
 interface Webtoon {
   id: string
@@ -261,54 +261,7 @@ export default function AdminWebtoonPage() {
 
   return (
     <div className="min-h-screen bg-gray-50 p-4 md:p-8">
-      {/* Navigation Tabs */}
-      <div className="flex items-center gap-6 mb-6 border-b border-gray-200 pb-3 overflow-x-auto">
-        <Link
-          href="/admin/dashboard"
-          className="text-sm text-gray-500 hover:text-[#1B3B2F] transition-colors pb-3 -mb-3 whitespace-nowrap"
-        >
-          블로그 관리
-        </Link>
-        <Link
-          href="/admin/consultations"
-          className="text-sm text-gray-500 hover:text-[#1B3B2F] transition-colors pb-3 -mb-3 whitespace-nowrap"
-        >
-          상담 관리
-        </Link>
-        <Link
-          href="/admin/paid-consultations"
-          className="text-sm text-gray-500 hover:text-[#1B3B2F] transition-colors pb-3 -mb-3 whitespace-nowrap"
-        >
-          유료 상담
-        </Link>
-        <Link
-          href="/admin/press"
-          className="text-sm text-gray-500 hover:text-[#1B3B2F] transition-colors pb-3 -mb-3 whitespace-nowrap"
-        >
-          언론보도
-        </Link>
-        <span className="text-sm font-semibold text-[#1B3B2F] border-b-2 border-[#1B3B2F] pb-3 -mb-3 whitespace-nowrap">
-          인스타툰
-        </span>
-        <Link
-          href="/admin/lawyers"
-          className="text-sm text-gray-500 hover:text-[#1B3B2F] transition-colors pb-3 -mb-3 whitespace-nowrap"
-        >
-          변호사 관리
-        </Link>
-        <Link
-          href="/admin/seo"
-          className="text-sm text-gray-500 hover:text-[#1B3B2F] transition-colors pb-3 -mb-3 whitespace-nowrap"
-        >
-          SEO 관리
-        </Link>
-        <Link
-          href="/admin/analytics"
-          className="text-sm text-gray-500 hover:text-[#1B3B2F] transition-colors pb-3 -mb-3 whitespace-nowrap"
-        >
-          방문자 분석
-        </Link>
-      </div>
+      <AdminNavigation active="webtoon" />
 
       {/* Header */}
       <div className="flex items-center justify-between mb-8">
