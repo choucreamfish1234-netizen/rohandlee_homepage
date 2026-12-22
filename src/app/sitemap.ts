@@ -124,7 +124,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         .lte('published_at', new Date().toISOString())
 
       if (posts) {
-        dynamicPages.push(...posts.map((post) => ({
+        dynamicPages.push(...posts.filter(post => post.slug !== "보이스피싱-수거책으로-몰린-의뢰인-7건-전부-불송치-합의가-아니라-혐의없음을-택한-이유").map((post) => ({
           url: `${baseUrl}/blog/${post.slug}`,
           lastModified: new Date(post.updated_at || post.created_at),
           changeFrequency: 'weekly' as const,
