@@ -1,5 +1,5 @@
 import { firmEntity, resolveLawyer, lawyerReference } from '@/lib/lawyer-identity'
-import { canonicalCaseSlug, normalizeOriginalCase } from '@/lib/original-cases'
+import { canonicalCaseSlug, normalizeOriginalCase, SELF_DEFENSE_CASE_SLUG, selfDefenseMediaSources } from '@/lib/original-cases'
 import { permanentRedirect, notFound } from 'next/navigation'
 import TopicClusterLinks from '@/components/TopicClusterLinks'
 import { caseTopicPaths, topicForPath, type Topic } from '@/lib/topic-clusters'
@@ -122,8 +122,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: metaTitle,
       description: metaDesc,
       type: 'article',
-      images: caseData.image_url ? [caseData.image_url] : [`${baseUrl}/og-image.png`],
+      images: caseData.image_url ? [{ url: caseData.image_url, alt: caseData.title + ' 설명 이미지' }] : [`${baseUrl}/og-image.png`],
       url: pageUrl,
+      publishedTime: caseData.created_at || undefined,
+      modifiedTime: caseModifiedDate(caseData),
       siteName: '법률사무소 로앤이',
       locale: 'ko_KR',
     },
@@ -168,6 +170,7 @@ export default async function Page({ params }: Props) {
     author: firm,
     ...(profiles.length ? { mentions: profiles } : {}),
     articleSection: caseData.category,
+    ...(caseData.slug === SELF_DEFENSE_CASE_SLUG ? { citation: selfDefenseMediaSources.map(source => source.url) } : {}),
     ...(caseResult(caseData) ? {abstract: caseResult(caseData)} : {}),
     publisher: firm,
     datePublished: caseData.created_at || undefined,
