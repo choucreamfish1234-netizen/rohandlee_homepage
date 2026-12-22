@@ -6,7 +6,7 @@ import EditorialGuideArticle from '@/components/EditorialGuideArticle'
 import { findPublishedGuide, publishedGuides, relatedGuides, SERIES } from '@/lib/editorial-guides'
 import { detentionGuides, findDetentionGuide, GUIDE_BASE } from '@/lib/detention-guides'
 import { supabaseAdmin } from '@/lib/supabase-admin'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import type { BlogPost } from '@/lib/blog'
 import BlogPostContent from './BlogPostContent'
@@ -15,6 +15,7 @@ import { cleanPostText } from '@/lib/strip-emphasis'
 import TopicClusterLinks from '@/components/TopicClusterLinks'
 import { topicForCategory, topicForPath } from '@/lib/topic-clusters'
 
+const legacyVoiceCaseSlug = "보이스피싱-수거책으로-몰린-의뢰인-7건-전부-불송치-합의가-아니라-혐의없음을-택한-이유"
 const baseUrl = 'https://lawfirmrohandlee.com'
 
 function extractPlainText(content: string): string {
@@ -89,6 +90,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const decodedSlug = decodeURIComponent(slug)
+  if (decodedSlug === legacyVoiceCaseSlug) return { alternates: { canonical: baseUrl + '/cases/voicephishing-not-guilty' } }
   const collection = findPublishedGuide(decodedSlug)
   if (collection) {
     const image = `${GUIDE_BASE}${collection.cover}`
@@ -173,6 +175,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const { slug } = await params
   const decodedSlug = decodeURIComponent(slug)
+  if (decodedSlug === legacyVoiceCaseSlug) permanentRedirect('/cases/voicephishing-not-guilty')
   const guide = findDetentionGuide(decodedSlug)
   if (guide) { const topic = topicForPath('/defense/warrant'); return <><DetentionGuideArticle guide={guide} />{topic && <TopicClusterLinks topics={[topic]} excludeBlog={guide.slug} />}</> }
   const collection = findPublishedGuide(decodedSlug)
