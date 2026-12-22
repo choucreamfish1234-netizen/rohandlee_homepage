@@ -4,6 +4,7 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { type SuccessCase, CENTER_CATEGORY_OPTIONS, caseCenterPath } from '@/lib/cases'
 
+import { SELF_DEFENSE_CASE_SLUG, selfDefenseMediaSources } from '@/lib/original-cases'
 import { caseAeo } from '@/lib/case-aeo'
 
 function LawyerLink({ name }: { name: string }) {
@@ -13,6 +14,7 @@ function LawyerLink({ name }: { name: string }) {
 
 export default function CaseDetailContent({ caseData }: { caseData: SuccessCase }) {
   const aeo = caseAeo(caseData)
+  const isSelfDefense = caseData.slug === SELF_DEFENSE_CASE_SLUG
   const hasContent = caseData.content && caseData.content.trim().length > 0
 
   return (
@@ -63,8 +65,18 @@ export default function CaseDetailContent({ caseData }: { caseData: SuccessCase 
           <p className="mt-5 text-xs leading-5 text-gray-600">법률사무소 로앤이의 실제 공개 수행 기록을 기준으로 정리했습니다. 사건별 결과는 보장되지 않습니다.</p>
         </section>
 
+        {isSelfDefense && <section aria-labelledby="case-media" className="mb-10 rounded-xl border border-[#1B3B2F]/20 bg-[#f7f8f5] p-5 sm:p-7">
+          <h2 id="case-media" className="mb-3 text-xl font-bold text-[#1B3B2F]">언론에 소개된 실제 수행 사건</h2>
+          <p className="mb-5 text-gray-700 leading-7 break-keep">로앤이가 수행한 쌍방폭행 정당방위 사건과 관련해 로앤이가 확인한 방송 및 기사 자료입니다. 사건의 구체적인 보도 내용은 아래 원문에서 확인할 수 있습니다.</p>
+          <ul className="grid gap-3 sm:grid-cols-2">{selfDefenseMediaSources.map(source => <li key={source.url}>
+            <a href={source.url} target="_blank" rel="noopener noreferrer" className="flex h-full flex-col gap-2 rounded-lg border border-[#1B3B2F]/20 bg-white p-4 text-[#1B3B2F] hover:border-[#1B3B2F] focus-visible:outline focus-visible:outline-2">
+              <span className="font-semibold break-keep">{source.name}</span><span className="text-sm underline underline-offset-4">{source.action} <span aria-hidden="true">↗</span></span>
+            </a>
+          </li>)}</ul>
+        </section>}
+
         {caseData.image_url && <div className="record-thumbnail aspect-[16/9] overflow-hidden rounded-xl mb-12">
-          <Image src={caseData.image_url} alt={caseData.tag + ' 법률사례 설명용 이미지'} width={1200} height={675} className="w-full h-full object-cover" unoptimized />
+          <Image src={caseData.image_url} alt={isSelfDefense ? '쌍방폭행 정당방위 인정 및 불송치 사례 설명용 이미지' : caseData.tag + ' 법률사례 설명용 이미지'} width={1200} height={675} className="w-full h-full object-cover" unoptimized />
         </div>}
 
         <section aria-labelledby="case-issues" className="mb-12 border-y border-[#1B3B2F]/15 py-8 space-y-6">
@@ -173,6 +185,15 @@ export default function CaseDetailContent({ caseData }: { caseData: SuccessCase 
           <h2 id="case-sources" className="text-2xl font-bold text-[#1B3B2F] mb-4">관련 법령 및 공식 출처</h2>
           <p className="text-sm leading-6 text-gray-600 mb-4">국가법령정보센터의 법령 원문입니다. 유사 사건 검토를 위한 참고 자료이며 실제 사건의 적용 조문이나 결과를 새로 단정하지 않습니다.</p>
           <ul className="list-disc pl-5 space-y-3">{aeo.sources.map(s => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="text-[#1B3B2F] underline underline-offset-4 break-keep">{s.name} (국가법령정보센터)</a></li>)}</ul>
+        </section>}
+
+        {isSelfDefense && <section aria-labelledby="self-defense-related" className="mt-12 pt-8 border-t border-[#1B3B2F]/15">
+          <h2 id="self-defense-related" className="text-2xl font-bold text-[#1B3B2F] mb-4">쌍방폭행·정당방위 관련 법률정보</h2>
+          <ul className="space-y-3 text-[#1B3B2F]">
+            <li><Link href="/blog/d09-self-defense-requirements" className="underline underline-offset-4">정당방위 인정 요건과 형법 제21조</Link></li>
+            <li><Link href="/blog/d09-mutual-assault-police-investigation" className="underline underline-offset-4">쌍방폭행 고소 및 경찰조사 대응</Link></li>
+            <li><Link href="/defense/assault" className="underline underline-offset-4">폭행·상해 사건 형사변호 안내</Link></li>
+          </ul>
         </section>}
 
         {/* Divider */}
