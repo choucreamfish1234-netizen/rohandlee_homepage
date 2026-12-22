@@ -1,5 +1,5 @@
 import regions from '@/data/detention/regions.json'
-export const DETENTION_UPDATED = '2026-12-20'
+export const DETENTION_UPDATED = '2026-12-22'
 export const DETENTION_ROOT = '/defense/warrant'
 export const detentionRegions = regions
 export const detentionRegionHref = (slug: string) => DETENTION_ROOT + '/' + slug

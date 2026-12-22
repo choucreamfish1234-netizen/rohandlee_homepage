@@ -8,6 +8,8 @@ export const detentionGuides = raw.map((guide, index) => ({
   ...guide, id: -1000 - index,
   cover: guide.cover || `/blog/detention-covers/${guide.slug}.svg`,
   publishedAt: guide.publishedAt || GUIDE_DATE,
+  updatedAt: guide.updatedAt || guide.publishedAt || GUIDE_DATE,
+  faq: guide.faq || [],
 }))
 export type DetentionGuide = typeof detentionGuides[number]
 export const findDetentionGuide = (slug: string) => detentionGuides.find(g => g.slug === slug)
@@ -18,6 +20,6 @@ export function guideAsPost(g: DetentionGuide): BlogPost {
     tags: [g.city, '접견', '구속 가족 안내'], thumbnail_url: g.cover,
     author: '노채은 변호사', status: 'published', view_count: 0,
     is_featured: false, published_at: g.publishedAt, scheduled_at: null,
-    naver_content: null, naver_published: false, created_at: g.publishedAt, updated_at: g.publishedAt,
+    naver_content: null, naver_published: false, created_at: g.publishedAt, updated_at: g.updatedAt,
   }
 }

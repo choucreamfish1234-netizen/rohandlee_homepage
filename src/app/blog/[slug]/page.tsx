@@ -108,7 +108,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: brandedTitle(guide.title) }, description: guide.excerpt,
     alternates: { canonical: `${GUIDE_BASE}/blog/${guide.slug}` },
     openGraph: { type: 'article', title: brandedTitle(guide.title), description: guide.excerpt,
-      url: `${GUIDE_BASE}/blog/${guide.slug}`, publishedTime: guide.publishedAt, modifiedTime: guide.publishedAt, authors: ['법률사무소 로앤이'],
+      url: `${GUIDE_BASE}/blog/${guide.slug}`, publishedTime: guide.publishedAt, modifiedTime: guide.updatedAt, authors: ['법률사무소 로앤이'],
       images: [{ url: `${GUIDE_BASE}${guide.cover}`, width: 1200, height: 630, alt: guide.title }] },
     twitter: { card: 'summary_large_image', title: brandedTitle(guide.title), description: guide.excerpt, images: [`${GUIDE_BASE}${guide.cover}`] },
     robots: { index: true, follow: true },

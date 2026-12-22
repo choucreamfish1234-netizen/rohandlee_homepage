@@ -107,7 +107,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...caseGuides.map(g => ({ url: baseUrl + guideHref(g), lastModified: CASE_GUIDE_DATE, changeFrequency: 'monthly' as const, priority: 0.7 })),
     { url: `${baseUrl}/blog/detention-family-guides`, lastModified: DETENTION_UPDATED, changeFrequency: 'monthly', priority: 0.8 },
     ...detentionRegions.map(r => ({ url: baseUrl + detentionRegionHref(r.slug), lastModified: DETENTION_UPDATED, changeFrequency: 'monthly' as const, priority: 0.85 })),
-    ...detentionGuides.map(g => ({ url: `${baseUrl}/blog/${g.slug}`, lastModified: g.publishedAt, changeFrequency: 'monthly' as const, priority: 0.7 })),
+    ...detentionGuides.map(g => ({ url: `${baseUrl}/blog/${g.slug}`, lastModified: g.updatedAt, changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...publishedGuides().map(g => ({ url: `${baseUrl}/blog/${g.slug}`, lastModified: g.publishedAt, changeFrequency: 'monthly' as const, priority: 0.7 })),
   ]
   try {
@@ -164,7 +164,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const isForeignVictimHub = Object.values(foreignVictimLanguages).includes(url)
     return {
       url,
-      lastModified: ['/', '/defense', '/defense/warrant'].includes(source) ? DETENTION_UPDATED : updatedCaseCenters.has(source) ? CASE_GUIDE_DATE : isForeignVictimHub ? '2026-10-27' : '2026-10-14',
+      lastModified: ['/', '/defense', '/defense/warrant'].includes(source) ? '2026-12-20' : updatedCaseCenters.has(source) ? CASE_GUIDE_DATE : isForeignVictimHub ? '2026-10-27' : '2026-10-14',
       changeFrequency: 'monthly',
       priority: source === '/' ? 1 : 0.8,
       ...(isForeignVictimHub ? { alternates: { languages: foreignVictimLanguages } } : {}),

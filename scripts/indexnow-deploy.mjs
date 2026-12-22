@@ -9,10 +9,14 @@ const HOST = 'lawfirmrohandlee.com'
 const key = readFileSync('src/lib/indexnow.ts', 'utf8').match(/INDEXNOW_KEY = '([0-9a-f]+)'/)?.[1]
 const now = Date.now()
 const week = now - 7 * 24 * 60 * 60 * 1000
-const urls = ['collection', 'defense']
+const recent = (date) => Boolean(date && Date.parse(date) <= now && Date.parse(date) >= week)
+const urls = ['collection', 'defense', 'detention']
   .flatMap((s) => JSON.parse(readFileSync(`src/data/${s}/guides.json`, 'utf8')))
-  .filter((g) => g.publishedAt && Date.parse(g.publishedAt) <= now && Date.parse(g.publishedAt) >= week)
+  .filter((g) => recent(g.updatedAt || g.publishedAt))
   .map((g) => `https://${HOST}/blog/${g.slug}`)
+const changedRegions = JSON.parse(readFileSync('src/data/detention/regions.json','utf8')).filter(r=>recent(r.updatedAt))
+for (const r of changedRegions) urls.push(`https://${HOST}/defense/warrant/${r.slug}`)
+if (changedRegions.length) urls.push(`https://${HOST}/blog/detention-family-guides`)
 if (!key || !urls.length) {
   console.log('IndexNow: nothing to submit')
   process.exit(0)

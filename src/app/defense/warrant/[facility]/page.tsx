@@ -13,7 +13,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
   const r = detentionRegions.find(region=>region.slug===facility)
   if (!r) return {}
   const url = SITE_URL + detentionRegionHref(r.slug)
-  const title = brandedTitle(r.name+' 변호인접견·구속 대응 | '+r.area+' 유치장')
+  const title = brandedTitle(r.name+' 변호사·변호인접견 | 구속 대응·'+r.area+' 유치장')
   const description = r.name+' 위치와 접견 예약, '+r.area+' 경찰서 유치장 확인, 긴급체포·구속영장실질심사·구속적부심 및 보석 상담. 로앤이 노채은 대표변호사 형사 피의자 대응 안내.'
   return {title:{absolute:title},description,alternates:{canonical:url},robots:{index:true,follow:true},openGraph:{type:'website',title,description,url,siteName:'법률사무소 로앤이',locale:'ko_KR',images:[SITE_URL+'/og-image.png']},twitter:{card:'summary_large_image',title,description,images:[SITE_URL+'/og-image.png']}}
 }
@@ -22,8 +22,10 @@ export default async function Page({params}: Props) {
   const r=detentionRegions.find(region=>region.slug===facility)
   if(!r) notFound()
   const url=SITE_URL+detentionRegionHref(r.slug)
-  const guides=detentionGuides.filter(g=>g.city===r.name).sort((a,b)=>a.slug===r.policeTopic?-1:b.slug===r.policeTopic?1:0)
-  const faqs=[...r.faq,{q:r.name+' 변호인접견은 가족이 신청하는 일반접견과 다른가요?',a:'네. 변호인접견은 형사소송법 제34조에 따른 법률 조력의 절차입니다. 가족 일반접견은 법무부 예약 안내와 시설 운영 조건에 따릅니다. 변호인 도움을 받기 위해 반드시 일반접견을 먼저 할 필요는 없습니다.'},{q:'구속영장이 청구되었거나 이미 구속됐다면 어떤 절차를 검토하나요?',a:'구속 전 피의자심문, 수사 중 체포·구속적부심, 기소 후 보석은 각기 다른 요건과 절차가 있습니다. 영장 청구 여부, 기소 여부와 심문·재판 기일을 확인하고 기록에 맞게 검토해야 합니다.'}]
+  const rank=(slug:string)=>slug===r.visitGuideSlug?0:slug===r.policeTopic?1:2
+  const guides=detentionGuides.filter(g=>g.city===r.name).sort((a,b)=>rank(a.slug)-rank(b.slug))
+  const reservation=guides.find(g=>g.slug===r.visitGuideSlug)
+  const faqs=[...r.faq,{q:r.name+' 변호인접견 상담 비용과 일정은 어떻게 확인하나요?',a:'실제 수용기관·수용 여부, 사건의 진행 단계, 상담·접견 장소와 법률 조력 범위를 먼저 확인합니다. 구체적인 접견 일정과 비용은 사건 내용 및 의뢰 범위에 따라 협의하며 즉시 접견이나 특정 결과를 보장하지 않습니다.'},{q:r.name+' 변호인접견은 가족이 신청하는 일반접견과 다른가요?',a:'네. 변호인접견은 형사소송법 제34조에 따른 법률 조력의 절차입니다. 가족 일반접견은 법무부 예약 안내와 시설 운영 조건에 따릅니다. 변호인 도움을 받기 위해 반드시 일반접견을 먼저 할 필요는 없습니다.'},{q:'구속영장이 청구되었거나 이미 구속됐다면 어떤 절차를 검토하나요?',a:'구속 전 피의자심문, 수사 중 체포·구속적부심, 기소 후 보석은 각기 다른 요건과 절차가 있습니다. 영장 청구 여부, 기소 여부와 심문·재판 기일을 확인하고 기록에 맞게 검토해야 합니다.'}]
   const schema=[
     {'@context':'https://schema.org','@type':'WebPage','@id':url,name:r.name+' 변호인접견·구속 대응',description:r.note,dateModified:DETENTION_UPDATED,inLanguage:'ko-KR',isPartOf:{'@id':SITE_URL+'/#website'},publisher:{'@type':'Organization',name:'법률사무소 로앤이',url:SITE_URL},about:{'@type':'Service',name:r.name+' 및 인근 경찰서 유치장 형사 피의자 대응',provider:{'@id':SITE_URL+'/#legalservice'},areaServed:r.area}},
     {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[['홈',SITE_URL],['형사사건',SITE_URL+'/defense'],['구속영장·긴급체포',SITE_URL+'/defense/warrant'],[r.name,url]].map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))},
@@ -34,9 +36,10 @@ export default async function Page({params}: Props) {
     <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-10 sm:pt-16 pb-12">
       <nav aria-label="현재 위치" className="text-xs sm:text-sm leading-6 text-[#5b6b5d]"><Link href="/">홈</Link> / <Link href="/defense">형사사건</Link> / <Link href="/defense/warrant">구속영장·긴급체포</Link></nav>
       <p className="mt-8 text-sm text-[#566a59]">{r.area} · 형사 피의자 대응</p>
-      <h1 className="mt-3 text-3xl sm:text-5xl font-semibold leading-tight tracking-tight break-keep">{r.name} 변호인접견<br/>구속·유치장 대응</h1>
+      <h1 className="mt-3 text-3xl sm:text-5xl font-semibold leading-tight tracking-tight break-keep">{r.name} 변호사 상담<br/>변호인접견·구속 대응</h1>
       <p className="mt-5 text-base sm:text-lg leading-8 max-w-3xl break-keep">{r.note}</p>
       <div className="flex flex-col sm:flex-row gap-3 mt-6"><Link href="/consultation" className="bg-[#1b3b2f] text-white rounded-full px-6 py-3.5 text-center font-medium">상담 예약 바로가기 ↗</Link><Link href="/lawyers/roh-chaeeun" className="border border-[#1b3b2f]/40 rounded-full px-6 py-3.5 text-center">노채은 대표변호사 소개 ↗</Link></div>
+      {reservation && <div className="mt-5 border border-[#bdc9bc] bg-white/70 p-4 leading-7"><p className="text-sm">가족의 일반 면회를 신청하려는 경우 법무부 예약 안내와 실제 접견 회차를 확인하세요. 변호사 상담과 별개입니다.</p><Link className="inline-block mt-2 font-semibold underline underline-offset-4" href={'/blog/'+reservation.slug}>{reservation.title} ↗</Link></div>}
       <nav aria-label="페이지 목차" className="flex flex-wrap gap-2 mt-8 text-sm">{[['facility','기관 정보'],['police','경찰서 유치장'],['procedure','구속 대응'],['guides','관련 법률정보'],['faq','자주 묻는 질문']].map(([id,label])=><a key={id} href={'#'+id} className="border border-[#becabc] px-3 py-2">{label}</a>)}</nav>
       <div className="mt-10 grid md:grid-cols-[1fr_1.2fr] gap-5">
         <section id="facility" className="border border-[#bdc9bc] bg-white/70 p-5 sm:p-7 scroll-mt-24"><h2 className="text-xl font-semibold">{r.name} 공식 기관 정보</h2><dl className="mt-5 space-y-4 text-sm leading-7"><div><dt className="text-[#627060]">주소</dt><dd className="font-medium">{r.address}</dd></div><div><dt className="text-[#627060]">기관 대표번호</dt><dd><a href={'tel:'+r.phone.replaceAll('-','')} className="underline">{r.phone}</a></dd></div><div><dt className="text-[#627060]">일반접견 예약 안내</dt><dd><a href="https://minwon.moj.go.kr/minwon/1996/subview.do" className="underline" target="_blank" rel="noopener noreferrer">법무부 온라인민원서비스 ↗</a> · 교정민원콜센터 1363</dd></div></dl><a href={r.institution} target="_blank" rel="noopener noreferrer" className="mt-5 block text-sm underline">공식 기관안내 ↗</a><p className="mt-3 text-xs text-[#627060] leading-5">주소·전화는 교정본부 기관 안내 기준입니다. 기관 운영과 접견 가능 여부는 신청 전에 확인하세요.</p></section>
