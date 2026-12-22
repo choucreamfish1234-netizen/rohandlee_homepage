@@ -1,3 +1,4 @@
+import centerCardImages from '@/data/center-card-images.json'
 import { caseGuides, CASE_GUIDE_DATE, guideHref } from '@/lib/case-guides'
 import { detentionGuides } from '@/lib/detention-guides'
 import { detentionRegions, detentionRegionHref, DETENTION_UPDATED } from '@/lib/detention-regions'
@@ -162,9 +163,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const renewalPages: MetadataRoute.Sitemap = renewalRoutes.filter(({source}) => source !== '/centers/asset-recovery').map(({ source }) => {
     const url = baseUrl + (source === '/' ? '' : source)
     const isForeignVictimHub = Object.values(foreignVictimLanguages).includes(url)
+    const cardCenter = centerCardImages.find(c => c.path === source)
     return {
       url,
-      lastModified: ['/', '/defense', '/defense/warrant'].includes(source) ? '2026-12-20' : updatedCaseCenters.has(source) ? CASE_GUIDE_DATE : isForeignVictimHub ? '2026-10-27' : '2026-10-14',
+      lastModified: cardCenter?.updatedAt || (['/', '/defense', '/defense/warrant'].includes(source) ? '2026-12-20' : updatedCaseCenters.has(source) ? CASE_GUIDE_DATE : isForeignVictimHub ? '2026-10-27' : '2026-10-14'),
       changeFrequency: 'monthly',
       priority: source === '/' ? 1 : 0.8,
       ...(isForeignVictimHub ? { alternates: { languages: foreignVictimLanguages } } : {}),

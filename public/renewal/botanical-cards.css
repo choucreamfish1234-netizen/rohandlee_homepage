@@ -1,0 +1,11 @@
+/* Center-specific, crawlable image cards; no main-page changes. */
+.botanical-card-section { background:#f7f5ed; color:#193a2e; padding:clamp(28px,5vw,68px) clamp(20px,5vw,76px); }
+.botanical-card-section h2 { margin:0 auto 20px; max-width:1100px; font-size:clamp(22px,2.7vw,34px); font-weight:600; line-height:1.35; letter-spacing:-.03em; }
+.botanical-card-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(8px,1.5vw,18px); max-width:1100px; margin:0 auto; }
+.botanical-card-grid .botanical-card { display:block; min-width:0; border-radius:12px; overflow:hidden; background:#ece9de; aspect-ratio:1; text-decoration:none; transition:transform .18s ease, box-shadow .18s ease; }
+.botanical-card-grid .botanical-card img { display:block; width:100%; height:100%; object-fit:contain; aspect-ratio:1; margin:0; }
+.botanical-card-grid .botanical-card:focus-visible { outline:3px solid #34734a; outline-offset:3px; }
+@media (hover:hover) { .botanical-card-grid .botanical-card:hover { transform:translateY(-2px); box-shadow:0 6px 16px #173a2d24; } }
+.botanical-card-note { max-width:1100px; margin:14px auto 0; font-size:12px; line-height:1.6; color:#546459; }
+@media (max-width:740px) { .botanical-card-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .botanical-card-section { padding:30px 16px 36px; } .botanical-card-grid .botanical-card { border-radius:8px; } }
+@media (prefers-reduced-motion:reduce) { .botanical-card-grid .botanical-card { transition:none; } }

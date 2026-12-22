@@ -17,18 +17,27 @@ const urls = ['collection', 'defense', 'detention']
 const changedRegions = JSON.parse(readFileSync('src/data/detention/regions.json','utf8')).filter(r=>recent(r.updatedAt))
 for (const r of changedRegions) urls.push(`https://${HOST}/defense/warrant/${r.slug}`)
 if (changedRegions.length) urls.push(`https://${HOST}/blog/detention-family-guides`)
+const changedCenters = JSON.parse(readFileSync('src/data/center-card-images.json','utf8')).filter(c=>recent(c.updatedAt))
+for (const c of changedCenters) urls.push(`https://${HOST}${c.path}`)
 if (!key || !urls.length) {
   console.log('IndexNow: nothing to submit')
   process.exit(0)
 }
 urls.push(`https://${HOST}/blog`, `https://${HOST}/llms.txt`)
-try {
-  const res = await fetch('https://api.indexnow.org/indexnow', {
+const body = JSON.stringify({ host: HOST, key, keyLocation: `https://${HOST}/${key}.txt`, urlList: [...new Set(urls)] })
+let accepted = false
+for (const endpoint of ['https://api.indexnow.org/indexnow', 'https://searchadvisor.naver.com/indexnow']) {
+  if (accepted) break
+  try {
+    const res = await fetch(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
-    body: JSON.stringify({ host: HOST, key, keyLocation: `https://${HOST}/${key}.txt`, urlList: urls }),
-  })
-  console.log(`IndexNow: submitted ${urls.length} urls, status ${res.status}`)
-} catch (err) {
-  console.log('IndexNow: failed', err instanceof Error ? err.message : err)
+    signal: AbortSignal.timeout(10000),
+    body,
+    })
+    accepted = res.ok
+    console.log(`IndexNow: ${endpoint} ${accepted ? 'accepted' : 'rejected'} ${urls.length} urls, status ${res.status}`)
+  } catch (err) {
+    console.log('IndexNow: failed', endpoint, err instanceof Error ? err.message : err)
+  }
 }

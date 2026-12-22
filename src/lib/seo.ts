@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { supabaseAdmin } from './supabase-admin'
 import { getCuratedMetadata } from './page-metadata'
+import centerCardImages from '@/data/center-card-images.json'
 
 interface PageSeo {
   title: string | null
@@ -23,7 +24,9 @@ export async function getPageSeo(
   defaults: SeoDefaults
 ): Promise<Metadata> {
   const curated = getCuratedMetadata(pagePath)
-  if (curated) return curated
+  const card = centerCardImages.find(c => c.path === pagePath)?.cards[0]
+  const cardUrl = card ? `https://lawfirmrohandlee.com/renewal/assets/center-cards/${card.file}` : undefined
+  if (curated) return card && cardUrl ? { ...curated, openGraph: { ...curated.openGraph, images: [{ url: cardUrl, width: 613, height: 613, alt: card.alt }] }, twitter: { ...curated.twitter, card: 'summary_large_image', images: [{ url: cardUrl, alt: card.alt }] } } : curated
 
   let seo: PageSeo | null = null
 
@@ -63,8 +66,9 @@ export async function getPageSeo(
       url: canonical,
       siteName: '법률사무소 로앤이',
       locale: 'ko_KR',
-      images: [{ url: `${baseUrl}/og-image.png`, width: 1200, height: 630 }],
+      images: card && cardUrl ? [{ url: cardUrl, width: 613, height: 613, alt: card.alt }] : [{ url: `${baseUrl}/og-image.png`, width: 1200, height: 630 }],
     },
+    ...(card && cardUrl ? { twitter: { card: 'summary_large_image' as const, title: ogTitle, description: ogDescription, images: [{ url: cardUrl, alt: card.alt }] } } : {}),
     robots: {
       index: true,
       follow: true,

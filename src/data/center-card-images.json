@@ -1,0 +1,54 @@
+[
+  {
+    "path": "/centers/sexual-crime",
+    "updatedAt": "2026-12-23",
+    "cards": [
+      {
+        "file": "sexual-crime-center.jpg",
+        "alt": "성범죄 피해자 전담센터 — 이유림 대표변호사 · 법률사무소 로앤이",
+        "href": "/lawyers/lee-yurim"
+      },
+      {
+        "file": "sexual-violence-report.jpg",
+        "alt": "성폭력 피해 고소 대리 — 증거 확보와 진술 준비",
+        "href": "/centers/sexual-crime/guide/investigation"
+      },
+      {
+        "file": "sexual-crime-indictment-case.jpg",
+        "alt": "실제 수행 사례 — 강간·유사강간 사건 기소",
+        "href": "#cases"
+      },
+      {
+        "file": "sexual-crime-victim-protection.jpg",
+        "alt": "피해자 보호와 권리 회복 — 보호조치와 법률 상담",
+        "href": "#contact"
+      }
+    ]
+  },
+  {
+    "path": "/centers/lgbtq-crime",
+    "updatedAt": "2026-12-23",
+    "cards": [
+      {
+        "file": "lgbtq-crime-center.jpg",
+        "alt": "성소수자 범죄피해 지원센터 — 이유림 대표변호사 · 법률사무소 로앤이",
+        "href": "/lawyers/lee-yurim"
+      },
+      {
+        "file": "same-sex-sexual-violence.jpg",
+        "alt": "여성 간 성폭력·남성 간 성폭력 피해자 고소 대리",
+        "href": "/centers/lgbtq-crime/sexual-violence"
+      },
+      {
+        "file": "same-sex-dating-violence.jpg",
+        "alt": "동성 커플 데이트폭력 — 스토킹과 협박 대응",
+        "href": "/case-guides/lgbtq-threat-protection"
+      },
+      {
+        "file": "outing-blackmail-privacy.jpg",
+        "alt": "아우팅 협박·사생활 침해 — 비밀 보호와 법률 상담",
+        "href": "/centers/lgbtq-crime/outing-blackmail"
+      }
+    ]
+  }
+]
