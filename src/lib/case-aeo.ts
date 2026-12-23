@@ -6,6 +6,8 @@ type Source = { name: string; url: string }
 const law = (name: string, slug = name): Source => ({ name, url: 'https://www.law.go.kr/법령/' + encodeURIComponent(slug) })
 const criminal = law('형법')
 const procedure = law('형사소송법')
+const narcotics = law('마약류 관리에 관한 법률', '마약류관리법')
+const virtualAsset = law('가상자산 이용자 보호 등에 관한 법률', '가상자산이용자보호법')
 const civil = law('민법')
 const enforcement = law('민사집행법')
 const sexual = law('성폭력범죄의 처벌 등에 관한 특례법', '성폭력처벌법')
@@ -49,6 +51,69 @@ export function casePath(c: SuccessCase) {
 // not additional acts performed in a specific matter.
 type Guide = { question: string; preparation: string; distinction: string; sources: Source[]; relatedQuestion?: Question }
 const legacyGuides: Record<string, Guide> = {
+  'cannabis-smoking-first-offense-conditional-nonprosecution': {
+    question: '대마를 두 차례 흡연한 초범 대학생의 실제 처분은?',
+    preparation: '조사 통지와 사건 경위, 상담 및 교육 이수 자료, 검사 결과, 가족의 지원 계획 등 실제로 확인할 수 있는 자료를 정리합니다.',
+    distinction: '조건부 기소유예는 유죄 선고나 무죄 판결과 구별됩니다. 처분 조건과 기록의 법적 효과는 개별적으로 확인해야 합니다.',
+    sources: [narcotics, criminal, procedure],
+    relatedQuestion: { question: '대마 흡연 초범이면 조건부 기소유예가 가능한가요?', answer: '검사는 구체적인 범행 경위와 재범 위험성 등 여러 사정을 고려합니다. 초범이거나 교육을 이수했다는 이유만으로 기소유예가 보장되는 것은 아닙니다.' },
+  },
+  'international-mail-drug-import-no-suspicion': {
+    question: '해외 지인의 부탁으로 받은 국제우편 마약 수입 혐의 사건의 결과는?',
+    preparation: '소포 수령 경위에 관한 원본 대화 및 운송·통관 관련 자료를 보존하고, 의뢰인의 당시 인식과 실제 관여 여부를 구별해 검토합니다.',
+    distinction: '혐의없음과 법원의 무죄 판결은 구분합니다. 구체적인 처분 기관과 결정 사유는 공개하지 않습니다.',
+    sources: [narcotics, criminal, procedure],
+    relatedQuestion: { question: '국제우편으로 받은 소포에 마약류가 있었다면 무조건 처벌되나요?', answer: '수취 사실뿐 아니라 범죄 성립에 필요한 고의와 구체적인 행위 및 증거가 검토됩니다. 단순히 내용물을 몰랐다는 주장만으로 혐의없음 결과가 보장되지는 않습니다.' },
+  },
+  'methamphetamine-repeat-offense-warrant-denied-suspended-sentence': {
+    question: '필로폰 투약 재범 사건의 구속영장 심사와 형사재판 결과는?',
+    preparation: '영장 관련 서류와 사건 기록, 실제 치료 자료 및 생활 기반을 확인할 수 있는 자료를 구분하여 정리합니다.',
+    distinction: '영장 기각은 무죄나 혐의없음이 아니며 집행유예는 유죄 판결의 한 형태입니다. 구체적인 형기와 확정 여부는 공개하지 않습니다.',
+    sources: [narcotics, criminal, procedure],
+    relatedQuestion: { question: '필로폰 투약 재범이어도 집행유예가 가능한가요?', answer: '형의 선고와 집행유예 여부는 전력, 범행 경위, 구체적인 심리 결과 및 법적 요건에 따라 판단됩니다. 치료 노력을 했다는 사실만으로 집행유예가 보장되는 것은 아닙니다.' },
+  },
+  'drug-sale-acquittal-mobile-search-unlawful-evidence': {
+    question: '휴대전화 압수수색에서 발견된 마약 매매 혐의의 재판 결과는?',
+    preparation: '압수수색 영장과 압수목록 등 적법하게 확보할 수 있는 절차 자료를 확인하고, 전자정보의 수집 범위와 관련 판단을 검토합니다.',
+    distinction: '이 사건은 무죄 선고 사례이며 판결 확정 여부 및 개별 증거에 관한 법원의 구체적 판단은 공개하지 않습니다.',
+    sources: [narcotics, criminal, procedure],
+    relatedQuestion: { question: '영장 범위를 벗어난 전자정보는 재판에서 증거로 사용될 수 있나요?', answer: '형사소송법 제308조의2에 따라 위법수집증거의 배제 여부를 검토합니다. 영장 범위, 관련성, 절차 위반의 내용과 후속 증거의 관계 등 개별 사정에 따라 판단되며 무죄를 보장하는 것은 아닙니다.' },
+  },
+  'coin-listing-promise-investment-fraud-indictment-civil-win': {
+    question: '대형 거래소 상장을 약속한 코인 투자 사기 사건의 실제 결과는?',
+    preparation: '투자 당시 제공된 상장 관련 설명, 백서, 투자금 송금 내역과 개발 및 운영 관련 자료를 보존하고 객관적 자료와 대조합니다.',
+    distinction: '발행사 대표 기소와 민사 승소는 별개의 결과이며, 형사 유죄 확정이나 실제 피해금 회수를 의미하지 않습니다.',
+    sources: [criminal, procedure, civil],
+    relatedQuestion: { question: '코인 상장 약속을 지키지 않으면 사기죄가 성립하나요?', answer: '상장 무산만으로 사기죄가 성립하는 것은 아닙니다. 투자 당시 기망행위와 고의, 투자 결정에 미친 영향 등 구체적인 사실과 증거를 검토해야 합니다.' },
+  },
+  'memecoin-rug-pull-developer-identified-fraud-indictment': {
+    question: '밈코인 러그풀로 운영진이 잠적한 사건의 실제 결과는?',
+    preparation: '투자 당시 홍보 자료, 거래 해시, 지갑 주소, 송금 기록 등 적법하게 보유한 원본 자료를 정리해 수사기관과 변호사에게 제출할 수 있도록 준비합니다.',
+    distinction: '개발자 특정과 사기 혐의 기소를 확인한 사례입니다. 유죄 확정과 피해금 회수 여부는 별개입니다.',
+    sources: [criminal, procedure, civil],
+    relatedQuestion: { question: '익명으로 운영된 밈코인 러그풀도 고소할 수 있나요?', answer: '운영진의 실명을 처음부터 알지 못하는 상황에서도 적법하게 확보한 자료를 토대로 법적 대응을 검토할 수 있습니다. 신원 확인과 처벌 여부는 수사 결과에 따라 달라집니다.' },
+  },
+  'nft-project-abandonment-fraud-conviction-compensation-settlement': {
+    question: '게임 출시와 수익 배분을 약속한 NFT 프로젝트 먹튀 사건의 결과는?',
+    preparation: '판매 당시의 로드맵, 구매 기록과 운영진의 공지, 실제 개발 경과에 관한 자료를 정리합니다. 형사절차와 배상 청구를 구분해 검토합니다.',
+    distinction: '운영진 유죄 및 배상 합의 사례입니다. 선고의 확정 여부, 합의 금액과 이행 여부는 공개하지 않습니다.',
+    sources: [criminal, procedure, civil],
+    relatedQuestion: { question: 'NFT 프로젝트가 중단되면 투자금을 돌려받을 수 있나요?', answer: '사업 실패만으로 형사상 사기나 반환 책임이 인정되는 것은 아닙니다. 계약과 판매 당시 설명, 이행 경위, 법적 책임 및 상대방의 재산 상황을 개별적으로 검토해야 합니다.' },
+  },
+  'coin-p2p-sale-voice-phishing-aiding-no-suspicion': {
+    question: '코인 P2P 판매 대금이 보이스피싱 피해금이었던 사건의 수사 결과는?',
+    preparation: '거래 내역, 상대방과의 원본 대화 및 계좌 정지 관련 통지 자료를 그대로 보존하고 당시 알고 있었던 사실을 정리합니다.',
+    distinction: '사기방조 혐의없음 결과이며 법원의 무죄 판결 또는 계좌 지급정지 해제를 의미하지 않습니다.',
+    sources: [criminal, procedure],
+    relatedQuestion: { question: '코인 P2P 거래로 보이스피싱 피해금이 입금되면 무조건 공범인가요?', answer: '입금 사실만으로 형사책임이 자동으로 인정되지는 않습니다. 범죄에 대한 인식과 방조 행위 등 구체적 요건을 검토하며, 지급정지 관련 절차는 별도로 확인해야 합니다.' },
+  },
+  'crypto-price-manipulation-project-employee-nonprosecution': {
+    question: '가상자산 프로젝트 직원의 시세조종 공범 혐의 사건의 처분은?',
+    preparation: '자신이 적법하게 접근하고 보유한 업무 관련 자료와 조사 통지를 보존한 뒤 실제 역할 및 권한을 확인합니다.',
+    distinction: '불기소는 검사의 처분이며 법원의 무죄 판결은 아닙니다. 구체적인 불기소 세부 유형은 공개하지 않습니다.',
+    sources: [virtualAsset, criminal, procedure],
+    relatedQuestion: { question: '마켓메이킹 관련 업무를 수행한 직원에게도 시세조종 책임이 인정되나요?', answer: '관련 업무를 수행했다는 사정만으로 책임이 인정되는 것은 아닙니다. 실제 행위, 공모와 고의, 적용 법률의 요건 등을 구체적으로 검토해야 합니다.' },
+  },
   'voicephishing-not-guilty': {
     question: '보이스피싱 현금 수거책 혐의 7건의 수사 결과는?',
     preparation: '구인 공고, 업무 지시 메시지, 송금·현금 전달 관련 자료와 조사 통지서를 원본 상태로 정리해 범죄 인식 여부와 각 사건별 관여 경위를 구분합니다.',
