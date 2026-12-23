@@ -1,5 +1,5 @@
 import { firmEntity, resolveLawyer, lawyerReference } from '@/lib/lawyer-identity'
-import { canonicalCaseSlug, normalizeOriginalCase, SELF_DEFENSE_CASE_SLUG, selfDefenseMediaSources } from '@/lib/original-cases'
+import { canonicalCaseSlug, normalizeOriginalCase, caseMediaSources } from '@/lib/original-cases'
 import { permanentRedirect, notFound } from 'next/navigation'
 import TopicClusterLinks from '@/components/TopicClusterLinks'
 import { caseTopicPaths, topicForPath, type Topic } from '@/lib/topic-clusters'
@@ -158,6 +158,7 @@ export default async function Page({ params }: Props) {
   const pageUrl = baseUrl + casePath(caseData)
   const firm = firmEntity()
   const ldDesc = caseDescription(caseData)
+  const mediaSources = caseMediaSources(caseData.slug)
   const profiles = aeo.actualLawyers.map(name => { const known = resolveLawyer(name); return known ? lawyerReference(known) : { '@type':'Person', name } })
 
   const jsonLd = caseData ? {
@@ -170,7 +171,7 @@ export default async function Page({ params }: Props) {
     author: firm,
     ...(profiles.length ? { mentions: profiles } : {}),
     articleSection: caseData.category,
-    ...(caseData.slug === SELF_DEFENSE_CASE_SLUG ? { citation: selfDefenseMediaSources.map(source => source.url) } : {}),
+    ...(mediaSources.length ? { citation: mediaSources.map(source => source.url) } : {}),
     ...(caseResult(caseData) ? {abstract: caseResult(caseData)} : {}),
     publisher: firm,
     datePublished: caseData.created_at || undefined,
