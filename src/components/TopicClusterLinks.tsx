@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { type Topic, type ClusterLink, authorProfile, topicBlogHref, topicCasesHref, selectTopicCases, selectTopicPosts } from '@/lib/topic-clusters'
+import { SELF_DEFENSE_CASE_SLUG, SELF_DEFENSE_CASE_TITLE, selfDefenseCaseHref } from '@/lib/original-cases'
 import { getTopicCatalog } from '@/lib/topic-cluster-data'
 
 type Props = { topics: Topic[]; excludeBlog?: string; excludeCase?: string; author?: string; caseLawyers?: string[] }
@@ -15,7 +16,11 @@ export default async function TopicClusterLinks({ topics, excludeBlog, excludeCa
   const dedupe = (links: ClusterLink[]) => links.filter((l,i)=>links.findIndex(x=>x.href===l.href)===i).slice(0,6)
   const precise = unique.filter(t=>!unique.some(other=>other.path.startsWith(t.path+'/')))
   const posts = dedupe(precise.flatMap(t=>selectTopicPosts(t,catalog.posts,excludeBlog,4)))
-  const cases = dedupe(precise.flatMap(t=>selectTopicCases(t,catalog.cases,excludeCase,3)))
+  const selectedCases = precise.flatMap(t=>selectTopicCases(t,catalog.cases,excludeCase,3))
+  const isAssaultGuide = excludeBlog === 'd09-self-defense-requirements' || excludeBlog === 'd09-mutual-assault-police-investigation'
+  const showSelfDefense = excludeCase !== SELF_DEFENSE_CASE_SLUG && (isAssaultGuide || precise.some(t=>t.path === '/defense/assault'))
+    && catalog.cases.some(c=>c.slug === SELF_DEFENSE_CASE_SLUG)
+  const cases = dedupe(showSelfDefense ? [{ href: selfDefenseCaseHref, title: SELF_DEFENSE_CASE_TITLE }, ...selectedCases] : selectedCases)
   const profiles = caseLawyers !== undefined ? caseLawyers.map(authorProfile) : author ? [authorProfile(author)] : unique.map(t=>authorProfile(t.author))
   const profileLinks = dedupe(profiles.filter((p):p is ClusterLink=>!!p))
   return <section className="max-w-5xl mx-auto px-5 sm:px-8 py-12 border-t border-[#1B3B2F]/15" aria-label="관련 업무와 법률자료">
