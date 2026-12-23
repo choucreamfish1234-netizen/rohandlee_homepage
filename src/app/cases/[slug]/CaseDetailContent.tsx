@@ -217,14 +217,14 @@ export default function CaseDetailContent({ caseData }: { caseData: SuccessCase 
         </div>
 
         {/* CTA */}
-        <div className="record-contact rounded-2xl bg-gradient-to-br from-[#1B3B2F] to-[#2d5a47] p-6 sm:p-10 text-center shadow-xl">
-          <h3 className="text-lg sm:text-xl font-bold text-white mb-3">비슷한 사건으로 고민 중이신가요?</h3>
-          <p className="text-sm text-white/70 mb-6 sm:mb-8 max-w-md mx-auto">
+        <div className="rounded-2xl p-6 sm:p-10 text-center shadow-xl" style={{ background: "#1B3B2F", color: "#FFFFFF" }}>
+          <h3 className="text-lg sm:text-xl font-bold text-white mb-3" style={{ color: "#FFFFFF" }}>비슷한 사건으로 고민 중이신가요?</h3>
+          <p className="text-sm text-white mb-6 sm:mb-8 max-w-md mx-auto" style={{ color: "#FFFFFF" }}>
             상담은 레피드에서 예약하고, 기타 문의는 카카오톡으로 남겨주세요.
           </p>
           <a
             href="https://www.latpeed.com/products/vy4Pu" target="_blank" rel="noopener noreferrer"
-            className="bg-white text-[#1B3B2F] text-sm font-semibold px-8 py-3.5 rounded-full hover:bg-white/90 transition-colors shadow-md min-h-[48px]"
+            className="inline-flex items-center justify-center bg-white text-[#1B3B2F] text-sm font-semibold px-8 py-3.5 rounded-full hover:bg-white/90 transition-colors shadow-md min-h-[48px]"
           >
             상담 예약 바로가기
           </a>
