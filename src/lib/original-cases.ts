@@ -10,6 +10,14 @@ export const selfDefenseMediaSources = [
   { name: 'MBC 김종배의 시선집중', url: 'https://www.youtube.com/watch?v=f6svOQUTyME', action: '방송 영상 보기' },
   { name: '에듀동아', url: 'https://edu.donga.com/news/articleView.html?idxno=105136', action: '기사 원문 보기' },
 ] as const
+export const SETTLEMENT_CASE_SLUG = '가해자에게-합의서를-써준-상황-합의서-철회하고-처벌된-사'
+export const SETTLEMENT_CASE_UPDATED = '2026-12-23'
+export const settlementMediaSources = [
+  { name: '메가경제', url: 'https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065594117161228', action: '기사 원문 보기' },
+] as const
+export function caseMediaSources(slug: string): readonly { name: string; url: string; action: string }[] {
+  return slug === SELF_DEFENSE_CASE_SLUG ? selfDefenseMediaSources : slug === SETTLEMENT_CASE_SLUG ? settlementMediaSources : []
+}
 export const selfDefenseCaseHref = '/cases/' + encodeURIComponent(SELF_DEFENSE_CASE_SLUG)
 
 export const originalMetadata = raw as unknown as Record<string, Partial<SuccessCase>>
@@ -41,6 +49,13 @@ export function normalizeOriginalCase(c: SuccessCase): SuccessCase {
     data.seo_description = data.summary + ' MBC 김종배의 시선집중·에듀동아 관련 보도 자료.'
     // Remove an uncited numerical claim, preserving the original case facts and evidence.
     data.content = data.content?.replace('1953년 형법이 제정된 이후 대법원이 정당방위를 인정한 사건은 단 14건에 불과한 것으로 알려져 있을 만큼 드뭅니다. 수사 단계에서 정당방위가 받아들여지는 경우는 더욱 찾아보기 어렵습니다.', '정당방위의 인정 여부는 당시 침해의 상황과 방위행위의 목적, 필요성 및 정도를 개별적으로 판단합니다.') || null
+  }
+  if (c.slug === SETTLEMENT_CASE_SLUG) {
+    data.title = '성범죄 피해자 합의서·처벌불원서 철회 성공사례, 서명 후에도 벌금 300만 원 약식명령'
+    data.seo_title = '성범죄 합의서·처벌불원서 철회 성공사례 | 서명 후 벌금 300만 원 약식명령'
+    data.summary = '직장 내 강제추행 피해자가 이미 처벌불원 합의서에 서명한 사건입니다. 법률사무소 로앤이는 합의 과정의 압박 정황과 피해자의 처벌 의사를 소명하여 검찰의 기소와 법원의 벌금 300만 원 약식명령을 이끌어냈습니다. 메가경제에 보도된 실제 수행 사례입니다.'
+    data.seo_description = data.summary
+    data.result_detail = '이미 처벌불원 합의서에 서명했지만 검찰은 가해자를 기소했고, 법원은 벌금 300만 원, 성폭력 치료프로그램 40시간 이수 및 관련 기관 3년 취업제한을 명령했습니다.'
   }
   const summary = (summaries as Record<string,string>)[c.slug]
   return {...data, ...(summary && !c.content ? {content:summary} : {})}
