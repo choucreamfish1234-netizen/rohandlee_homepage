@@ -15,8 +15,13 @@ export const SETTLEMENT_CASE_UPDATED = '2026-12-23'
 export const settlementMediaSources = [
   { name: '메가경제', url: 'https://www.megaeconomy.co.kr/news/newsview.php?ncode=1065594117161228', action: '기사 원문 보기' },
 ] as const
+export const SBS_EIGHT_YEAR_CASE_SLUG = 'sexual-crime-8years'
+export const SBS_EIGHT_YEAR_CASE_UPDATED = '2026-12-23'
+export const sbsEightYearMediaSources = [
+  { name: 'SBS 궁금한 이야기 Y 683회 · 연옥이 된 자취방', url: 'https://programs.sbs.co.kr/programTemplate/amp/clip/pc/22000527976', action: '2024.05.03 방송 예고 영상 보기' },
+] as const
 export function caseMediaSources(slug: string): readonly { name: string; url: string; action: string }[] {
-  return slug === SELF_DEFENSE_CASE_SLUG ? selfDefenseMediaSources : slug === SETTLEMENT_CASE_SLUG ? settlementMediaSources : []
+  return slug === SELF_DEFENSE_CASE_SLUG ? selfDefenseMediaSources : slug === SETTLEMENT_CASE_SLUG ? settlementMediaSources : slug === SBS_EIGHT_YEAR_CASE_SLUG ? sbsEightYearMediaSources : []
 }
 export const selfDefenseCaseHref = '/cases/' + encodeURIComponent(SELF_DEFENSE_CASE_SLUG)
 
@@ -56,6 +61,17 @@ export function normalizeOriginalCase(c: SuccessCase): SuccessCase {
     data.summary = '직장 내 강제추행 피해자가 이미 처벌불원 합의서에 서명한 사건입니다. 법률사무소 로앤이는 합의 과정의 압박 정황과 피해자의 처벌 의사를 소명하여 검찰의 기소와 법원의 벌금 300만 원 약식명령을 이끌어냈습니다. 메가경제에 보도된 실제 수행 사례입니다.'
     data.seo_description = data.summary
     data.result_detail = '이미 처벌불원 합의서에 서명했지만 검찰은 가해자를 기소했고, 법원은 벌금 300만 원, 성폭력 치료프로그램 40시간 이수 및 관련 기관 3년 취업제한을 명령했습니다.'
+  }
+  if (c.slug === SBS_EIGHT_YEAR_CASE_SLUG) {
+    data.title = '특수강간·감금 등 9개 혐의 피해자 대리, 불구속 수사에서 구속 수사 전환·징역 8년 선고'
+    data.seo_title = '특수강간·감금 피해자 대리 성공사례 | 구속 수사 전환·징역 8년 선고'
+    data.summary = 'SBS 궁금한 이야기 Y 「연옥이 된 자취방」에서 다룬 사건입니다. 법률사무소 로앤이 이유림 변호사가 피해자를 대리해 불구속 상태에서 수사 중이던 사건에 의견서를 지속적으로 제출했고, 이후 구속 수사로 전환되었습니다. 특수강간·감금 등 9개 혐의 사건의 재판에서 징역 8년이 선고됐습니다.'
+    data.seo_description = '특수강간·감금 등 9개 혐의 사건. 피해자 대리 이유림 변호사의 의견서 제출 이후 불구속 수사가 구속 수사로 전환됐으며, 징역 8년이 선고됐습니다. SBS 궁금한 이야기 Y 보도 사건.'
+    data.badge = '구속 수사 전환·징역 8년 선고'
+    data.result_detail = '불구속 수사에서 구속 수사로 전환. 특수강간·감금 등 9개 혐의 사건에서 징역 8년 선고. 판결 확정 여부는 공개 기록에서 확인되지 않습니다.'
+    data.challenge = '불구속 상태에서 진행되던 수사 과정에서 피해자 보호 필요성과 사건의 중대성을 충분히 소명하는 것이 주요 쟁점이었습니다.'
+    data.strategy = '이유림 변호사가 피해자를 대리해 수사기관에 피해자 측 의견서를 지속적으로 제출했습니다. 이후 구속 수사로 전환됐으며 재판에서 징역 8년이 선고됐습니다. 이 경과와 결과는 담당 변호사의 확인 및 기존 공개 수행 기록을 기준으로 정리했습니다.'
+    data.lawyer_ids = ['이유림']
   }
   const summary = (summaries as Record<string,string>)[c.slug]
   return {...data, ...(summary && !c.content ? {content:summary} : {})}

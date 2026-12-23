@@ -1,5 +1,5 @@
 import type { SuccessCase } from '@/lib/cases'
-import { SELF_DEFENSE_CASE_SLUG, SELF_DEFENSE_CASE_UPDATED, SETTLEMENT_CASE_SLUG, SETTLEMENT_CASE_UPDATED } from '@/lib/original-cases'
+import { SELF_DEFENSE_CASE_SLUG, SELF_DEFENSE_CASE_UPDATED, SETTLEMENT_CASE_SLUG, SETTLEMENT_CASE_UPDATED, SBS_EIGHT_YEAR_CASE_SLUG, SBS_EIGHT_YEAR_CASE_UPDATED } from '@/lib/original-cases'
 
 type Question = { question: string; answer: string }
 type Source = { name: string; url: string }
@@ -37,7 +37,7 @@ export function caseTitle(c: SuccessCase) {
 export const CASE_AEO_UPDATED = '2026-12-20'
 export function caseModifiedDate(c: { slug?: string | null; created_at?: string | null; updated_at?: string | null }) {
   const date = c.updated_at || c.created_at || ''
-  const revised = c.slug === SELF_DEFENSE_CASE_SLUG ? SELF_DEFENSE_CASE_UPDATED : c.slug === SETTLEMENT_CASE_SLUG ? SETTLEMENT_CASE_UPDATED : CASE_AEO_UPDATED
+  const revised = c.slug === SELF_DEFENSE_CASE_SLUG ? SELF_DEFENSE_CASE_UPDATED : c.slug === SETTLEMENT_CASE_SLUG ? SETTLEMENT_CASE_UPDATED : c.slug === SBS_EIGHT_YEAR_CASE_SLUG ? SBS_EIGHT_YEAR_CASE_UPDATED : CASE_AEO_UPDATED
   return date > revised ? date : revised
 }
 
@@ -57,7 +57,7 @@ const legacyGuides: Record<string, Guide> = {
     relatedQuestion: { question: '보이스피싱 수거책 혐의에서 어떤 자료를 검토하나요?', answer: '채용 경위, 업무 지시 내용, 대가, 각 행위에 대한 인식 및 자료를 종합적으로 검토합니다. 단순 아르바이트라는 주장만으로 결론이 정해지지는 않습니다.' },
   },
   'sexual-crime-8years': {
-    question: '특수강간·감금 피해자 대리 사건에서 확인된 선고 결과는?',
+    question: 'SBS 궁금한 이야기 Y에 보도된 특수강간·감금 사건의 수사 경과와 재판 결과는?',
     preparation: '피해 사실과 혐의별 경위를 구분해 진술, 메시지, 의료자료 및 확보 가능한 객관적 자료를 정리합니다. 추가 피해 우려가 있다면 보호 필요성도 함께 검토합니다.',
     distinction: '징역형 선고와 판결 확정은 구분합니다.',
     sources: [criminal, sexual, procedure],

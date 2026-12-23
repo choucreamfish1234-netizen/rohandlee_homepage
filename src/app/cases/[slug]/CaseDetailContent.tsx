@@ -4,7 +4,7 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { type SuccessCase, CENTER_CATEGORY_OPTIONS, caseCenterPath } from '@/lib/cases'
 
-import { SELF_DEFENSE_CASE_SLUG, caseMediaSources } from '@/lib/original-cases'
+import { SELF_DEFENSE_CASE_SLUG, SBS_EIGHT_YEAR_CASE_SLUG, caseMediaSources } from '@/lib/original-cases'
 import { caseAeo } from '@/lib/case-aeo'
 
 function LawyerLink({ name }: { name: string }) {
@@ -68,7 +68,7 @@ export default function CaseDetailContent({ caseData }: { caseData: SuccessCase 
 
         {mediaSources.length > 0 && <section aria-labelledby="case-media" className="mb-10 rounded-xl border border-[#1B3B2F]/20 bg-[#f7f8f5] p-5 sm:p-7">
           <h2 id="case-media" className="mb-3 text-xl font-bold text-[#1B3B2F]">언론에 소개된 실제 수행 사건</h2>
-          <p className="mb-5 text-gray-700 leading-7 break-keep">{isSelfDefense ? '로앤이가 수행한 쌍방폭행 정당방위 사건의 방송 및 기사 자료입니다.' : '이미 처벌불원 합의서를 작성한 성범죄 피해자를 대리해 기소 및 약식명령을 이끌어낸 사건입니다.'} 사건의 구체적인 보도 내용은 아래 원문에서 확인할 수 있습니다.</p>
+          <p className="mb-5 text-gray-700 leading-7 break-keep">{isSelfDefense ? '로앤이가 수행한 쌍방폭행 정당방위 사건의 방송 및 기사 자료입니다.' : caseData.slug === SBS_EIGHT_YEAR_CASE_SLUG ? 'SBS 궁금한 이야기 Y 683회(2024년 5월 3일)에서 다룬 사건입니다. 아래 방송 자료는 사건 보도에 관한 출처이며, 이후 구속 수사 전환과 징역 8년 선고는 로앤이의 실제 수행 기록 및 담당 변호사 확인을 바탕으로 정리했습니다.' : '이미 처벌불원 합의서를 작성한 성범죄 피해자를 대리해 기소 및 약식명령을 이끌어낸 사건입니다.'} 사건의 구체적인 보도 내용은 아래 원문에서 확인할 수 있습니다.</p>
           <ul className="grid gap-3 sm:grid-cols-2">{mediaSources.map(source => <li key={source.url}>
             <a href={source.url} target="_blank" rel="noopener noreferrer" className="flex h-full flex-col gap-2 rounded-lg border border-[#1B3B2F]/20 bg-white p-4 text-[#1B3B2F] hover:border-[#1B3B2F] focus-visible:outline focus-visible:outline-2">
               <span className="font-semibold break-keep">{source.name}</span><span className="text-sm underline underline-offset-4">{source.action} <span aria-hidden="true">↗</span></span>
