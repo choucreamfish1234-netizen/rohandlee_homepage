@@ -20,8 +20,13 @@ export const SBS_EIGHT_YEAR_CASE_UPDATED = '2026-12-23'
 export const sbsEightYearMediaSources = [
   { name: 'SBS 궁금한 이야기 Y 683회 · 연옥이 된 자취방', url: 'https://programs.sbs.co.kr/programTemplate/amp/clip/pc/22000527976', action: '2024.05.03 방송 예고 영상 보기' },
 ] as const
+export const DONGA_FEMALE_CASE_SLUG = 'female-same-sex-sexual-violence-stalking-referral'
+export const DONGA_FEMALE_CASE_UPDATED = '2026-12-23'
+export const dongaFemaleMediaSources = [
+  { name: '동아일보 관련 보도 · 로앤이 제공', url: 'https://www.donga.com/news/article/all/20261103/134959771/1', action: '기사 원문 보기' },
+] as const
 export function caseMediaSources(slug: string): readonly { name: string; url: string; action: string }[] {
-  return slug === SELF_DEFENSE_CASE_SLUG ? selfDefenseMediaSources : slug === SETTLEMENT_CASE_SLUG ? settlementMediaSources : slug === SBS_EIGHT_YEAR_CASE_SLUG ? sbsEightYearMediaSources : []
+  return slug === SELF_DEFENSE_CASE_SLUG ? selfDefenseMediaSources : slug === SETTLEMENT_CASE_SLUG ? settlementMediaSources : slug === SBS_EIGHT_YEAR_CASE_SLUG ? sbsEightYearMediaSources : slug === DONGA_FEMALE_CASE_SLUG ? dongaFemaleMediaSources : []
 }
 export const selfDefenseCaseHref = '/cases/' + encodeURIComponent(SELF_DEFENSE_CASE_SLUG)
 
@@ -72,6 +77,9 @@ export function normalizeOriginalCase(c: SuccessCase): SuccessCase {
     data.challenge = '불구속 상태에서 진행되던 수사 과정에서 피해자 보호 필요성과 사건의 중대성을 충분히 소명하는 것이 주요 쟁점이었습니다.'
     data.strategy = '이유림 변호사가 피해자를 대리해 수사기관에 피해자 측 의견서를 지속적으로 제출했습니다. 이후 구속 수사로 전환됐으며 재판에서 징역 8년이 선고됐습니다. 이 경과와 결과는 담당 변호사의 확인 및 기존 공개 수행 기록을 기준으로 정리했습니다.'
     data.lawyer_ids = ['이유림']
+  }
+  if (c.slug === DONGA_FEMALE_CASE_SLUG) {
+    data.seo_description = '여성 간 성폭력 이후 교제 강요·폭행·협박·스토킹 피해 사건에서 로앤이가 피해자를 대리해 준유사강간 등 다수 혐의 송치와 접근금지 결정을 받은 실제 사례입니다. 동아일보 관련 보도 링크를 함께 제공합니다.'
   }
   const summary = (summaries as Record<string,string>)[c.slug]
   return {...data, ...(summary && !c.content ? {content:summary} : {})}

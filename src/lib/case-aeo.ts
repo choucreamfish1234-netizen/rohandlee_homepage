@@ -1,5 +1,5 @@
 import type { SuccessCase } from '@/lib/cases'
-import { SELF_DEFENSE_CASE_SLUG, SELF_DEFENSE_CASE_UPDATED, SETTLEMENT_CASE_SLUG, SETTLEMENT_CASE_UPDATED, SBS_EIGHT_YEAR_CASE_SLUG, SBS_EIGHT_YEAR_CASE_UPDATED } from '@/lib/original-cases'
+import { SELF_DEFENSE_CASE_SLUG, SELF_DEFENSE_CASE_UPDATED, SETTLEMENT_CASE_SLUG, SETTLEMENT_CASE_UPDATED, SBS_EIGHT_YEAR_CASE_SLUG, SBS_EIGHT_YEAR_CASE_UPDATED, DONGA_FEMALE_CASE_SLUG, DONGA_FEMALE_CASE_UPDATED } from '@/lib/original-cases'
 
 type Question = { question: string; answer: string }
 type Source = { name: string; url: string }
@@ -37,7 +37,7 @@ export function caseTitle(c: SuccessCase) {
 export const CASE_AEO_UPDATED = '2026-12-20'
 export function caseModifiedDate(c: { slug?: string | null; created_at?: string | null; updated_at?: string | null }) {
   const date = c.updated_at || c.created_at || ''
-  const revised = c.slug === SELF_DEFENSE_CASE_SLUG ? SELF_DEFENSE_CASE_UPDATED : c.slug === SETTLEMENT_CASE_SLUG ? SETTLEMENT_CASE_UPDATED : c.slug === SBS_EIGHT_YEAR_CASE_SLUG ? SBS_EIGHT_YEAR_CASE_UPDATED : CASE_AEO_UPDATED
+  const revised = c.slug === SELF_DEFENSE_CASE_SLUG ? SELF_DEFENSE_CASE_UPDATED : c.slug === SETTLEMENT_CASE_SLUG ? SETTLEMENT_CASE_UPDATED : c.slug === SBS_EIGHT_YEAR_CASE_SLUG ? SBS_EIGHT_YEAR_CASE_UPDATED : c.slug === DONGA_FEMALE_CASE_SLUG ? DONGA_FEMALE_CASE_UPDATED : CASE_AEO_UPDATED
   return date > revised ? date : revised
 }
 
