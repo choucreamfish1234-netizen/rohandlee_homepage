@@ -4,7 +4,9 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { buildSync } from 'esbuild'
 import { createClient } from '@supabase/supabase-js'
 import { publishVerifiedCases, publicationMessage } from './publish-drug-crypto-cases-20261223.mjs'
+import { publishRugPullGuide, rugPullPublicationMessage } from './publish-rug-pull-guide-20261223.mjs'
 await publishVerifiedCases()
+await publishRugPullGuide()
 const compiled = buildSync({ stdin:{ contents:"export * from './src/lib/topic-clusters'; export * from './src/lib/topic-cluster-curated'", resolveDir:process.cwd(),loader:'ts' }, bundle:true, platform:'node', format:'esm', write:false, tsconfig:'tsconfig.json' }).outputFiles[0].text
 const { topics, curatedClusterPosts, selectTopicCases, selectTopicPosts, topicBlogHref, topicCasesHref, authorProfile } = await import('data:text/javascript;base64,'+Buffer.from(compiled).toString('base64'))
 const routes = JSON.parse(readFileSync('src/data/renewal-routes.json','utf8'))
@@ -25,6 +27,7 @@ if(url && key){
   }catch{ console.warn('topic clusters: using public curated links only') }
 }
 if(process.env.VERCEL_ENV==='production' && process.env.VERCEL_GIT_COMMIT_MESSAGE?.trim()===publicationMessage && !publicationRows.every(r=>cases.some(c=>c.slug===r.slug))) throw new Error('Published case records not in public catalog')
+if(process.env.VERCEL_ENV==='production' && process.env.VERCEL_GIT_COMMIT_MESSAGE?.trim()===rugPullPublicationMessage && !posts.some(p=>p.slug==='rug-pull-victim-first-72-hours-report-complaint')) throw new Error('New public guide not in article catalog')
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const list=links=>links.map(x=>'<li><a href="'+esc(x.href)+'">'+esc(x.title)+' ↗</a></li>').join('')
 function section(t){
