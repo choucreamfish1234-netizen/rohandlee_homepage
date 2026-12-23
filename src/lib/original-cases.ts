@@ -37,8 +37,10 @@ export function normalizeOriginalCase(c: SuccessCase): SuccessCase {
   if (c.slug === SELF_DEFENSE_CASE_SLUG) {
     data.title = SELF_DEFENSE_CASE_TITLE
     data.seo_title = SELF_DEFENSE_CASE_TITLE
-    data.summary = '쌍방폭행 피의자를 대리한 로앤이가 가족을 보호하던 방위행위의 경위와 CCTV를 소명해 경찰에서 정당방위를 인정받고 불송치(죄가안됨) 결정을 받은 실제 사례입니다.'
-    data.seo_description = data.summary + ' MBC 김종배의 시선집중 및 에듀동아 관련 보도 자료를 함께 확인할 수 있습니다.'
+    data.summary = '카페에서 딸을 보호하려다 폭행 혐의를 받은 아버지를 로앤이가 변호했습니다. CCTV로 방위행위의 경위와 상당성을 소명하여 경찰에서 정당방위를 인정받고 불송치(죄가안됨) 결정을 받은 실제 사례입니다.'
+    data.seo_description = data.summary + ' MBC 김종배의 시선집중·에듀동아 관련 보도 자료.'
+    // Remove an uncited numerical claim, preserving the original case facts and evidence.
+    data.content = data.content?.replace('1953년 형법이 제정된 이후 대법원이 정당방위를 인정한 사건은 단 14건에 불과한 것으로 알려져 있을 만큼 드뭅니다. 수사 단계에서 정당방위가 받아들여지는 경우는 더욱 찾아보기 어렵습니다.', '정당방위의 인정 여부는 당시 침해의 상황과 방위행위의 목적, 필요성 및 정도를 개별적으로 판단합니다.') || null
   }
   const summary = (summaries as Record<string,string>)[c.slug]
   return {...data, ...(summary && !c.content ? {content:summary} : {})}
