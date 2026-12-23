@@ -1,4 +1,5 @@
 import type { SuccessCase } from '@/lib/cases'
+import { SELF_DEFENSE_CASE_SLUG, SELF_DEFENSE_CASE_UPDATED } from '@/lib/original-cases'
 
 type Question = { question: string; answer: string }
 type Source = { name: string; url: string }
@@ -34,9 +35,10 @@ export function caseTitle(c: SuccessCase) {
 }
 
 export const CASE_AEO_UPDATED = '2026-12-20'
-export function caseModifiedDate(c: { created_at?: string | null; updated_at?: string | null }) {
+export function caseModifiedDate(c: { slug?: string | null; created_at?: string | null; updated_at?: string | null }) {
   const date = c.updated_at || c.created_at || ''
-  return date > CASE_AEO_UPDATED ? date : CASE_AEO_UPDATED
+  const revised = c.slug === SELF_DEFENSE_CASE_SLUG ? SELF_DEFENSE_CASE_UPDATED : CASE_AEO_UPDATED
+  return date > revised ? date : revised
 }
 
 export function casePath(c: SuccessCase) {
