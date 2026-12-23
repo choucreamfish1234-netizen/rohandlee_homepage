@@ -94,6 +94,7 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: baseUrl,
+    types: { 'application/rss+xml': `${baseUrl}/rss.xml` },
   },
   verification: {
     google: 'y8B4tXoCgV9DVJRsVV5PJAj0PiSnD2oe6etWwNUriUg',
