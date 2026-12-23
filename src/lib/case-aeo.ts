@@ -1,5 +1,5 @@
 import type { SuccessCase } from '@/lib/cases'
-import { SELF_DEFENSE_CASE_SLUG, SELF_DEFENSE_CASE_UPDATED } from '@/lib/original-cases'
+import { SELF_DEFENSE_CASE_SLUG, SELF_DEFENSE_CASE_UPDATED, SETTLEMENT_CASE_SLUG, SETTLEMENT_CASE_UPDATED } from '@/lib/original-cases'
 
 type Question = { question: string; answer: string }
 type Source = { name: string; url: string }
@@ -37,7 +37,7 @@ export function caseTitle(c: SuccessCase) {
 export const CASE_AEO_UPDATED = '2026-12-20'
 export function caseModifiedDate(c: { slug?: string | null; created_at?: string | null; updated_at?: string | null }) {
   const date = c.updated_at || c.created_at || ''
-  const revised = c.slug === SELF_DEFENSE_CASE_SLUG ? SELF_DEFENSE_CASE_UPDATED : CASE_AEO_UPDATED
+  const revised = c.slug === SELF_DEFENSE_CASE_SLUG ? SELF_DEFENSE_CASE_UPDATED : c.slug === SETTLEMENT_CASE_SLUG ? SETTLEMENT_CASE_UPDATED : CASE_AEO_UPDATED
   return date > revised ? date : revised
 }
 
@@ -85,9 +85,9 @@ const legacyGuides: Record<string, Guide> = {
     relatedQuestion: { question: '상대방이 먼저 때렸다면 정당방위가 자동으로 인정되나요?', answer: '아닙니다. 현재의 부당한 침해에 대한 방위 행위인지, 상당한 이유가 있는지 등 형법상 요건을 구체적으로 검토합니다.' },
   },
   '가해자에게-합의서를-써준-상황-합의서-철회하고-처벌된-사': {
-    question: '성범죄 피해자가 합의서를 작성했던 사건의 재판 결과는?',
+    question: '성범죄 피해자가 이미 합의서·처벌불원서에 서명한 사건에서도 처벌이 이루어졌나요?',
     preparation: '기존 합의서·처벌불원서 원문, 작성 경위, 연락 기록과 합의 이행 내역을 검토하여 형사절차와 민사상 합의의 효력을 나누어 확인합니다.',
-    distinction: '이 사례의 선고 결과는 모든 합의서가 일방적으로 철회되거나 효력이 소멸한다는 의미가 아닙니다.',
+    distinction: '개별 사건의 약식명령 결과이며 확정 여부는 공개 자료로 확인되지 않습니다. 모든 합의서가 일방적으로 철회되거나 효력이 소멸한다는 의미는 아닙니다.',
     sources: [criminal, sexual, procedure, civil],
     relatedQuestion: { question: '성범죄 사건에서 합의서를 작성하면 모든 절차가 끝나나요?', answer: '합의의 내용, 혐의, 절차 단계에 따라 효과가 달라집니다. 합의서와 처벌불원 의사, 민사상 약정은 구분하여 개별적으로 검토해야 합니다.' },
   },
