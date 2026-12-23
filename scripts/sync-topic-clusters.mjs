@@ -28,6 +28,13 @@ if(url && key){
 }
 if(process.env.VERCEL_ENV==='production' && process.env.VERCEL_GIT_COMMIT_MESSAGE?.trim()===publicationMessage && !publicationRows.every(r=>cases.some(c=>c.slug===r.slug))) throw new Error('Published case records not in public catalog')
 if(process.env.VERCEL_ENV==='production' && process.env.VERCEL_GIT_COMMIT_MESSAGE?.trim()===rugPullPublicationMessage && !posts.some(p=>p.slug==='rug-pull-victim-first-72-hours-report-complaint')) throw new Error('New public guide not in article catalog')
+if(process.env.VERCEL_ENV==='production' && process.env.VERCEL_GIT_COMMIT_MESSAGE?.trim()==="Fix crypto legal information parent filter and verify published guide"){
+  if(!url || !key) throw new Error('Public category filter verification requires database access')
+  const db=createClient(url,key)
+  const {data,error}=await db.from('blog_posts').select('slug,category').eq('status','published').like('category','가상자산·코인%').eq('slug','rug-pull-victim-first-72-hours-report-complaint').maybeSingle()
+  if(error || !data) throw new Error('Crypto parent category filter could not verify published guide: '+(error?.message||'missing record'))
+  console.log('Crypto parent category filter: verified '+data.slug+' in '+data.category)
+}
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const list=links=>links.map(x=>'<li><a href="'+esc(x.href)+'">'+esc(x.title)+' ↗</a></li>').join('')
 function section(t){

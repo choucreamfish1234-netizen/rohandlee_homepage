@@ -34,8 +34,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ p
     .order('id', { ascending: false })
 
   const categoryKeys = expandedPublicBlogCategories(category)
-  if (categoryKeys) {
-    query = query.in('category', categoryKeys)
+  if (category === '가상자산·코인') {
+    // Match the parent and all namespaced subcategories directly, including newly added ones.
+    query = query.like('category', '가상자산·코인%')
+  } else if (categoryKeys) {
+    query = categoryKeys.length === 1 ? query.eq('category', categoryKeys[0]) : query.in('category', categoryKeys)
   }
 
   const guides = [
