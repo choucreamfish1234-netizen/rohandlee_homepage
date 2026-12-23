@@ -179,6 +179,11 @@ export default function BlogPostContent({ slug, initialPost }: { slug: string; i
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             components={{
+              // The article title above is the only H1, even if stored Markdown starts with "# 제목".
+              h1: ({ children }) => {
+                if (typeof children === 'string' && children.replace(/\s+/g, ' ').trim() === post.title.replace(/\s+/g, ' ').trim()) return null
+                return <h2 className="text-2xl font-bold text-[#1B3B2F] mt-12 mb-6">{children}</h2>
+              },
               h2: ({ children }) => (
                 <div className="mt-12 mb-6">
                   <div className="flex items-center gap-3">

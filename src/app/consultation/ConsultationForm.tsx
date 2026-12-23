@@ -99,7 +99,7 @@ export default function ConsultationForm() {
           transition={{ duration: 0.6 }}
         >
           <div className="text-center mb-12">
-            <h1 className="text-3xl sm:text-4xl font-bold text-black">상담 예약</h1>
+            <h2 className="text-3xl sm:text-4xl font-bold text-black">상담 예약</h2>
             <p className="mt-4 text-gray-500 text-sm">
               아래 양식을 작성해 주시면 빠른 시간 내에 연락드리겠습니다.
             </p>

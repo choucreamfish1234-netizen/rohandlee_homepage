@@ -41,7 +41,10 @@ export default function DetentionGuideArticle({ guide }: { guide: DetentionGuide
       {region && <Link href={detentionRegionHref(region.slug)} className="block mt-5 border border-[#afc1ae] p-4 font-medium bg-white/70">{region.name} 변호사 상담·변호인접견·구속 대응 바로가기 ↗</Link>}
       <img src={guide.cover} alt={`${guide.city} 가족 안내: ${guide.title}`} width="1200" height="630" className="w-full h-auto my-10" />
       <div className="prose prose-lg max-w-none prose-headings:text-[#263c30] prose-headings:tracking-tight prose-h2:text-2xl prose-h2:mt-12 prose-p:leading-[1.9] prose-li:leading-[1.9] prose-strong:text-[#183b29] text-[#384c40] break-keep">
-        <ReactMarkdown remarkPlugins={[remarkGfm]}>{guide.body}</ReactMarkdown>
+        <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
+          h1: ({ children }) => typeof children === 'string' && children.replace(/\s+/g, ' ').trim() === guide.title.replace(/\s+/g, ' ').trim()
+            ? null : <h2>{children}</h2>,
+        }}>{guide.body}</ReactMarkdown>
       </div>
       {guide.faq.length > 0 && <section className="mt-12" aria-label="자주 묻는 질문"><h2 className="text-2xl font-semibold mb-4">{guide.city} 접견예약 자주 묻는 질문</h2><div className="divide-y divide-[#cdd6ca]">{guide.faq.map(f=><div key={f.q} className="py-5"><h3 className="font-semibold text-lg leading-7">{f.q}</h3><p className="mt-3 leading-7 text-[#46594d]">{f.a}</p></div>)}</div></section>}
       <aside className="mt-12 border-t border-[#ced6cc] pt-8 text-sm leading-7 text-[#526559]">

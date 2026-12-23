@@ -59,7 +59,10 @@ export default function EditorialGuideArticle({
       <p className="text-sm text-[#59695d] mt-6">법률사무소 로앤이 {series.team}{series.key === 'defense' && <> · 형사 피의자 대응 담당 <Link className="underline" href="/lawyers/roh-chaeeun">노채은 대표변호사</Link></>} · <time dateTime={published}>{dateLabel}</time></p>
       <img src={guide.cover} alt={guide.title} width="1200" height="630" className="w-full h-auto my-10" />
       <div className="prose prose-lg max-w-none prose-headings:text-[#263c30] prose-headings:tracking-tight prose-h2:text-2xl prose-h2:mt-12 prose-h3:text-lg prose-p:leading-[1.9] prose-li:leading-[1.9] prose-a:text-[#1B3B2F] prose-a:underline-offset-4 text-[#384c40] break-keep">
-        <ReactMarkdown remarkPlugins={[remarkGfm]}>{guide.body}</ReactMarkdown>
+        <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
+          h1: ({ children }) => typeof children === 'string' && children.replace(/\s+/g, ' ').trim() === guide.title.replace(/\s+/g, ' ').trim()
+            ? null : <h2>{children}</h2>,
+        }}>{guide.body}</ReactMarkdown>
       </div>
       <aside className="mt-12 border-t border-[#ced6cc] pt-8 text-sm leading-7 text-[#526559]">
         <h2 className="font-semibold text-base mb-3">근거 법령과 공식 자료</h2>
