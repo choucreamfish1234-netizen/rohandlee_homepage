@@ -9,6 +9,7 @@ import { supabaseAdmin } from '@/lib/supabase-admin'
 import type { BlogPost } from '@/lib/blog'
 import BlogListClient from './BlogListClient'
 import staticIndex from '@/data/static-blog-index.json'
+import powerlinkPublication from '../../../scripts/publications/powerlink-seo-20261228.json'
 import { cleanPostText } from '@/lib/strip-emphasis'
 import { expandedPublicBlogCategories, isEditorialGuideInPublicFilter, showDetentionGuides } from '@/lib/blog-category-filter'
 
@@ -48,7 +49,8 @@ const POSTS_PER_PAGE = 12
 const bucheonOrder = new Map((staticIndex as BlogPost[])
   .filter(post => post.slug.startsWith('bucheon-'))
   .map((post, index) => [post.slug, index] as const))
-const pageSizeFor = (category: string) => category === '전체' ? Math.max(POSTS_PER_PAGE, bucheonOrder.size + 4) : POSTS_PER_PAGE
+const seoOrder = new Map(powerlinkPublication.posts.map((post, index) => [post.slug, index] as const))
+const pageSizeFor = (category: string) => category === '전체' ? Math.max(POSTS_PER_PAGE, bucheonOrder.size + 4, seoOrder.size + 3) : POSTS_PER_PAGE
 const kstDay = (time: number) => Math.floor((time + 9 * 60 * 60 * 1000) / 86400000)
 
 // Load lightweight published metadata, not full article bodies. Filtering after
@@ -73,6 +75,16 @@ const getPublishedDatabasePosts = cache(async () => {
     const batch = (result.data || []) as BlogPost[]
     posts.push(...batch.map(cleanPostText))
     if (!batch.length || (result.count !== null && posts.length >= result.count) || batch.length < batchSize) break
+  }
+  // Recover any recent publication omitted by the paged metadata response.
+  const seen = new Set(posts.map(post => post.slug))
+  const missing = [...seoOrder.keys()].filter(slug => !seen.has(slug))
+  if (missing.length) {
+    const result = await supabaseAdmin.from('blog_posts')
+      .select('id, title, slug, excerpt, category, tags, thumbnail_url, author, status, view_count, published_at, created_at, updated_at')
+      .eq('status', 'published').in('slug', missing)
+    if (!result.error) posts.push(...((result.data || []) as BlogPost[]).map(cleanPostText))
+    else error = error || result.error
   }
   return { posts, error }
 })
@@ -106,6 +118,13 @@ const getBlogListing = cache(async (page: number, category: string) => {
   const merged = Array.from(bySlug.values()).sort((a, b) => {
     const dayDiff = kstDay(dateOf(b)) - kstDay(dateOf(a))
     if (dayDiff) return dayDiff
+    // Within the same calendar day, keep this editorial publication together
+    // in the ordinary feed without a separate collection or pin across days.
+    const aSeoRank = seoOrder.get(a.slug)
+    const bSeoRank = seoOrder.get(b.slug)
+    if (aSeoRank !== undefined || bSeoRank !== undefined) {
+      return (aSeoRank ?? Number.MAX_SAFE_INTEGER) - (bSeoRank ?? Number.MAX_SAFE_INTEGER)
+    }
     const timeDiff = dateOf(b) - dateOf(a)
     if (timeDiff) return timeDiff
     const aRank = bucheonOrder.get(a.slug)
