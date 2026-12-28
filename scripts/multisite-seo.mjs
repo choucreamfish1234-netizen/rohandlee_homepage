@@ -26,19 +26,19 @@ export function enhanceSeo(html,site,route,release){
   return '<details'+attrs.replace(/\sdata-aeo(?:=["'][^"']*["'])?/g,'')+' data-aeo="">'+inner+'</details>';
  });
  // Preserve article, person, book and other existing data while replacing duplicate FAQ nodes.
- const found=[];const schemaPattern=/<script\b(?=[^>]*type=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi;
+ const found=[];let existingFirm={};const schemaPattern=/<script\b(?=[^>]*type=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi;
  html=html.replace(schemaPattern,(all,raw)=>{
   let value;try{value=JSON.parse(raw)}catch{return all}
   const nodes=Array.isArray(value)?value:value['@graph']||[value];
   for(const node of nodes){
    if(!node||typeof node!=='object'||type(node,'Review')||type(node,'AggregateRating'))continue;
    if(type(node,'FAQPage')){if(!faq.length)found.push(scrub(node));continue;}
-   if(type(node,'LegalService'))continue;
+   if(type(node,'LegalService')){existingFirm={...existingFirm,...scrub(node)};continue;}
    found.push(scrub(node));
   }
   return '';
  });
- const firm={'@type':'LegalService','@id':origin+'/#legalservice',name:'법률사무소 로앤이',url:origin,description:s.description,telephone:'+82-32-207-8788',address:{'@type':'PostalAddress',streetAddress:'부일로205번길 54, 205호',addressLocality:'부천시',addressRegion:'경기도',postalCode:'14544',addressCountry:'KR'},founder:[['이유림','lee-yurim'],['노채은','roh-chaeeun']].map(([name,slug])=>({'@type':'Person','@id':hub+'/lawyers/'+slug,name,jobTitle:'대표변호사',url:hub+'/lawyers/'+slug})),...(site==='hub'?{}:{parentOrganization:{'@type':'LegalService','@id':hub+'/#legalservice',name:'법률사무소 로앤이',url:hub}})};
+ const firm={...existingFirm,'@type':'LegalService','@id':origin+'/#legalservice',name:'법률사무소 로앤이',url:origin,description:s.description,telephone:'+82-32-207-8788',address:{'@type':'PostalAddress',streetAddress:'부일로205번길 54, 205호',addressLocality:'부천시',addressRegion:'경기도',postalCode:'14544',addressCountry:'KR'},founder:[['이유림','lee-yurim'],['노채은','roh-chaeeun']].map(([name,slug])=>({'@type':'Person','@id':hub+'/lawyers/'+slug,name,jobTitle:'대표변호사',url:hub+'/lawyers/'+slug})),...(site==='hub'?{}:{parentOrganization:{'@type':'LegalService','@id':hub+'/#legalservice',name:'법률사무소 로앤이',url:hub}})};
  found.unshift(firm);
  if(faq.length)found.push({'@type':'FAQPage','@id':canon+'#faq',mainEntity:faq});
  if(route!=='/'&&!found.some(x=>type(x,'BreadcrumbList'))){
