@@ -7,6 +7,7 @@ export interface ConsultationInput {
   category?: string | null
   content?: string | null
   privacy_consent?: boolean
+  source_center?: string
   /** 봇 차단용 숨김 필드. 사람은 비워 둔다. */
   website?: string
   /** 상담 유입 정보(진입 페이지·리퍼러) */

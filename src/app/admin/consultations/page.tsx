@@ -3,6 +3,7 @@
 import { useEffect, useState, useCallback, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import AdminNavigation from '@/components/AdminNavigation'
+import { recordedCenter } from '@/lib/consultation-center'
 
 interface Consultation {
   id: number
@@ -450,6 +451,7 @@ export default function AdminConsultationsPage() {
                   <button onClick={() => openDetail(c)} className="text-sm font-medium text-black hover:text-[#1B3B2F] transition-colors text-left">
                     {c.name}
                   </button>
+                  {recordedCenter(c.content) && <p className="mt-1 text-xs font-medium text-[#1B3B2F]">{recordedCenter(c.content)}</p>}
                   <p className="text-xs text-gray-400 sm:hidden mt-0.5">
                     {c.category} · {getStatusLabel(c.status)}
                   </p>

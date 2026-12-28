@@ -26,6 +26,10 @@ for(const [site,host] of Object.entries(sites)){
   for(const [key,domain] of [...Object.entries(previous),...Object.entries(latest)]){
     html=html.replaceAll('https://'+domain,release?'https://'+sites[key]:'/?_review='+key);
   }
+  // Each site's inquiry goes to the shared existing consultation form.
+  // Review links stay on the preview host; production links use the central hub.
+  const inquiry=(release?'https://'+sites.hub:'')+'/consultation?source_center='+site+'#inquiry';
+  html=html.replace(/(\bhref=["'])(?:https:\/\/lawfirmrohandlee\.com)?\/consultation(?:\?[^"'#]*)?(?:#[^"']*)?(["'])/gi, (_,a,b)=>a+inquiry+b);
   // Preview URLs above are root links. Remove trailing slash from query values.
   html=html.replace(/(\?_review=(?:hub|protect|finance|justice|general))\//g,'$1');
   const dest=path.join(root,site,r==='/'?'':r.slice(1),'index.html');

@@ -4,6 +4,7 @@ import { requireAdmin } from '@/lib/admin-auth'
 import { fetchAllRows } from '@/lib/fetch-all-rows'
 import { validateConsultation, type ConsultationInput } from '@/lib/consultation-validation'
 import { searchQueryFromReferrer } from '@/lib/attribution'
+import { centerLabel } from '@/lib/consultation-center'
 
 const RATE_WINDOW_MS = 10 * 60 * 1000
 const RATE_LIMIT = 3
@@ -94,6 +95,9 @@ export async function POST(req: NextRequest) {
     )
   }
 
+  const sourceLabel = centerLabel(body.source_center)
+  const content = body.content?.trim() || ''
+  const recordedContent = sourceLabel ? '[접수센터: '+sourceLabel+']\n'+content : content
   const { data, error } = await supabaseAdmin
     .from('consultations')
     .insert([
@@ -102,7 +106,7 @@ export async function POST(req: NextRequest) {
         phone: body.phone.trim(),
         email: body.email.trim(),
         category: body.category || null,
-        content: body.content?.trim() || null,
+        content: recordedContent || null,
         ...(typeof body.privacy_consent === 'boolean' ? { privacy_consent: body.privacy_consent } : {}),
         status: 'new',
         created_at: new Date().toISOString(),
