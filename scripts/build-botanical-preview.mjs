@@ -1,1 +1,1 @@
-import './build-finance-botanical-preview.mjs';
+import './build-justice-botanical-preview.mjs';
