@@ -6,6 +6,7 @@ import { requireAdmin } from '@/lib/admin-auth'
 import { stripEmphasis } from '@/lib/strip-emphasis'
 import { BLOG_TOPIC_SUBCATEGORIES, BLOG_CENTER_CATEGORIES } from '@/data/blog-center-categories'
 import { blogEditorialPrompt, editorialCheck, appendOfficialReferences } from '@/lib/blog-generation-policy'
+import { isDefenseCategory, isDefenseBlogTitle, DEFENSE_TITLE_ERROR, verifyDefenseAudience } from '@/lib/blog-audience-policy'
 import { DETENTION_CATEGORY, detentionFocusPrompt, isDetentionTopic } from '@/lib/detention-regions'
 
 export const maxDuration = 180
@@ -27,6 +28,7 @@ export async function POST(req: NextRequest) {
 
     const cat = category || '일반'
     if (cat === DETENTION_CATEGORY && !isDetentionTopic(String(topic))) return NextResponse.json({error:'구속 대응은 인천·서울·수원·서울동부구치소 및 인근 경찰관서를 제목에 포함하세요.'},{status:400})
+    if (isDefenseCategory(cat) && !isDefenseBlogTitle(topic)) return NextResponse.json({error:DEFENSE_TITLE_ERROR},{status:400})
     const author = getAuthorByCategory(cat)
     const center = [...BLOG_TOPIC_SUBCATEGORIES,...BLOG_CENTER_CATEGORIES].find(c=>c.key===cat)
     const systemPrompt = blogEditorialPrompt(cat,author,cat===DETENTION_CATEGORY?detentionFocusPrompt:'')
@@ -56,6 +58,8 @@ export async function POST(req: NextRequest) {
     const data = await response.json()
     const checked = editorialCheck(stripEmphasis((data.content||[]).filter((block:{type:string})=>block.type==='text').map((block:{text?:string})=>block.text||'').join('\n')),topic)
     if (!checked.content || checked.content.length<100 || data.stop_reason==='max_tokens') return NextResponse.json({error:'AI 본문 응답이 비어 있거나 완성되지 않았습니다.'},{status:503})
+    const audience = await verifyDefenseAudience(apiKey, cat, topic, checked.content)
+    if (audience !== 'pass') return NextResponse.json({error: audience === 'mismatch' ? '생성 본문이 형사 방어 관점과 불일치합니다. 다시 생성하세요.' : '형사 방어 관점 검수 실패. 다시 시도하세요.'},{status: audience === 'mismatch' ? 422 : 503})
     const content=appendOfficialReferences(checked.content,cat,center)
     const excerpt=checked.excerpt || topic
     const qualityWarnings=[...checked.issues,...checked.risk]

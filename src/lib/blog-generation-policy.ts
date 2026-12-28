@@ -1,3 +1,5 @@
+import { blogAudiencePrompt } from '@/lib/blog-audience-policy'
+
 // AI editorial controls. Official links are reading references, not verified legal opinions.
 export const AI_INFO_NOTICE = '이 글은 법률사무소 로앤이의 AI 보조 편집 법률정보입니다. 개별 변호사의 직접 작성·감수를 뜻하지 않으며, 적용 법령과 결과는 사실관계 및 시점에 따라 달라질 수 있습니다.'
 export type OfficialReference = { label: string; url: string }
@@ -45,6 +47,7 @@ export function blogEditorialPrompt(category: string, author: string, focus = ''
     '당신은 법률사무소 로앤이의 법률정보 편집자입니다. 변호사 본인인 척하지 마세요.',
     '담당 분야 발행자: ' + author + '; 선택 분야: ' + category,
     focus,
+    blogAudiencePrompt(category),
     '검색 의도에 직접 답하는 2~4문장으로 첫 문단을 시작하세요. 인사말·작성자 표기·제목(H1) 없이 본문만 작성하세요.',
     '한국어 존댓말, 모바일에서 읽기 쉬운 짧은 문단. 1800~2800자 내외. ## 소제목 3~5개에 구체적인 쟁점, 절차, 준비 자료, 주의점, 가능한 선택지를 구분해 설명하세요.',
     '피의자·피고인 방어와 피해자 권리·대리를 절대 혼동하지 말고, 주제의 검색자 입장에서 구체적으로 답하세요. 검색 키워드는 필요한 곳에만 자연스럽게 사용하세요.',
