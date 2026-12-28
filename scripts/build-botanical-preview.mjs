@@ -1,1 +1,1 @@
-import './build-justice-botanical-preview.mjs';
+import './build-hub-botanical-preview.mjs';
