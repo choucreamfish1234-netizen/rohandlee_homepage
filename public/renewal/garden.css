@@ -165,3 +165,67 @@ body:has(.detail-hero .breadcrumb a[href="/cases"]) .source-guide{grid-template-
   body:has(.detail-hero .breadcrumb a[href="/cases"]) .rich-heading h2{font-size:29px}
   body:has(.detail-hero .breadcrumb a[href="/cases"]) .source-guide{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* Text-only legal columns: stable, legible layout without photographic hero motion. */
+body:has(.text-only-scene) .center-scene.text-only-scene{
+  height:auto;min-height:0;background:#f7f7ef;
+}
+body:has(.text-only-scene) .center-scene.text-only-scene > .subhero.text-only-hero{
+  position:relative;top:auto;height:auto;min-height:0;display:flex;flex-direction:column;
+  justify-content:flex-start;align-items:flex-start;padding:clamp(120px,12vw,168px) 8% 44px;
+  gap:0;overflow:visible;color:#253a2d;background:#f7f7ef;
+}
+body:has(.text-only-scene) .text-only-hero::before,
+body:has(.text-only-scene) .text-only-hero::after,
+body:has(.text-only-scene) .text-only-hero .hero-backtype,
+body:has(.text-only-scene) .text-only-hero .hero-side-caption{display:none}
+body:has(.text-only-scene) .text-only-hero > .breadcrumb,
+body:has(.text-only-scene) .text-only-hero > .eyebrow{
+  max-width:100%;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.65;
+}
+body:has(.text-only-scene) .text-only-hero > h1{
+  width:100%;max-width:880px;font-size:clamp(36px,5.2vw,70px);line-height:1.28;
+  letter-spacing:-.045em;word-break:keep-all;overflow-wrap:anywhere;white-space:normal;
+  margin:0 0 18px;transform:none;will-change:auto;
+}
+body:has(.text-only-scene) .text-only-hero > p{
+  max-width:720px;font-size:16px;line-height:1.85;word-break:keep-all;overflow-wrap:anywhere;
+  margin:0 0 14px;color:#465c47;animation:none;
+}
+body:has(.text-only-scene) .text-only-hero > .pill{
+  max-width:100%;white-space:normal;margin:6px 0 0;animation:none;
+}
+body:has(.text-only-scene) .rich-section,
+body:has(.text-only-scene) .source-guide{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+body:has(.text-only-scene) .rich-heading,
+body:has(.text-only-scene) .rich-copy,
+body:has(.text-only-scene) .rich-faq,
+body:has(.text-only-scene) .source-guide > *{
+  min-width:0;max-width:100%;word-break:keep-all;overflow-wrap:anywhere;
+}
+body:has(.text-only-scene) .rich-heading h2{line-height:1.4;letter-spacing:-.04em}
+body:has(.text-only-scene) .rich-copy h3{line-height:1.5}
+body:has(.text-only-scene) .rich-copy p,
+body:has(.text-only-scene) .rich-faq p,
+body:has(.text-only-scene) .source-guide p{font-size:16px;line-height:1.9}
+body:has(.text-only-scene) .rich-faq summary{white-space:normal;overflow-wrap:anywhere;line-height:1.6}
+body:has(.text-only-scene) main img{max-width:100%;height:auto}
+@media(max-width:800px){
+  body:has(.text-only-scene) .center-scene.text-only-scene > .subhero.text-only-hero{padding:102px 6% 28px}
+  body:has(.text-only-scene) .text-only-hero > .breadcrumb{font-size:11px;margin:0 0 18px}
+  body:has(.text-only-scene) .text-only-hero > .eyebrow{font-size:10px;letter-spacing:.07em;margin:0 0 12px}
+  body:has(.text-only-scene) .text-only-hero > h1{font-size:clamp(30px,8.6vw,47px);line-height:1.32;margin:0 0 14px}
+  body:has(.text-only-scene) .text-only-hero > p{font-size:15px;line-height:1.8}
+  body:has(.text-only-scene) .text-only-hero > .pill{min-height:44px;font-size:13px;padding:12px 18px}
+  body:has(.text-only-scene) .rich-section,
+  body:has(.text-only-scene) .source-guide{grid-template-columns:minmax(0,1fr);gap:20px;padding:38px 6%}
+  body:has(.text-only-scene) .rich-heading h2{font-size:clamp(25px,6.5vw,32px);margin:0 0 12px}
+  body:has(.text-only-scene) .rich-copy h3{font-size:19px;margin:0 0 10px}
+  body:has(.text-only-scene) .rich-copy p,
+  body:has(.text-only-scene) .rich-faq p,
+  body:has(.text-only-scene) .source-guide p{font-size:15px;line-height:1.85}
+  body:has(.text-only-scene) .section-nav{top:0;max-width:100%;padding:14px 6%;gap:18px;font-size:12px}
+  body:has(.text-only-scene) .case-section:not(.case-archive) .case-grid{display:grid;grid-template-columns:minmax(0,1fr);margin:0;padding:0;gap:14px;overflow:visible}
+  body:has(.text-only-scene) .case-section:not(.case-archive) .case-card{min-width:0;max-width:100%;width:100%;word-break:keep-all;overflow-wrap:anywhere;padding:16px 0}
+}

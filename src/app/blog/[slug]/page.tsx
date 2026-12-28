@@ -1,4 +1,4 @@
-import { extractBlogFaq, AI_INFO_NOTICE } from '@/lib/blog-generation-policy'
+import { extractBlogFaq, hasEditorialNotice } from '@/lib/blog-generation-policy'
 import { articleAuthor, articleAuthorLabel, firmEntity, resolveLawyer } from '@/lib/lawyer-identity'
 import { brandedTitle } from '@/lib/page-metadata'
 import DetentionGuideArticle from '@/components/DetentionGuideArticle'
@@ -169,7 +169,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: 'ko_KR',
       publishedTime: post.published_at || post.created_at,
       modifiedTime: post.updated_at || post.published_at || post.created_at,
-      authors: [articleAuthorLabel(post.author)],
+      authors: [hasEditorialNotice(post.content) ? '법률사무소 로앤이' : articleAuthorLabel(post.author)],
       images: [ogImage],
     },
     twitter: {
@@ -236,8 +236,8 @@ export default async function Page({ params }: Props) {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: post.title,
-    author: post.content?.includes(AI_INFO_NOTICE) ? firmEntity() : authorJsonLd,
-    ...(post.content?.includes(AI_INFO_NOTICE) ? { citation: [...(post.content||'').matchAll(/\]\((https:\/\/(?:www\.law\.go\.kr|www\.corrections\.go\.kr)\/[^)]+)\)/g)].map(m=>m[1]) } : {}),
+    author: hasEditorialNotice(post.content) ? firmEntity() : authorJsonLd,
+    ...(hasEditorialNotice(post.content) ? { citation: [...(post.content||'').matchAll(/\]\((https:\/\/(?:www\.law\.go\.kr|www\.corrections\.go\.kr)\/[^)]+)\)/g)].map(m=>m[1]) } : {}),
     publisher: firmEntity(),
     datePublished: post.published_at || post.created_at,
     dateModified: post.updated_at || post.created_at,

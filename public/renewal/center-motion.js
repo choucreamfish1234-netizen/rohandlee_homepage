@@ -1,6 +1,8 @@
 (()=>{
  const hero=document.querySelector('.subhero');if(!hero)return;
  document.body.classList.add('center-motion');
+ // Text-only legal columns stay readable in normal document flow.
+ if(hero.classList.contains('text-only-hero'))return;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const h1=hero.querySelector('h1');
  if(h1){const clone=h1.cloneNode(true);clone.querySelectorAll('br').forEach(br=>br.replaceWith(' '));const text=clone.textContent.trim();h1.setAttribute('aria-label',text);h1.textContent='';let i=0;for(const part of text.split(/(\s+)/)){const word=document.createElement('span');word.setAttribute('aria-hidden','true');if(/^\s+$/.test(part)){word.className='hero-space';word.textContent=part}else{word.className='hero-word';for(const c of Array.from(part)){const letter=document.createElement('span');letter.className='hero-letter';letter.style.setProperty('--i',i++);letter.textContent=c;word.append(letter)}}h1.append(word)}}

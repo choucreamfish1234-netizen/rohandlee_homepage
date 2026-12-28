@@ -2,6 +2,11 @@ import { blogAudiencePrompt } from '@/lib/blog-audience-policy'
 
 // AI editorial controls. Official links are reading references, not verified legal opinions.
 export const AI_INFO_NOTICE = '이 글은 법률사무소 로앤이의 AI 보조 편집 법률정보입니다. 개별 변호사의 직접 작성·감수를 뜻하지 않으며, 적용 법령과 결과는 사실관계 및 시점에 따라 달라질 수 있습니다.'
+export const LEGAL_INFO_NOTICE = '이 글은 일반적인 법률정보이며, 적용 법령과 결과는 사실관계 및 시점에 따라 달라질 수 있습니다.'
+// Keep legacy records recognizable without relying on the public disclosure text.
+export function hasEditorialNotice(content?: string | null): boolean {
+  return !!content && (content.includes(AI_INFO_NOTICE) || content.includes(LEGAL_INFO_NOTICE))
+}
 export type OfficialReference = { label: string; url: string }
 const law = (label: string): OfficialReference => ({
   label: '국가법령정보센터 — ' + label,
@@ -120,5 +125,5 @@ export function appendOfficialReferences(content: string, category: string, cent
   return content.trim()+'\n\n## 관련 법령 및 공식 자료\n\n'+sources.map(s=>'- ['+s.label+']('+s.url+')').join('\n')+
     '\n\n사건 발생 시점에 적용되는 조문과 개별 요건은 공식 자료에서 확인하세요.'+
     (center?'\n\n관련 업무 안내: ['+center.label+']('+center.href+')':'')+
-    '\n\n'+AI_INFO_NOTICE
+    '\n\n'+LEGAL_INFO_NOTICE
 }
