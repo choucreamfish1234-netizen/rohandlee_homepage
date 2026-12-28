@@ -72,6 +72,16 @@ export const commonBook = {
   kyobo: 'https://product.kyobobook.co.kr/detail/S000220843163',
   publisherUrl: 'https://www.pybook.co.kr/mall/book/field?category=&goodsno=9872&page=&ppt=&ssort=&sword=',
 }
+export const womanChosunInterview = {
+  "title": "오직 피해자만 변호한다 — ‘국가공인 대리 싸움꾼’ 이유림·노채은 변호사",
+  "description": "여성조선 2026년 5월호 ‘공식 밖의 여자들 4’에 실린 이유림·노채은 변호사 인터뷰. 성범죄와 재산범죄 피해자 대리를 중심으로 출발한 로앤이의 설립 배경과 당시의 피해자 중심 활동을 소개한다.",
+  "id": "https://lawfirmrohandlee.com/centers#woman-chosun-202605-interview",
+  "url": "https://ebook-product.kyobobook.co.kr/dig/epd/sam/E000012897996",
+  "issue": "여성조선 2026년 5월호",
+  "reporter": "이지은",
+  "pageStart": 176,
+  "pageEnd": 179
+} as const
 export const codingBook = {
   name: '바이브코딩 바이블', publisher: '레코드나우', date: '2026-04-01', isbn: '9791188588725',
   url: 'https://kobic.net/book/bookInfo/view.do?isbn=9791188588725',
@@ -105,7 +115,8 @@ export function profileSchema(name: LawyerName, image?: string) {
     '@context':'https://schema.org',
     '@graph': [
       { '@type':'ProfilePage', '@id':url+'#profilepage', url, name: name+' 대표변호사 | '+FIRM_NAME, dateModified:LAWYER_AUTHORITY_UPDATED, mainEntity: {'@id':url} },
-      personEntity(name,image), victim,
+      { ...personEntity(name,image), subjectOf: { '@id': womanChosunInterview.id } }, victim,
+      { '@type': 'Article', '@id': womanChosunInterview.id, headline: womanChosunInterview.title, description: womanChosunInterview.description, author: { '@type': 'Person', name: womanChosunInterview.reporter }, publisher: { '@type': 'Organization', name: '여성조선' }, isPartOf: { '@type': 'PublicationIssue', name: womanChosunInterview.issue, datePublished: '2026-05', url: womanChosunInterview.url, isPartOf: { '@type': 'Periodical', name: '여성조선' } }, pageStart: womanChosunInterview.pageStart, pageEnd: womanChosunInterview.pageEnd, inLanguage: 'ko', about: [firmEntity(), lawyerReference('이유림'), lawyerReference('노채은')] },
       ...(name === '이유림' ? [coding, { '@type': 'SoftwareApplication', '@id':FIRM_URL+'/apps/sincerity', name:'진심의 무게', url:FIRM_URL+'/apps/sincerity', creator:lawyerReference(name), applicationCategory:'LegalService' }] : []),
       { '@type':'BreadcrumbList', itemListElement:[{ '@type':'ListItem', position:1, name:'홈', item:FIRM_URL },{ '@type':'ListItem', position:2, name:'변호사 소개', item:FIRM_URL+'/lawyers' },{ '@type':'ListItem', position:3, name:name+' 대표변호사', item:url }] },
     ],
