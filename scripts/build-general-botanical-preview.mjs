@@ -18,7 +18,11 @@ const centers=[
 ['/civil/inheritance','상속·상속재산 분쟁','가족관계, 상속재산과 채무, 유언 등 관련 자료부터 정리해요.']]},
 {key:'collection',url:'/collection',name:'채권추심·강제집행',tag:'받아야 할 돈의 실질적인 회수',desc:'대여금·미수금부터 재산 보전 및 집행까지, 판결뿐 아니라 실제 회수 가능성도 함께 살펴봐요.',color:'#e4ece0',photo:'botanical',topics:[
 ['/collection/personal-loan','개인 대여금·미수금','차용증, 송금 내역, 변제 약속과 채무자 연락 기록을 확인해요.'],
-['/collection/b2b','거래대금·공사대금','계약서, 세금계산서, 납품 및 공사 내역을 검토해요.'],
+['/collection/b2b','기업 미수금','계약서, 세금계산서, 납품 내역을 검토해요.'],
+['/collection/construction','공사대금','공사계약과 기성금, 미지급 공사대금을 확인해요.'],
+['/collection/fraud-recovery','사기 피해금 환수','피해금 회수에 필요한 거래 자료와 집행 가능성을 검토해요.'],
+['/collection/crypto-recovery','가상자산 추심','가상자산 거래 자료와 회수 가능성을 검토해요.'],
+['/collection/alimony','미지급 양육비','양육비 지급 약정과 미지급 내역을 확인해요.'],
 ['/collection/process','가압류·강제집행','채권의 근거와 기존 결정·판결, 확인된 재산 정보를 살펴봐요.'],
 ['/collection/wage','임금·퇴직금','근로계약과 급여명세, 퇴직 경위 및 지급 내역을 정리해요.']]},
 {key:'crypto',url:'/crypto',name:'가상자산',tag:'디지털 자산과 새로운 거래의 분쟁',desc:'코인·NFT·거래소 분쟁에서 거래 기록과 계약 구조를 살펴보고 자산 보호 및 반환 가능성을 검토해요.',color:'#e9e8d8',photo:'lounge',topics:[
@@ -83,6 +87,7 @@ const relevantMatch={
  '/defense/assault':/정당방위 인정/
 };
 for(const t of allTopics){
+ if(t.url.startsWith('/collection/'))continue;
  const a=generalLibrary[t.url];if(!a)throw Error('Missing article '+t.url);
  const matched=relevantMatch[t.url]?cases.filter(c=>relevantMatch[t.url].test(c.title)):[];
  const headings=a.sections.map(([h],i)=>'<li><a href="#topic-'+i+'">'+esc(h)+'</a></li>').join('');
@@ -97,6 +102,39 @@ for(const c of cases){write(c.path,page(c.path,c.title+' | 로앤이 실제 수�
 write('/news',page('/news','뉴스·언론 보도 | 로앤이 민·형사 종합법률센터','로앤이 대표변호사의 법률 활동과 기술 분야 언론 보도.',innerHero('뉴스·언론 보도','기존에 공개된 로앤이 관련 보도를 확인해요.','','lounge')+section('news-list','언론 보도','',pressCards(press))+contact));
 for(const n of press)write(n.path,page(n.path,n.title+' | 로앤이 언론 보도',n.summary||n.title,innerHero(n.title,n.media+' · '+n.date,'<nav class="general-breadcrumb"><a href="/">홈</a> / <a href="/news">뉴스·언론 보도</a></nav>','lounge')+section('news-body','보도 내용','','<article class="general-reading"><p>'+esc(n.summary)+'</p>'+link(n.url,'언론사 원문 보기')+'</article>')+contact,[{'@type':'Article',headline:n.title,datePublished:n.date,description:n.summary,isBasedOn:n.url,publisher:{'@id':org['@id']}}]));
 for(const [id,n,role,career] of people){let photo=fs.existsSync('public/renewal/assets/portraits/'+id+'.webp')?'<img class="general-profile-photo" src="/renewal/assets/portraits/'+id+'.webp" alt="'+n+' 변호사"/>':'';write('/lawyers/'+id,page('/lawyers/'+id,n+' '+role+' | 법률사무소 로앤이',n+' '+role+'의 이력과 상담 안내.',innerHero(n+' '+role,'법률사무소 로앤이','<nav class="general-breadcrumb"><a href="/">홈</a> / <a href="/#bp-lawyers">변호사 소개</a></nav>','consultation')+section('profile','변호사 이력','','<div class="general-profile">'+photo+'<ul>'+career.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+ (id!=='kim-jueun'?link(live+'/lawyers/'+id,'기존 프로필 보기'):''))+contact,[{'@type':'Person',name:n,jobTitle:role,worksFor:{'@id':org['@id']}}]));}
+// Reuse the firm's original collection pages verbatim in the body, including
+// original fee tables, team photographs, procedural content and FAQ. Only adapt
+// navigation, consultation paths, case destinations and preview metadata.
+const collectionSlugs=['','b2b','personal-loan','fraud-recovery','crypto-recovery','wage','alimony','construction','process'];
+const legacyMenu='<header><a class="brand" href="/"><img alt="법률사무소 로앤이" height="95" width="453" src="/renewal/assets/logo.svg"/></a><button aria-controls="navigation" aria-expanded="false" class="menu">메뉴 +</button><nav id="navigation"><a href="/">민·형사 종합법률센터</a><details class="nav-mega"><summary>업무 분야 <span>+</span></summary><div class="mega-content">'+centers.map(c=>'<div class="mega-column"><a class="mega-title" href="'+c.url+'">'+esc(c.name)+' ↗</a>'+c.topics.map(t=>'<a href="'+t[0]+'">'+esc(t[1])+'</a>').join('')+'</div>').join('')+'</div></details><a href="/#bp-lawyers">변호사 소개</a><a href="'+victim+'">피해자 전문센터 ↗</a><a href="/cases">실제 수행 사례</a><a href="/legal-information">법률정보</a><a class="nav-cta" href="'+inquiry+'">무료 비밀 상담 신청 ↗</a></nav></header>';
+function legacyCollection(slug){
+ const url='/collection'+(slug?'/'+slug:'');
+ let html=fs.readFileSync('public/renewal/pages'+url+'/index.html','utf8');
+ html=html.replace(/<header>[\s\S]*?<\/header>/,legacyMenu)
+ .replace(/<meta[^>]*name="robots"[^>]*>/,'<meta name="robots" content="noindex,nofollow"/>')
+ .replace(/<meta[^>]*name="(?:google-site-verification|naver-site-verification|msvalidate\.01)"[^>]*>/gi,'')
+ .replace(/<script[^>]*src="\/renewal\/(?:analytics|case-content)\.js"[^>]*><\/script>/g,'')
+ .replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(_,body)=>'<script type="application/ld+json">'+body.replaceAll(live+'/collection',domain+'/collection').replaceAll(live+'/#legalservice',domain+'/#legalservice').replaceAll('"url":"'+live+'"','"url":"'+domain+'"').replaceAll(live+'/lawyers/',domain+'/lawyers/')+'</script>')
+ .replace(/(<link href=")https:\/\/lawfirmrohandlee\.com(\/collection[^"]*)(" rel="canonical"\/?>)/g,'$1'+domain+'$2$3')
+ .replace(/(<meta content=")https:\/\/lawfirmrohandlee\.com(\/collection[^"]*)(" property="og:url"\/?>)/g,'$1'+domain+'$2$3');
+ html=html.replace(/href="([^"]+)"/g,(full,h)=>{
+  const c=cases.find(x=>x.source===h||(()=>{try{return decodeURIComponent(x.source)===decodeURIComponent(h)}catch{return false}})());
+  if(c)return 'href="'+c.path+'"';
+  if(h==='/consultation'||h==='/consultation#inquiry')return 'href="'+inquiry+'"';
+  if(h==='/lawyers')return 'href="/#bp-lawyers"';
+  if(h==='/case-guides')return 'href="/legal-information"';
+  if(h.startsWith('/blog/'))return 'href="'+live+h+'"';
+  if(h==='/centers/financial-fraud')return 'href="https://rohandlee-finance-hzapfuq60-yurimlees-projects-0690ba71.vercel.app/"';
+  if(['/directions','/privacy','/terms'].includes(h))return 'href="'+live+h+'"';
+  if(h===live+url)return 'href="'+url+'"';
+  return full;
+ });
+ // Legacy app inserts /blog in the menu. Keep its visual behavior but send
+ // users to the new legal-information index rather than an absent route.
+ html=html.replace('</body>','<script>document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll(\'a[href="/blog"]\').forEach(a=>{if(a.closest("header"))a.remove();else{a.href="/legal-information";a.textContent="법률정보"}});});</script></body>');
+ write(url,html);
+}
+for(const slug of collectionSlugs)legacyCollection(slug);
 fs.writeFileSync(path.join(out,'robots.txt'),'User-agent: *\nDisallow: /\n');
-fs.writeFileSync(path.join(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+domain+u+'</loc></url>').join('')+'</urlset>');
+fs.writeFileSync(path.join(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+[...new Set(urls)].map(u=>'<url><loc>'+domain+u+'</loc></url>').join('')+'</urlset>');
 console.log('General botanical review:',urls.length,'pages;',cases.length,'published case summaries;',press.length,'news items;',allTopics.length,'practice guides');
