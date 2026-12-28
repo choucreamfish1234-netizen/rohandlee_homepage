@@ -126,3 +126,20 @@
  .case-experience .records-archive nav button{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
  .case-experience .record-legacy article a{max-width:100%}
 }
+
+/* Reserve a dedicated mobile action strip instead of covering case evidence. */
+@media(max-width:640px){
+ body:has(.case-experience){padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+ body:has(.case-experience)>div.fixed:has(>[aria-label="전화 상담"]){
+  left:0;right:0;bottom:0;top:auto;width:100%;box-sizing:border-box;
+  display:flex;flex-direction:row;align-items:center;justify-content:center;gap:20px;
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));
+  background:#f6f5f0;border-top:1px solid #c9d1c5;box-shadow:0 -4px 18px #1b3b2f12;
+ }
+ body:has(.case-experience)>div.fixed:has(>[aria-label="전화 상담"]) :is(a,button)[aria-label]{
+  width:44px;height:44px;min-width:44px;min-height:44px;transform:none;
+ }
+ body:has(.case-experience)>div.fixed:has(>[aria-label="전화 상담"]) :is(a,button)[aria-label] svg{
+  width:23px;height:23px;
+ }
+}
