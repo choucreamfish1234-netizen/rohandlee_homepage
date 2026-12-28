@@ -171,11 +171,11 @@ for (const { source, destination } of routes) {
       nodes.push({
         '@context': 'https://schema.org',
         '@type': 'Service',
-        name: source === '/centers' ? '범죄 피해자 전문 법률지원센터' : source === '/centers/sexual-crime' ? '성범죄 피해자 변호사 · 성범죄 피해자 전담센터' : decode(h1[1]),
-        ...(['/centers', '/centers/sexual-crime'].includes(source) ? {
+        name: source === '/centers' ? '범죄 피해자 전문 법률지원센터' : source === '/centers/sexual-crime' ? '성범죄 피해자 변호사 · 성범죄 피해자 전담센터' : source === '/centers/financial-fraud' ? '금융사기 피해자 전문센터' : decode(h1[1]),
+        ...(['/centers', '/centers/sexual-crime', '/centers/financial-fraud'].includes(source) ? {
           '@id': canonical + '#service',
-          serviceType: source === '/centers' ? ['범죄 피해자 대리', '고소대리', '피해자 조사 동행', '손해배상'] : ['성범죄 피해자 대리', '성폭력 피해 고소대리', '피해자 조사 동행', '불송치 이의신청', '손해배상'],
-          audience: { '@type': 'Audience', audienceType: '범죄 피해자' },
+          serviceType: source === '/centers' ? ['범죄 피해자 대리', '고소대리', '피해자 조사 동행', '손해배상'] : source === '/centers/financial-fraud' ? ['금융사기 피해자 대리', '투자사기·코인사기 피해 고소대리', '보이스피싱 피해자 지원', '사기 피해금 회수', '손해배상'] : ['성범죄 피해자 대리', '성폭력 피해 고소대리', '피해자 조사 동행', '불송치 이의신청', '손해배상'],
+          audience: { '@type': 'Audience', audienceType: source === '/centers/financial-fraud' ? '금융사기 피해자' : '범죄 피해자' },
         } : {}),
         ...(description ? { description: decode(description[1] || description[2]) } : {}),
         url: canonical,
