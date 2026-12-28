@@ -1,7 +1,10 @@
 import type { SuccessCase } from '@/lib/cases'
+import readingGuides from '@/data/case-reading-guides.json'
 import { SELF_DEFENSE_CASE_SLUG, SELF_DEFENSE_CASE_UPDATED, SETTLEMENT_CASE_SLUG, SETTLEMENT_CASE_UPDATED, SBS_EIGHT_YEAR_CASE_SLUG, SBS_EIGHT_YEAR_CASE_UPDATED, DONGA_FEMALE_CASE_SLUG, DONGA_FEMALE_CASE_UPDATED } from '@/lib/original-cases'
 
 type Question = { question: string; answer: string }
+type ReadingGuide = { heading: string; paragraphs: string[]; faq: Question[] }
+const readingGuideBySlug: Record<string, ReadingGuide> = readingGuides
 type Source = { name: string; url: string }
 const law = (name: string, slug = name): Source => ({ name, url: 'https://www.law.go.kr/법령/' + encodeURIComponent(slug) })
 const criminal = law('형법')
@@ -17,6 +20,7 @@ const privacy = law('개인정보 보호법')
 const retirement = law('근로자퇴직급여 보장법')
 const tenancy = law('주택임대차보호법')
 const military = law('군형법')
+const roadTraffic = law('도로교통법')
 
 export function caseResult(c: SuccessCase) {
   return c.result_detail?.trim() || c.badge?.trim() || c.outcome_types?.join(' · ') || ''
@@ -36,10 +40,11 @@ export function caseTitle(c: SuccessCase) {
   return (c.seo_title || c.title).replace(/\s*[|｜·–—-]\s*법률사무소 로앤이\s*$/g, '').trim()
 }
 
-export const CASE_AEO_UPDATED = '2026-12-20'
+export const CASE_AEO_UPDATED = '2026-12-28'
 export function caseModifiedDate(c: { slug?: string | null; created_at?: string | null; updated_at?: string | null }) {
   const date = c.updated_at || c.created_at || ''
-  const revised = c.slug === SELF_DEFENSE_CASE_SLUG ? SELF_DEFENSE_CASE_UPDATED : c.slug === SETTLEMENT_CASE_SLUG ? SETTLEMENT_CASE_UPDATED : c.slug === SBS_EIGHT_YEAR_CASE_SLUG ? SBS_EIGHT_YEAR_CASE_UPDATED : c.slug === DONGA_FEMALE_CASE_SLUG ? DONGA_FEMALE_CASE_UPDATED : CASE_AEO_UPDATED
+  const caseRevision = c.slug === SELF_DEFENSE_CASE_SLUG ? SELF_DEFENSE_CASE_UPDATED : c.slug === SETTLEMENT_CASE_SLUG ? SETTLEMENT_CASE_UPDATED : c.slug === SBS_EIGHT_YEAR_CASE_SLUG ? SBS_EIGHT_YEAR_CASE_UPDATED : c.slug === DONGA_FEMALE_CASE_SLUG ? DONGA_FEMALE_CASE_UPDATED : CASE_AEO_UPDATED
+  const revised = caseRevision > CASE_AEO_UPDATED ? caseRevision : CASE_AEO_UPDATED
   return date > revised ? date : revised
 }
 
@@ -222,6 +227,7 @@ export function caseAeo(c: SuccessCase) {
   const sources: Source[] = guide ? guide.sources : []
   if (!guide) {
     if (/학교폭력/.test(offenses)) sources.push(school)
+    if (/음주운전|교통사고/.test(offenses + ' ' + c.title)) sources.push(roadTraffic, criminal, procedure)
     if (/스토킹/.test(offenses)) sources.push(stalking, enforcement)
     if (/성폭력|성범죄|추행|강간|촬영|유포|sexual_crime|digital_sex_crime/.test(offenses)) sources.push(sexual)
     if (c.slug === 'military-colleague-molestation-indictment') sources.push(military)
@@ -246,11 +252,18 @@ export function caseAeo(c: SuccessCase) {
     if (result) newFaq.push({ question: guide?.question || c.tag + ' 사건에서 확인된 실제 결과는?', answer: result })
     if (guide?.relatedQuestion) newFaq.push(guide.relatedQuestion)
   }
+  const readingGuide = readingGuideBySlug[c.slug]
+  const questionKey = (q: Question) => plainText(q.question).replace(/\s+/g, '')
+  const usedQuestions = new Set([...recordedFaq, ...newFaq].map(questionKey))
+  for (const q of readingGuide?.faq || []) {
+    const key = questionKey(q)
+    if (!usedQuestions.has(key)) { newFaq.push(q); usedQuestions.add(key) }
+  }
   const actualLawyers = (c.lawyer_ids || []).filter(Boolean)
   const areaLawyer = c.representation_side === 'defendant' ? '노채은' : c.representation_side === 'victim' && /성폭력|성범죄|추행|강간|촬영|유포|sexual_crime|digital_sex_crime/.test(offenses) ? '이유림' : undefined
   return {
     result, distinction, preparation: guide?.preparation || '',
     sources: sources.filter((s,i) => sources.findIndex(x=>x.url===s.url)===i),
-    recordedFaq, newFaq, actualLawyers, areaLawyer,
+    recordedFaq, newFaq, readingGuide, actualLawyers, areaLawyer,
   }
 }

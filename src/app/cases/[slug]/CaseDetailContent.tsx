@@ -173,13 +173,19 @@ export default function CaseDetailContent({ caseData }: { caseData: SuccessCase 
           </div>
         )}
 
+        {aeo.readingGuide && <section aria-labelledby="case-reading-guide" className="mt-12 pt-8 border-t border-[#1B3B2F]/15">
+          <h2 id="case-reading-guide" className="text-2xl font-bold text-[#1B3B2F] mb-5">{aeo.readingGuide.heading}</h2>
+          <div className="space-y-4">{aeo.readingGuide.paragraphs.map((paragraph, index) => <p key={index} className="text-gray-700 text-[17px] leading-8">{paragraph}</p>)}</div>
+          <p className="text-xs text-gray-600 mt-4">공개된 사건 결과와 유사 사건의 일반적인 법률 안내를 구분하여 설명합니다. 구체적인 결과는 개별 사안에 따라 달라집니다.</p>
+        </section>}
+
         {aeo.preparation && <section aria-labelledby="case-preparation" className="mt-12 pt-8 border-t border-[#1B3B2F]/15">
           <h2 id="case-preparation" className="text-2xl font-bold text-[#1B3B2F] mb-4">유사 사건에서 확인할 사항</h2>
           <p className="text-gray-700 text-[17px] leading-8">{aeo.preparation}</p>
           <p className="text-xs text-gray-600 mt-3">일반적인 법률 안내이며 이 사건에서 실제 수행한 업무를 추가로 기재한 것이 아닙니다.</p>
         </section>}
         {aeo.newFaq.length > 0 && <section aria-labelledby="case-faq" className="mt-12 pt-8 border-t border-[#1B3B2F]/15">
-          <h2 id="case-faq" className="text-2xl font-bold text-[#1B3B2F] mb-6">자주 묻는 질문</h2>
+          <h2 id="case-faq" className="text-2xl font-bold text-[#1B3B2F] mb-6">{aeo.recordedFaq.length ? "추가로 자주 묻는 질문" : "자주 묻는 질문"}</h2>
           <dl className="space-y-6">{aeo.newFaq.map(q => <div key={q.question}><dt className="text-lg font-semibold text-[#1B3B2F] mb-2">{q.question}</dt><dd className="text-gray-700 text-[17px] leading-8">{q.answer}</dd></div>)}</dl>
         </section>}
         {aeo.sources.length > 0 && <section aria-labelledby="case-sources" className="mt-12 pt-8 border-t border-[#1B3B2F]/15">
