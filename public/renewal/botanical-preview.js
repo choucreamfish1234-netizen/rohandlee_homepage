@@ -13,3 +13,5 @@ for(const section of document.querySelectorAll('.bp-case-section')){const input=
  const update=()=>{const max=Math.max(0,track.scrollWidth-track.clientWidth);const idx=Math.min(cards.length-1,Math.max(0,Math.round(track.scrollLeft/Math.max(1,step()))));prev.disabled=track.scrollLeft<=2;next.disabled=track.scrollLeft>=max-2;status.textContent=(idx+1)+' / '+cards.length;};
  prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));track.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update,{passive:true});update();
 }})();
+
+(()=>{const search=document.querySelector('[data-news-search]');if(!search)return;const cards=[...document.querySelectorAll('.bp-news-card')],count=document.querySelector('[data-news-count]'),empty=document.querySelector('[data-news-empty]');search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let n=0;for(const c of cards){const show=q.every(t=>c.textContent.toLowerCase().includes(t));c.hidden=!show;if(show)n++;}if(count)count.textContent=n+'건의 보도';if(empty)empty.hidden=n!==0;});})();
