@@ -124,3 +124,23 @@ body.botanical-preview header.bp-header{background:#faf7f0f7!important;color:#24
 .bp-editorial-links{display:flex;justify-content:flex-end;gap:20px;flex-wrap:wrap}
 @media(max-width:850px){.bp-people{gap:15px}.bp-person-body{padding:20px}.bp-feature-copy{padding:32px}.bp-feature-copy p{font-size:16px}}
 @media(max-width:600px){.bp-people{grid-template-columns:1fr;gap:13px}.bp-person{display:grid;grid-template-columns:36% minmax(0,1fr);border-radius:23px}.bp-person-photo{height:100%;min-height:200px}.bp-person-photo img{object-fit:cover;object-position:50% 12%}.bp-person-body{padding:17px 14px}.bp-person-body h3{font-size:25px!important;margin-bottom:11px!important}.bp-person-body li{font-size:13px}.bp-person-role{font-size:12px!important}.bp-person-body a{font-size:13px}.bp-person-body ul{gap:6px;margin-bottom:12px}.bp-feature{grid-template-columns:1fr;border-radius:25px;margin-bottom:17px}.bp-feature figure{padding:27px}.bp-book figure img{max-height:255px}.bp-feature-copy{padding:25px 23px 30px}.bp-tech-visual{padding:25px 35px;order:-1}.bp-tech-paper{padding:22px;transform:rotate(-2deg)}.bp-tech-paper h4{font-size:24px;margin:11px 0 14px}.bp-tech-paper ol{gap:4px;font-size:14px}.bp-paper-footer{margin-top:14px}.bp-press figure{padding:15px 10px 0}.bp-press figure img{max-height:235px}.bp-editorial-links{justify-content:flex-start;gap:14px}}
+
+/* Post-engagement communication — concise, actual public conversation excerpts. */
+.bp-communication{background:linear-gradient(115deg,#eef2e8fa,#f6f3e9f5),url('/renewal/assets/office/botanical.webp') center/cover}
+.bp-communication-grid,.bp-conversation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.bp-contact-card,.bp-real-conversation{border:1px solid #d4dece;border-radius:28px;background:#fffdf7;padding:28px;box-shadow:0 8px 20px #35583c0a}
+.bp-contact-icon{display:inline-flex;width:54px;height:54px;align-items:center;justify-content:center;border-radius:18px;background:#e7efdf;color:#2e6044;font-size:25px;font-weight:650;margin-bottom:16px}
+.bp-contact-card:nth-child(2) .bp-contact-icon{background:#f0e6ce;color:#725c29;font-size:21px}
+.bp-contact-card h3{font-size:clamp(21px,2.5vw,30px);color:#264b37;margin:0 0 12px;letter-spacing:-.045em;font-weight:650;word-break:keep-all}
+.bp-contact-card p{font-size:17px;line-height:1.75;color:#4b6654;word-break:keep-all;margin:0}
+.bp-conversation-heading h3{font-size:22px;color:#2d523c;font-weight:650;margin:32px 0 16px;letter-spacing:-.04em}
+.bp-real-conversation{background:#e4ebdf}
+.bp-real-conversation h3{font-size:17px;margin:0 0 16px;color:#32543c;font-weight:650}
+.bp-real-conversation .voice-messages{display:grid;gap:13px}
+.bp-real-conversation .voice-message{display:grid;gap:4px;justify-items:start}
+.bp-real-conversation .voice-message.from-lawyer{justify-items:end}
+.bp-real-conversation .voice-message>span{font-size:12px;color:#596d56}
+.bp-real-conversation blockquote{margin:0;padding:12px 15px;border-radius:6px 17px 17px 17px;background:#fffdf7;color:#365443;font-size:15px;line-height:1.6;max-width:95%}
+.bp-real-conversation .from-lawyer blockquote{background:#d0e1c5;border-radius:17px 6px 17px 17px}
+.bp-real-conversation .voice-source,.bp-communication-note{font-size:13px;color:#526c58;line-height:1.6;margin:16px 0 0}
+@media(max-width:600px){.bp-communication-grid,.bp-conversation-grid{grid-template-columns:1fr;gap:13px}.bp-contact-card,.bp-real-conversation{padding:22px;border-radius:23px}.bp-contact-card p{font-size:16px}.bp-contact-icon{width:46px;height:46px;border-radius:15px;margin-bottom:12px}.bp-conversation-heading h3{font-size:20px;margin-top:25px}}
