@@ -169,3 +169,14 @@ body.botanical-preview header.bp-header{background:#faf7f0f7!important;color:#24
  .botanical-preview #bp-guides .bp-guide-card{padding:11px 10px}
  .botanical-preview #bp-guides .bp-guide-card strong{font-size:15px}
 }
+
+/* Real Sincerity product artwork: preserve full composition and botanical framing. */
+.botanical-preview .bp-tech{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.botanical-preview .bp-tech .bp-tech-visual{margin:0;padding:22px;background:linear-gradient(145deg,#e1ead9,#eef1e6);display:flex;align-items:center;justify-content:center}
+.botanical-preview .bp-tech .bp-tech-visual img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;border-radius:18px;box-shadow:0 8px 22px #2843331c}
+@media(max-width:600px){
+ .botanical-preview .bp-tech{grid-template-columns:1fr}
+ .botanical-preview .bp-tech .bp-tech-visual{padding:12px;order:-1}
+ .botanical-preview .bp-tech .bp-tech-visual img{border-radius:15px}
+ .botanical-preview .bp-tech .bp-feature-copy{padding:22px 23px 26px}
+}
