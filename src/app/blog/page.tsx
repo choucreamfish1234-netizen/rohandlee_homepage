@@ -78,7 +78,7 @@ const getPublishedDatabasePosts = cache(async () => {
   }
   // Recover any recent publication omitted by the paged metadata response.
   const seen = new Set(posts.map(post => post.slug))
-  const missing = [...seoOrder.keys()].filter(slug => !seen.has(slug))
+  const missing = Array.from(seoOrder.keys()).filter(slug => !seen.has(slug))
   if (missing.length) {
     const result = await supabaseAdmin.from('blog_posts')
       .select('id, title, slug, excerpt, category, tags, thumbnail_url, author, status, view_count, published_at, created_at, updated_at')
