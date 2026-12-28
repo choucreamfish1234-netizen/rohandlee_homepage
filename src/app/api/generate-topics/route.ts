@@ -75,7 +75,7 @@ async function generateBatch(
   signal: AbortSignal,
 ): Promise<Topic[]> {
   const requests = slots.map((slot, i) => `${i + 1}. [${slot.category}] 검색형 법률 블로그 제목 하나`).join('\n')
-  const audiences = [...new Set(slots.map(slot => slot.category))].map(category => {
+  const audiences = Array.from(new Set(slots.map(slot => slot.category))).map(category => {
     const rule = blogAudiencePrompt(category)
     return rule ? '[' + category + ']\n' + rule : ''
   }).filter(Boolean).join('\n\n')
