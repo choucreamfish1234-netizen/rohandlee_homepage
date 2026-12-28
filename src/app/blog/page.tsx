@@ -1,5 +1,5 @@
 import { detentionGuides, guideAsPost } from '@/lib/detention-guides'
-import { guideAsPost as editorialAsPost, publishedGuides, SERIES } from '@/lib/editorial-guides'
+import { guideAsPost as editorialAsPost, allGuides, publishedGuides, SERIES } from '@/lib/editorial-guides'
 import type { Metadata } from 'next'
 import { cache } from 'react'
 import { brandedTitle, SITE_URL } from '@/lib/page-metadata'
@@ -8,6 +8,7 @@ import { getPageSeo } from '@/lib/seo'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import type { BlogPost } from '@/lib/blog'
 import BlogListClient from './BlogListClient'
+import staticIndex from '@/data/static-blog-index.json'
 import { cleanPostText } from '@/lib/strip-emphasis'
 import { expandedPublicBlogCategories, isEditorialGuideInPublicFilter, showDetentionGuides } from '@/lib/blog-category-filter'
 
@@ -42,41 +43,61 @@ export const dynamic = 'force-dynamic'
 
 const POSTS_PER_PAGE = 12
 
-// Share the database listing between metadata and page rendering in one request.
-const getBlogListing = cache(async (page: number, category: string) => {
-
-  let query = supabaseAdmin
-    .from('blog_posts')
-    .select('id, title, slug, excerpt, category, tags, thumbnail_url, author, status, view_count, published_at, created_at, updated_at', { count: 'exact' })
-    .eq('status', 'published')
-    .order('published_at', { ascending: false, nullsFirst: false })
-    .order('id', { ascending: false })
-
-  const categoryKeys = expandedPublicBlogCategories(category)
-  if (category === '가상자산·코인') {
-    // Match the parent and all namespaced subcategories directly, including newly added ones.
-    query = query.like('category', '가상자산·코인%')
-  } else if (categoryKeys) {
-    query = categoryKeys.length === 1 ? query.eq('category', categoryKeys[0]) : query.in('category', categoryKeys)
+// Load lightweight published metadata, not full article bodies. Filtering after
+// merging ensures that static, curated and DB articles share one pager and count.
+const getPublishedDatabasePosts = cache(async () => {
+  const posts: BlogPost[] = []
+  let error: { message: string } | null = null
+  const batchSize = 500
+  for (let offset = 0; ; offset += batchSize) {
+    const result = await supabaseAdmin
+      .from('blog_posts')
+      .select('id, title, slug, excerpt, category, tags, thumbnail_url, author, status, view_count, published_at, created_at, updated_at', { count: 'exact' })
+      .eq('status', 'published')
+      .order('published_at', { ascending: false, nullsFirst: false })
+      .order('id', { ascending: false })
+      .range(offset, offset + batchSize - 1)
+    if (result.error) {
+      error = result.error
+      console.error('blog listing database error', error.message)
+      break
+    }
+    const batch = (result.data || []) as BlogPost[]
+    posts.push(...batch.map(cleanPostText))
+    if (!batch.length || (result.count !== null && posts.length >= result.count) || batch.length < batchSize) break
   }
+  return { posts, error }
+})
 
+const getBlogListing = cache(async (page: number, category: string) => {
+  const { posts: database, error } = await getPublishedDatabasePosts()
+  const keys = expandedPublicBlogCategories(category)
+  const matches = (post: BlogPost) => category === '가상자산·코인'
+    ? post.category.startsWith('가상자산·코인')
+    : !keys || keys.includes(post.category)
+
+  const editorial = publishedGuides()
   const guides = [
-    ...publishedGuides().filter(guide => isEditorialGuideInPublicFilter(category, SERIES[guide.series].category, guide.link)).map(editorialAsPost),
+    ...editorial.filter(guide => isEditorialGuideInPublicFilter(category, SERIES[guide.series].category, guide.link)).map(editorialAsPost),
     ...(showDetentionGuides(category) ? detentionGuides.map(guideAsPost) : []),
   ]
+  // Preserve existing editorial and DB metadata (including cover images and
+  // publication dates) for the same slug. Static-only articles are included
+  // directly from their Article schema, never recreated from the slug.
+  const knownGuideSlugs = new Set([...allGuides, ...detentionGuides].map(g => g.slug))
+  const dbSlugs = new Set(database.map(p => p.slug))
+  const staticPosts = process.env.ROHANDLEE_RENEWAL_DISABLED === '1'
+    ? []
+    : (staticIndex as BlogPost[]).filter(p =>
+      !knownGuideSlugs.has(p.slug) && !dbSlugs.has(p.slug) && matches(p))
+  const bySlug = new Map<string, BlogPost>()
+  for (const post of [...guides, ...database.filter(matches), ...staticPosts]) {
+    if (!bySlug.has(post.slug)) bySlug.set(post.slug, post)
+  }
+  const dateOf = (post: BlogPost) => Date.parse(post.published_at || post.created_at || '') || 0
+  const merged = Array.from(bySlug.values()).sort((a, b) => dateOf(b) - dateOf(a) || b.id - a.id)
   const from = (page - 1) * POSTS_PER_PAGE
-  // Merge both sources by publication date instead of placing all guides before new articles.
-  // At most guides.length earlier database posts can be displaced by curated guides.
-  const dbFrom = Math.max(0, from - guides.length)
-  query = query.range(dbFrom, from + POSTS_PER_PAGE - 1)
-  const { data: databasePosts, count, error } = await query
-  if (error) console.error('blog listing database error', error.message)
-  const dateOf = (post: BlogPost) => post.published_at ? (Date.parse(post.published_at) || 0) : 0
-  const posts = [...guides, ...((databasePosts as BlogPost[] | null) || []).map(cleanPostText)]
-    .sort((a, b) => dateOf(b) - dateOf(a) || b.id - a.id)
-    .slice(from - dbFrom, from - dbFrom + POSTS_PER_PAGE)
-  const totalCount = (count || 0) + guides.length
-  return { posts, totalCount, error }
+  return { posts: merged.slice(from, from + POSTS_PER_PAGE), totalCount: merged.length, error }
 })
 
 export default async function Page({ searchParams }: { searchParams: Promise<BlogListParams> }) {
