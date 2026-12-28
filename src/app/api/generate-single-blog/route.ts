@@ -9,6 +9,7 @@ import { stripEmphasis } from '@/lib/strip-emphasis'
 import { BLOG_TOPIC_SUBCATEGORIES } from '@/data/blog-center-categories'
 import { blogEditorialPrompt, editorialCheck, appendOfficialReferences, normalizeBlogTitle } from '@/lib/blog-generation-policy'
 import { isDefenseCategory, isDefenseBlogTitle, DEFENSE_TITLE_ERROR, verifyDefenseAudience } from '@/lib/blog-audience-policy'
+import { intentBodyPrompt, isConsultationIntentTitle, INTENT_TITLE_ERROR } from '@/lib/blog-intent-policy'
 import { submitIndexNow } from '@/lib/indexnow'
 import { DETENTION_CATEGORY, detentionFocusPrompt, isDetentionTopic } from '@/lib/detention-regions'
 
@@ -60,6 +61,7 @@ async function generate(body: { topic?: string; category?: string; index?: numbe
     const finalTitle = (typeof preTitle === 'string' && preTitle.trim() ? preTitle.trim() : topic.trim()).slice(0, 200)
     if (cat === DETENTION_CATEGORY && !isDetentionTopic(finalTitle)) return NextResponse.json({success:false,error:'구속 대응은 인천·서울·수원·서울동부구치소 및 인근 경찰관서를 제목에 포함하세요.',retryable:false,index},{status:400})
     if (isDefenseCategory(cat) && !isDefenseBlogTitle(finalTitle)) return NextResponse.json({success:false,error:DEFENSE_TITLE_ERROR,retryable:false,index},{status:400})
+    if (!isConsultationIntentTitle(finalTitle)) return NextResponse.json({success:false,error:INTENT_TITLE_ERROR,retryable:false,index},{status:400})
     const rawSlug = normalizeBlogTitle(finalTitle).slice(0, 70)
     // A deterministic suffix makes retries and collisions safe even with a lost response.
     const hash = createHash('sha256').update(cat + '\n' + normalizeBlogTitle(finalTitle)).digest('hex').slice(0, 12)
@@ -80,7 +82,7 @@ async function generate(body: { topic?: string; category?: string; index?: numbe
     if (draftError) return NextResponse.json({ success: false, error: '임시글 확인 실패', retryable: true, index }, { status: 503 })
     if (draft) return NextResponse.json({ success: true, skipped: true, review: draft.status === 'draft', reason: draft.status === 'draft' ? '기존 임시글 보존 — 관리자에서 검토 가능' : '동일 제목의 예약글 보존', existingTitle: draft.title, id: draft.id, index })
 
-    const systemPrompt = blogEditorialPrompt(cat, author, cat === DETENTION_CATEGORY ? detentionFocusPrompt : '')
+    const systemPrompt = blogEditorialPrompt(cat, author, [cat === DETENTION_CATEGORY ? detentionFocusPrompt : '', intentBodyPrompt(cat)].filter(Boolean).join('\n'))
     let checked: ReturnType<typeof editorialCheck> | undefined
     let failure = '본문 생성 실패'
     for (let attempt=0; attempt<2; attempt++) {

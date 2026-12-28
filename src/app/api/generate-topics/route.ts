@@ -6,12 +6,13 @@ import { DETENTION_CATEGORY, detentionFocusPrompt, isDetentionTopic } from '@/li
 import { similarBlogTitles, normalizeBlogTitle } from '@/lib/blog-generation-policy'
 import { blogAudiencePrompt, isDefenseCategory, isDefenseBlogTitle } from '@/lib/blog-audience-policy'
 import { publishedGuides } from '@/lib/editorial-guides'
+import { allocateIntentCategories, intentKeywordHint, intentTitlePrompt, isConsultationIntentTitle } from '@/lib/blog-intent-policy'
 import { detentionGuides } from '@/lib/detention-guides'
 
 export const maxDuration = 180
 
 type Topic = { title: string; category: string; author: string }
-type TopicSlot = { category: string; author: string }
+type TopicSlot = { category: string; author: string; keywordHint: string }
 type AnthropicResponse = {
   content?: Array<{ type?: string; text?: string }>
   stop_reason?: string
@@ -74,7 +75,7 @@ async function generateBatch(
   batchNumber: number,
   signal: AbortSignal,
 ): Promise<Topic[]> {
-  const requests = slots.map((slot, i) => `${i + 1}. [${slot.category}] 검색형 법률 블로그 제목 하나`).join('\n')
+  const requests = slots.map((slot, i) => `${i + 1}. [${slot.category}] 검색형 법률 블로그 제목 하나. ${slot.keywordHint}`).join('\n')
   const audiences = Array.from(new Set(slots.map(slot => slot.category))).map(category => {
     const rule = blogAudiencePrompt(category)
     return rule ? '[' + category + ']\n' + rule : ''
@@ -95,6 +96,7 @@ async function generateBatch(
         max_tokens: attempt === 0 ? 1800 : 2600,
         system: `당신은 한국 법률사무소의 블로그 편집자입니다.
 아래 분야별로 검색 의도가 구체적인 법률 블로그 제목을 생성합니다.
+${intentTitlePrompt}
 카테고리가 독자를 결정합니다. 형사사건 하위 분야는 피의자·피고인·피고소인 및 가족의 방어·대응만, 피해자 전문센터 하위 분야는 피해자 관점만 생성하세요. 실제 판례나 성공 결과는 지어내지 마세요.\n${audiences}
 반드시 JSON 객체 {"titles":["제목1","제목2",...]}만 출력하세요.
 titles는 요청된 순서대로 정확히 ${slots.length}개의 문자열이어야 합니다.
@@ -129,6 +131,7 @@ titles는 요청된 순서대로 정확히 ${slots.length}개의 문자열이어
     if (titles.length === slots.length) {
       const valid = slots.flatMap((slot, index) => {
         const title = titles[index].slice(0, 160)
+        if (!isConsultationIntentTitle(title)) return []
         if (isDefenseCategory(slot.category) && !isDefenseBlogTitle(title)) return []
         if (slot.category === DETENTION_CATEGORY && !isDetentionTopic(title)) return []
         return [{ title, category: slot.category, author: slot.author }]
@@ -192,17 +195,18 @@ async function generateTopics(body: { categories?: unknown }) {
       existingTitles.push(...(existing||[]).map(post=>post.title))
       if (!existing || existing.length<500) break
     }
-    // If more than 30 specialties are selected, distribute the 30 titles across
-    // the whole selection instead of assigning zero output silently at the end.
-    const chosenKeys = selectedKeys.length > TOTAL_TOPICS
-      ? Array.from({ length: TOTAL_TOPICS }, (_, i) =>
-          selectedKeys[Math.floor((i + 0.5) * selectedKeys.length / TOTAL_TOPICS)])
-      : Array.from({ length: TOTAL_TOPICS }, (_, i) => selectedKeys[i % selectedKeys.length])
-
-    const slots: TopicSlot[] = chosenKeys.map(key => ({
-      category: key,
-      author: allowed.get(key)?.author || '이유림 변호사',
-    }))
+    // Do not assign unselected specialties. Favor high-intent practice areas.
+    const chosenKeys = allocateIntentCategories(selectedKeys, TOTAL_TOPICS)
+    const occurrences = new Map<string, number>()
+    const slots: TopicSlot[] = chosenKeys.map((key, index) => {
+      const occurrence = occurrences.get(key) || 0
+      occurrences.set(key, occurrence + 1)
+      return {
+        category: key,
+        author: allowed.get(key)?.author || '이유림 변호사',
+        keywordHint: intentKeywordHint(key, occurrence, index),
+      }
+    })
 
     const batches = Array.from(
       { length: Math.ceil(TOTAL_TOPICS / BATCH_SIZE) },
@@ -267,7 +271,7 @@ async function generateTopics(body: { categories?: unknown }) {
       existingCount: existingTitles.length,
       requestedCount: TOTAL_TOPICS,
       warning: topics.length < TOTAL_TOPICS
-        ? `30개 중 ${topics.length}개 생성 완료. ${batchErrors.length ? batchErrors.join(' / ') : '중복 또는 독자 관점 불일치 제목 제외'}`
+        ? `30개 중 ${topics.length}개 생성 완료. ${batchErrors.length ? batchErrors.join(' / ') : '중복·낮은 상담 의도 또는 독자 관점 불일치 제목 제외'}`
         : undefined,
     })
   } catch (error) {

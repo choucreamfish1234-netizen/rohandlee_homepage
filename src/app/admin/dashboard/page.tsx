@@ -923,7 +923,7 @@ export default function AdminDashboardPage() {
       <div className="mb-8 p-6 border border-gray-200 bg-gray-50 rounded-lg">
         <h2 className="text-sm font-bold text-black mb-3">SEO 블로그 대량 생성 (AI 자동 주제)</h2>
         <p className="text-xs text-gray-500 mb-4">
-          AI가 기존 글과 중복되지 않는 새로운 주제 30개를 자동 생성한 뒤, 각 주제별 본문을 작성합니다.
+          선택한 전문 분야에서 상담·선임 가능성이 높은 검색 의도를 우선하여 기존 글과 중복되지 않는 새로운 주제 30개를 생성합니다. 구속·형사방어·성범죄 피해·스토킹 등에 우선순위를 두고 단순 기관 안내·무료상담 주제는 제외합니다.
           형사사건은 피의자·피고인 방어, 피해자 전문센터는 피해자 권리 보호 관점으로 분리합니다. 센터별 담당 발행자, 핵심 답변, FAQ, 공식 법령 자료가 자동 적용됩니다. 검토가 필요한 법률 수치·판례 등은 임시저장됩니다.
         </p>
         <div className="flex flex-wrap items-center gap-4 mb-4 text-xs">
@@ -1360,7 +1360,7 @@ export default function AdminDashboardPage() {
           <div role="dialog" aria-modal="true" aria-labelledby="blog-topic-title" className="bg-white rounded-xl w-full max-w-xl shadow-2xl flex flex-col min-h-0 max-h-[calc(100dvh-24px)] sm:max-h-[85dvh]" onClick={e => e.stopPropagation()}>
             <div className="shrink-0 px-5 pt-5 pb-3 sm:px-7 sm:pt-6 border-b border-gray-100">
               <h3 id="blog-topic-title" className="text-lg font-bold text-black">블로그 주제 선택</h3>
-              <p className="text-sm text-gray-500 mt-2">홈페이지에 게시된 센터를 눌러 하위 전문 분야를 선택하세요. 총 30개 주제를 배분합니다.</p>
+              <p className="text-sm text-gray-500 mt-2">홈페이지에 게시된 센터를 눌러 하위 전문 분야를 선택하세요. 선택 분야 안에서 상담 의도 우선순위에 따라 30개 주제를 배분합니다.</p>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-3 sm:px-7" style={{WebkitOverflowScrolling:'touch'}}>
               {BLOG_TOPIC_CENTERS.map(center => {
