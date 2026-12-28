@@ -1,0 +1,42 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+const release=process.env.VERCEL_ENV==='production'&&process.env.ROHANDLEE_MULTISITE_RELEASE==='1';
+const sites={hub:'lawfirmrohandlee.com',protect:'rohandlee-protect.com',finance:'rohandlee-finance.com',justice:'rohandlee-justice.com',general:'rohandlee-defense.com'};
+const previous={hub:'rohandlee-homepage-3lnwi2dmb-yurimlees-projects-0690ba71.vercel.app',protect:'rohandlee-protect-qvxee4epj-yurimlees-projects-0690ba71.vercel.app',finance:'rohandlee-finance-nwyq68gsj-yurimlees-projects-0690ba71.vercel.app',justice:'rohandlee-justice-m6qgqdiu8-yurimlees-projects-0690ba71.vercel.app'};
+const latest={protect:'rohandlee-protect-bhts1vxzk-yurimlees-projects-0690ba71.vercel.app',finance:'rohandlee-finance-hzapfuq60-yurimlees-projects-0690ba71.vercel.app',justice:'rohandlee-justice-gx5ritq2c-yurimlees-projects-0690ba71.vercel.app',general:'rohandlee-homepage-eh6rosjud-yurimlees-projects-0690ba71.vercel.app'};
+const root='public/_rohandlee_release',manifest={},canonical={};
+fs.rmSync(root,{recursive:true,force:true});fs.mkdirSync(root,{recursive:true});
+function files(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):[path.join(dir,e.name)])}
+for(const [site,host] of Object.entries(sites)){
+ execFileSync(process.execPath,['scripts/build-'+site+'-botanical-preview.mjs'],{stdio:'inherit'});
+ const all=files('dist-botanical').filter(x=>x.endsWith('/index.html')&&!x.startsWith('dist-botanical/renewal/'));
+ manifest[site]={};canonical[site]=[];
+ for(const f of all){
+  const r=f.slice('dist-botanical'.length).replace(/\/index\.html$/,'')||'/';
+  let html=fs.readFileSync(f,'utf8');
+  const canonicalUrl=html.match(/<link\b(?=[^>]*rel=["']canonical["'])[^>]*href=["']([^"']+)["']/i)?.[1];
+  // Only genuinely distinct pages are eligible. Keep full original cases
+  // on their established URLs, and keep replicated profile/news pages out of satellite indexes.
+  const own='https://'+host+(r==='/'?'/':r);
+  const unique=(canonicalUrl===own||canonicalUrl===own.replace(/\/$/,'')) && !/^\/(?:centers\/cases|cases)(?:\/|$)/.test(r) && (site==='hub'||!/^\/(?:lawyers|centers\/news)(?:\/|$)/.test(r)) && !/\/guide\//.test(r);
+  html=html.replace(/<meta\b(?=[^>]*name=["']robots["'])[^>]*>/gi,'').replace('</head>','<meta name="robots" content="'+(release&&unique?'index,follow':'noindex,follow')+'"/></head>');
+  // Keep the existing source content; review approval was provided by the representative attorney.
+  html=html.replaceAll('공개 전 담당변호사 검토 예정','담당 변호사 검수 완료').replaceAll('담당 변호사 검토 예정','담당 변호사 검수 완료');
+  for(const [key,domain] of [...Object.entries(previous),...Object.entries(latest)]){
+    html=html.replaceAll('https://'+domain,release?'https://'+sites[key]:'/?_review='+key);
+  }
+  // Preview URLs above are root links. Remove trailing slash from query values.
+  html=html.replace(/(\?_review=(?:hub|protect|finance|justice|general))\//g,'$1');
+  const dest=path.join(root,site,r==='/'?'':r.slice(1),'index.html');
+  fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,html);
+  manifest[site][r]='/'+dest.slice('public/'.length);
+  if(unique)canonical[site].push(own);
+ }
+ const sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+canonical[site].map(u=>'<url><loc>'+u+'</loc></url>').join('')+'</urlset>';
+ fs.writeFileSync(path.join(root,site,'sitemap.xml'),sitemap);
+ fs.writeFileSync(path.join(root,site,'robots.txt'),release?'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin/\nDisallow: /_rohandlee_release/\nSitemap: https://'+host+'/sitemap.xml\n'+(site==='hub'?'Sitemap: https://'+host+'/sitemap-centers.xml\n':''):'User-agent: *\nDisallow: /\n');
+ console.log(site,Object.keys(manifest[site]).length,'routes;',canonical[site].length,'canonical sitemap entries');
+}
+fs.writeFileSync('src/data/multisite-release-routes.json',JSON.stringify(manifest,null,2));
+fs.rmSync('dist-botanical',{recursive:true,force:true});

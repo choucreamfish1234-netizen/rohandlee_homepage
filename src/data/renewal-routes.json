@@ -1518,5 +1518,21 @@
   {
     "source": "/centers/columns",
     "destination": "/renewal/pages/centers/columns/index.html"
+  },
+  {
+    "source": "/centers/general-crime",
+    "destination": "/renewal/pages/centers/general-crime/index.html"
+  },
+  {
+    "source": "/centers/domestic-violence-divorce",
+    "destination": "/renewal/pages/centers/domestic-violence-divorce/index.html"
+  },
+  {
+    "source": "/centers/procedures",
+    "destination": "/renewal/pages/centers/procedures/index.html"
+  },
+  {
+    "source": "/centers/cases",
+    "destination": "/renewal/pages/centers/cases/index.html"
   }
 ]

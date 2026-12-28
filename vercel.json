@@ -15,5 +15,7 @@
       "path": "/api/indexnow",
       "schedule": "10 7 * * *"
     }
-  ]
+  ],
+  "framework": "nextjs",
+  "buildCommand": "node scripts/build-multisite-release.mjs && npm run build"
 }

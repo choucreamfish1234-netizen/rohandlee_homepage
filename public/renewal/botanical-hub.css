@@ -1,0 +1,38 @@
+/* Independent homepage review; shared botanical styles remain unchanged. */
+.hub-preview .hub-hero h1{font-size:clamp(40px,4.6vw,74px);line-height:1.13;letter-spacing:-.065em;font-weight:680}
+.hub-preview .hub-hero h1 span{display:block;margin-top:.09em;font-size:1.12em;color:#214735}
+.hub-preview .hub-hero .bp-hero-lead{font-size:clamp(20px,2vw,30px);line-height:1.42}
+.hub-preview .hub-hero .bp-hero-copy{max-width:690px}
+.hub-preview .hub-centers-section{background:#f8f5ee;padding-block:clamp(48px,7vw,96px)}
+.hub-preview .hub-centers-section .bp-heading{margin-bottom:30px}
+.hub-preview .hub-center-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.hub-preview .hub-center-card{position:relative;isolation:isolate;overflow:hidden;border:1px solid #b9c7b5;border-radius:28px;background:#edf0e6;display:flex;flex-direction:column;min-width:0;box-shadow:0 8px 24px #2747350d}
+.hub-preview .hub-center-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,#edf3e7f5 4%,#e0e9dcd9 52%,#d6e2d2ab 100%),var(--center-photo) center/cover no-repeat}
+.hub-preview .hub-center-card[data-center="금융"]:before{background:linear-gradient(135deg,#fcf6eaf5 4%,#f1e5d6e8 56%,#e6d9c7b5),var(--center-photo) center/cover no-repeat}
+.hub-preview .hub-center-card[data-center="종합"]:before{background:linear-gradient(135deg,#f5eee7f5 4%,#f0e5dfeb 56%,#e5d6cbb3),var(--center-photo) center/cover no-repeat}
+.hub-preview .hub-center-main{display:flex;flex:1;flex-direction:column;text-decoration:none!important;color:#244a37!important;padding:28px 26px 22px;min-height:340px;gap:13px}
+.hub-preview .hub-center-main:focus-visible,.hub-preview .hub-center-legal:focus-visible{outline:3px solid #37664b;outline-offset:-5px}
+.hub-preview .hub-center-card:hover{box-shadow:0 10px 28px #2747351b;transform:translateY(-3px)}
+.hub-preview .hub-center-card{transition:transform .2s ease,box-shadow .2s ease}
+.hub-preview .hub-center-lead{font-size:14px!important;font-weight:650!important;margin:0!important;color:#4d654f;letter-spacing:-.02em}
+.hub-preview .hub-center-main h3{font-size:clamp(26px,2.65vw,40px);line-height:1.17;font-weight:720;letter-spacing:-.06em;margin:0}
+.hub-preview .hub-center-main h3 span{display:block;font-size:.73em;margin-top:4px;letter-spacing:-.045em}
+.hub-preview .hub-center-description{line-height:1.65;font-size:16px;color:#344f3c;margin:0}
+.hub-preview .hub-center-main ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0;padding:0}
+.hub-preview .hub-center-main li{font-size:12px;border:1px solid #68816b42;background:#fff9;padding:6px 9px;border-radius:999px;line-height:1.4;color:#3a5742}
+.hub-preview .hub-center-cta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding:13px 16px;background:#244c38;color:#fff;border-radius:999px;font-weight:650;font-size:15px}
+.hub-preview .hub-center-legal{padding:13px 26px 16px;color:#345642;text-decoration:none;border-top:1px solid #899a843d;font-size:14px;font-weight:600}
+.hub-preview .hub-procedures{padding-top:0;padding-bottom:clamp(34px,5vw,68px);background:#f8f5ee}
+.hub-preview .hub-procedure-box{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;background:#e4ece0;border:1px solid #c5d3bd;border-radius:25px;padding:28px 34px}
+.hub-preview .hub-procedure-box h2{font-size:clamp(25px,2.7vw,38px);line-height:1.3;letter-spacing:-.04em;margin:0 0 10px}
+.hub-preview .hub-procedure-box p{font-size:16px;line-height:1.7;color:#405b49;margin:0 0 16px}
+.hub-preview .hub-procedure-links{display:grid;gap:8px}.hub-preview .hub-procedure-links a{display:flex;justify-content:space-between;gap:12px;background:#f9faf6;border:1px solid #c8d3c2;border-radius:14px;padding:13px 16px;text-decoration:none;color:#294c36;font-weight:650}
+.hub-preview .hub-office figure img{height:100%;max-height:410px;width:100%;object-fit:cover;border-radius:24px}
+.hub-preview .hub-office .bp-feature{border-radius:27px;background:#f0f3ea;overflow:hidden}
+.hub-preview .hub-office .bp-feature-copy h2{font-size:clamp(29px,3vw,44px);line-height:1.25}
+.hub-preview .bp-case-controls{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) auto}
+.hub-preview .hub-reveal{animation:hub-arrive .55s ease-out both}
+@keyframes hub-arrive{from{transform:translateY(12px);opacity:.6}to{transform:translateY(0);opacity:1}}
+@media(max-width:1000px){.hub-preview .hub-center-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.hub-preview .hub-center-main{padding:21px 17px 18px;min-height:320px}.hub-preview .hub-center-legal{padding:12px 17px}.hub-preview .hub-center-main h3{font-size:clamp(24px,3vw,31px)}.hub-preview .bp-case-controls{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.hub-preview .hub-hero h1{font-size:clamp(36px,9vw,48px);line-height:1.1}.hub-preview .hub-hero .bp-hero-lead{font-size:20px}.hub-preview .hub-center-grid{grid-template-columns:1fr;gap:14px}.hub-preview .hub-center-main{padding:22px 21px 18px;min-height:0;gap:12px}.hub-preview .hub-center-main h3{font-size:30px}.hub-preview .hub-center-cta{margin-top:8px}.hub-preview .hub-center-legal{padding:12px 21px}.hub-preview .hub-procedure-box{grid-template-columns:1fr;padding:22px 20px;gap:15px}.hub-preview .hub-procedure-box p{font-size:15px}.hub-preview .bp-case-controls{grid-template-columns:1fr 1fr}.hub-preview .bp-case-controls input{grid-column:1/-1}.hub-preview .hub-office figure img{max-height:250px}}
+@media(prefers-reduced-motion:reduce){.hub-preview .hub-center-card,.hub-preview .hub-reveal{animation:none;transition:none;transform:none}}

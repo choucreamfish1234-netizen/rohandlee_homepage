@@ -1,0 +1,300 @@
+/* Ro&Lee botanical preview — independent visual system built on existing editorial assets. */
+.botanical-preview{--bp-ink:#244537;--bp-deep:#18382c;--bp-paper:#f7f4ec;--bp-sage:#dfe8d9;--bp-moss:#687c65;--bp-line:#d1dbcd;--bp-soft:#edf0e8;--bp-accent:#e7d8d1;color:var(--bp-ink);background:var(--bp-paper);font-size:16px;line-height:1.7;word-break:keep-all}
+.botanical-preview a:focus-visible,.botanical-preview button:focus-visible,.botanical-preview summary:focus-visible,.botanical-preview input:focus-visible{outline:3px solid #66856e;outline-offset:3px}
+.botanical-preview .bp-header{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:0 clamp(22px,5vw,86px);height:78px;background:#f7f4ecf5;backdrop-filter:blur(12px);color:var(--bp-ink);border-bottom:1px solid var(--bp-line);inset-inline:0}
+.bp-header .brand{display:flex;align-items:center;min-width:135px;flex-shrink:0}.bp-header .brand img{width:clamp(145px,15vw,215px);height:auto;filter:none}
+.bp-header .bp-menu-button{display:none}.bp-header .bp-nav{display:flex;position:static;align-items:center;gap:clamp(12px,1.6vw,24px);font-size:14px;white-space:nowrap;color:var(--bp-ink);background:none;padding:0;overflow:visible;transform:none;visibility:visible}.bp-nav>a,.bp-nav summary{font:inherit;font-weight:600;cursor:pointer}.bp-nav details{position:relative}.bp-nav summary{list-style:none;display:flex;align-items:center;gap:6px}.bp-nav summary::-webkit-details-marker{display:none}.bp-nav summary::after{content:"+";font-size:18px;color:var(--bp-moss)}.bp-nav details[open] summary::after{content:"−"}.bp-nav .bp-submenu{position:absolute;top:calc(100% + 22px);left:50%;transform:translateX(-50%);width:min(440px,80vw);background:#fffdf8;border:1px solid var(--bp-line);border-radius:18px;box-shadow:0 18px 50px #243e301a;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:14px;white-space:normal}.bp-submenu a{display:block;padding:12px 10px;border-radius:10px;line-height:1.5;font-size:15px;color:var(--bp-ink)}.bp-submenu a:hover{background:var(--bp-sage)}.bp-nav .bp-nav-cta,.bp-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--bp-deep);color:#fffdf8;border-radius:99px;padding:13px 23px;font-weight:600;text-decoration:none;line-height:1.4}
+.bp-menu-close,.bp-overlay{display:none}.bp-nav .bp-nav-phone{display:none}.botanical-preview .bp-header .bp-nav a:hover{color:#456752}
+.bp-section{padding:clamp(54px,7vw,105px) clamp(22px,8vw,130px);background:var(--bp-paper);color:var(--bp-ink)}.bp-section.bp-tinted{background:var(--bp-soft)}.bp-wrap{max-width:1440px;margin:auto}.bp-heading{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:32px}.bp-heading h2{font-size:clamp(31px,4vw,58px);font-weight:600;letter-spacing:-.06em;line-height:1.2;margin:0}.bp-heading p{font-size:16px;color:#536957;margin:12px 0 0;line-height:1.7}.bp-heading>a{white-space:nowrap;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.bp-hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(115deg,#f5f0e5 0%,#e7ecde 65%,#d4dfcd 100%);display:grid;grid-template-columns:1.05fr .95fr;min-height:clamp(535px,49vw,720px);padding:0 clamp(24px,8vw,130px);color:var(--bp-ink);align-items:end;gap:clamp(16px,4vw,70px)}
+.bp-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 90% 100%,#b9cdb2 0%,transparent 62%);pointer-events:none}.bp-hero-copy{align-self:center;padding:68px 0;max-width:730px;z-index:1}.bp-hero-kicker{font-size:13px;font-weight:700;letter-spacing:.13em;color:#60765e;margin:0 0 22px}.bp-hero h1{font-size:clamp(44px,5.3vw,80px);font-weight:650;letter-spacing:-.075em;line-height:1.17;margin:0 0 26px;color:var(--bp-deep)}.bp-hero h1 span{display:block;font-weight:450;font-size:.81em}.bp-hero-lead{font-size:clamp(19px,2vw,28px);font-weight:600;letter-spacing:-.035em;margin:0 0 14px}.bp-hero-copy>p:not(.bp-hero-kicker):not(.bp-hero-lead){font-size:clamp(16px,1.2vw,20px);line-height:1.85;color:#45604f;margin:0 0 29px;max-width:600px}.bp-hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.bp-hero-actions>a:last-child{font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:5px}.bp-hero figure{margin:0;position:relative;align-self:end;min-width:0;display:flex;align-items:end;justify-content:center;isolation:isolate}.bp-hero figure:before{content:"";position:absolute;z-index:-1;inset:8% 4% 0;border:1px solid #c6d2bf;border-radius:48% 48% 0 0;background:#e8edde88}.bp-hero figure img{max-width:100%;width:auto;max-height:660px;height:min(48vw,660px);object-fit:contain;object-position:bottom;display:block}.bp-hero figure.bp-duo img{height:min(44vw,600px);width:100%}.bp-hero figcaption{position:absolute;bottom:24px;right:12px;background:#f7f4eceb;border:1px solid #d7dfd3;border-radius:12px;padding:13px 18px;font-size:14px;box-shadow:0 8px 25px #263b2e15}.bp-hero figcaption strong{display:block;font-size:20px;line-height:1.4}.bp-hero figcaption a{text-decoration:underline;text-underline-offset:4px}
+.bp-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:25px clamp(22px,8vw,130px);background:#e5ecdf;color:var(--bp-deep)}.bp-shortcuts a{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #bdcdbb;border-radius:12px;background:#f7f8f2;padding:16px 18px;font-size:16px;font-weight:600;line-height:1.4}.bp-shortcuts a:hover{background:#d4e2d0}
+.bp-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.bp-type-group{background:#fffdf8;border:1px solid var(--bp-line);border-radius:18px;padding:24px;min-width:0}.bp-type-group h3{font-size:21px;line-height:1.5;font-weight:650;margin:0 0 14px;color:var(--bp-deep)}.bp-type-group a{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #e5e9df;padding:12px 0;font-size:16px;line-height:1.55}.bp-type-group a:last-child{padding-bottom:0}.bp-type-group a:hover{color:#527459}.bp-type-group a span{flex-shrink:0;color:#607b65}.bp-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.bp-guide-card{background:#fffdf8;border:1px solid var(--bp-line);border-radius:16px;padding:24px;min-height:150px;display:flex;flex-direction:column;gap:12px}.bp-guide-card strong{font-size:20px;line-height:1.5;letter-spacing:-.035em}.bp-guide-card p{font-size:15px;color:#536957;margin:0;line-height:1.65}.bp-guide-card span{margin-top:auto;color:#52745d;font-size:14px;font-weight:600}
+.botanical-preview .victim-directory .hub-centers{gap:18px}.botanical-preview .victim-directory .hub-center{border:1px solid #c5d2c1;border-radius:20px;min-height:0;padding:0;overflow:hidden;gap:0;background:#f9f7ef;box-shadow:0 8px 23px #243d2910}.botanical-preview .victim-directory .hub-center img{display:block;width:100%;aspect-ratio:1.85;object-fit:cover;filter:saturate(.68)}.botanical-preview .victim-directory .hub-center>div{padding:26px 24px}.botanical-preview .victim-directory .hub-center h3{margin-bottom:17px}.botanical-preview .victim-directory .hub-center-link{margin:0 24px 24px}.botanical-preview .victim-directory .victim-procedure-box{border-radius:18px}.botanical-preview .victim-case-section{background:var(--bp-paper);color:var(--bp-ink);padding:clamp(54px,7vw,105px) clamp(22px,8vw,130px);max-width:none;width:auto;margin:0}.botanical-preview .victim-case-section .case-heading,.botanical-preview .victim-case-section .media-list-heading{margin-bottom:26px}.botanical-preview .victim-case-section .case-heading h2,.botanical-preview .victim-case-section .media-list-heading h2{font-size:clamp(32px,4vw,58px);line-height:1.2;letter-spacing:-.06em;margin:0;color:var(--bp-ink)}.botanical-preview .victim-case-section .victim-case-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.botanical-preview .victim-case-section .victim-case-tile{background:#fffdf8;border:1px solid #cdd9c9;border-radius:17px;padding:23px;min-height:214px;box-shadow:0 6px 15px #25442c06}.botanical-preview .victim-case-section .victim-case-tile:hover{border-color:#739577;background:#edf3e8}.botanical-preview .victim-case-section .victim-tile-category{font-size:13px;color:#4f6855}.botanical-preview .victim-case-section .victim-tile-result{font-size:clamp(23px,2.1vw,34px)}.botanical-preview .victim-case-section .victim-case-tile h3{font-size:17px;font-weight:500;line-height:1.55}.botanical-preview .victim-case-section .victim-tile-link{font-size:14px}.botanical-preview .victim-case-more-button{border-radius:99px;background:#e2ebdd;padding:13px 26px;font-size:16px}
+.bp-case-controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 19px}.bp-case-controls input,.bp-case-controls select{min-width:0;border:1px solid #b6c8b5;background:#fffdf8;color:var(--bp-ink);border-radius:12px;padding:13px 14px;font:inherit;font-size:16px}.bp-case-controls input{flex:1 1 250px}.bp-case-controls select{flex:0 1 220px}.bp-case-count{font-size:14px;color:#536957}.bp-case-empty{padding:26px;border:1px dashed #bccdba;border-radius:14px}.bp-case-empty[hidden]{display:none}.botanical-preview .archive-entry{border-radius:16px;background:#fffdf8}.botanical-preview .archive-entry h2{font-size:21px}.botanical-preview .archive-entry p,.botanical-preview .archive-meta,.botanical-preview .archive-tag{font-size:16px}.botanical-preview .archive-controls{border-radius:16px}.botanical-preview .archive-controls input,.botanical-preview .archive-controls select{font-size:16px}.botanical-preview .archive-filters button{border-radius:99px}
+.botanical-preview .rich-section:not(.issue-section) .rich-copy p,.botanical-preview .rich-section:not(.issue-section) .rich-copy li,.botanical-preview .rich-section:not(.issue-section) .rich-copy a,.botanical-preview .media-list article p{font-size:17px;line-height:1.8}.botanical-preview .rich-section .rich-heading h2{font-size:clamp(31px,3.7vw,55px)}.botanical-preview .source-guide p,.botanical-preview .source-guide li{font-size:16px;line-height:1.8}.botanical-preview .media-list article{border-radius:15px}.botanical-preview .bp-profile{display:grid;grid-template-columns:minmax(180px,.65fr) 1fr;gap:clamp(25px,6vw,90px);align-items:center}.bp-profile img{display:block;width:100%;max-height:430px;object-fit:contain;align-self:end;border-radius:18px;background:#e0e8dc}.bp-profile h2{font-size:clamp(32px,4vw,56px);margin:0 0 15px;line-height:1.2}.bp-profile p{font-size:17px;line-height:1.85;color:#536957}.bp-profile a{font-weight:600;text-decoration:underline;text-underline-offset:5px}.bp-profile img.bp-duo-photo{object-fit:cover;object-position:center}
+@media(max-width:1200px){.bp-header .bp-nav{gap:12px}.bp-header .bp-nav>a,.bp-header .bp-nav summary{font-size:13px}}
+@media(max-width:1000px){.botanical-preview .bp-header{height:68px}.bp-header .bp-menu-button{display:inline-flex;border:1px solid #bccdbb;border-radius:50px;padding:10px 17px;background:#f7f4ec;color:var(--bp-ink);font:inherit;font-size:15px;font-weight:600}.bp-header .bp-nav{position:fixed;inset:0 0 0 auto;transform:translateX(105%);visibility:hidden;transition:transform .28s ease,visibility .28s;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;width:min(91vw,450px);height:100dvh;padding:20px 24px 35px;background:var(--bp-paper);overflow-y:auto;box-shadow:-10px 0 40px #142d2420;white-space:normal;z-index:103}.bp-header .bp-nav.open{transform:translateX(0);visibility:visible}.bp-header .bp-overlay{display:none;position:fixed;inset:0;background:#12291e66;z-index:102;border:0}.bp-header .bp-overlay.open{display:block}.bp-header .bp-menu-close{display:flex;align-items:center;justify-content:space-between;background:none;border:0;border-bottom:1px solid var(--bp-line);padding:10px 0 24px;color:var(--bp-deep);font:inherit;font-size:19px;font-weight:700;text-align:left}.bp-header .bp-nav>a:not(.bp-nav-cta):not(.bp-nav-phone),.bp-header .bp-nav summary{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bp-line);padding:19px 0;font-size:18px;font-weight:600}.bp-header .bp-nav>a:not(.bp-nav-cta):not(.bp-nav-phone):after{content:"↗";font-size:16px;color:#607c68}.bp-nav .bp-submenu{position:static;transform:none;width:100%;grid-template-columns:1fr;gap:0;padding:4px 8px 10px;box-shadow:none;border:0;background:#e9eee3;border-radius:0 0 13px 13px}.bp-nav .bp-submenu a{font-size:16px;padding:12px 10px}.bp-nav .bp-nav-cta{margin:26px 0 9px;font-size:17px;padding:17px}.bp-nav .bp-nav-phone{display:block;text-align:center;font-weight:600;font-size:17px;padding:10px}.bp-hero{grid-template-columns:1fr 1fr;padding:0 25px;gap:18px;min-height:0}.bp-hero figure img{height:54vw;max-height:560px}.bp-hero-copy{padding:55px 0}.bp-hero h1{font-size:clamp(37px,6vw,60px)}.bp-hero figure.bp-duo img{height:49vw}.bp-types,.bp-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.botanical-preview .victim-case-section .victim-case-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.botanical-preview .victim-directory .hub-center{display:grid;grid-template-columns:minmax(0,36%) 1fr;align-items:stretch}.botanical-preview .victim-directory .hub-center img{height:100%;aspect-ratio:auto;grid-row:span 2}.botanical-preview .victim-directory .hub-center>div{padding:22px 20px}.botanical-preview .victim-directory .hub-center-link{margin:0 20px 20px}}
+@media(max-width:600px){.bp-hero{grid-template-columns:1fr;gap:0;padding:0 22px}.bp-hero-copy{padding:42px 0 24px}.bp-hero h1{font-size:clamp(37px,9vw,49px);margin-bottom:18px}.bp-hero-kicker{font-size:11px;margin-bottom:15px}.bp-hero-lead{font-size:20px}.bp-hero-copy>p:not(.bp-hero-kicker):not(.bp-hero-lead){font-size:16px;margin-bottom:20px}.bp-hero figure{max-width:330px;width:100%;margin:auto}.bp-hero figure img,.bp-hero figure.bp-duo img{height:365px;max-width:100%}.bp-hero figcaption{bottom:13px;right:0;padding:9px 12px;font-size:12px}.bp-hero figcaption strong{font-size:18px}.bp-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));padding:16px 20px;gap:8px}.bp-shortcuts a{font-size:14px;padding:13px;align-items:start}.bp-heading{align-items:start;flex-direction:column;gap:10px;margin-bottom:22px}.bp-types,.bp-guide-grid{grid-template-columns:1fr;gap:12px}.bp-type-group{padding:20px}.bp-guide-card{min-height:0;padding:20px}.botanical-preview .victim-directory .hub-center{display:flex;flex-direction:column}.botanical-preview .victim-directory .hub-center img{height:auto;aspect-ratio:2.15}.botanical-preview .victim-directory .hub-center>div{padding:20px}.botanical-preview .victim-directory .hub-center-link{margin:0 20px 20px}.botanical-preview .victim-case-section .victim-case-tiles{gap:10px}.botanical-preview .victim-case-section .victim-case-tile{padding:15px;min-height:210px;gap:9px;border-radius:13px}.botanical-preview .victim-case-section .victim-tile-result{font-size:21px}.botanical-preview .victim-case-section .victim-case-tile h3{font-size:15px;line-height:1.5}.botanical-preview .victim-case-section .victim-tile-category,.botanical-preview .victim-case-section .victim-tile-link{font-size:12px}.bp-case-controls select{flex:1 1 150px}.botanical-preview .bp-profile{grid-template-columns:1fr;gap:20px}.bp-profile img{max-height:340px}.botanical-preview .archive-entry h2{font-size:20px}}
+@media(max-width:355px){.botanical-preview .victim-case-section .victim-case-tiles{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bp-header .bp-nav{transition:none}}
+
+@media(max-width:1000px){.botanical-preview .bp-header{backdrop-filter:none;background:#f7f4ec}.botanical-preview .bp-header .bp-overlay{width:100vw;height:100dvh}.botanical-preview .bp-header .bp-nav{margin:0;opacity:1}.botanical-preview .bp-header .bp-nav.open{display:flex;opacity:1}}
+.botanical-preview .bp-header .brand img{filter:brightness(0) saturate(100%) invert(20%) sepia(15%) saturate(1095%) hue-rotate(100deg) brightness(91%) contrast(89%)}
+.botanical-preview section[id]{scroll-margin-top:90px}
+
+
+/* Softer botanical revision: real Ro&Lee office photographs, no baked-in copy. */
+body.botanical-preview{--bp-paper:#faf7f0;--bp-ink:#244b39;--bp-deep:#254735;--bp-sage:#e4ebdc;--bp-soft:#f0f2e8;--bp-line:#d8dfd1;--bp-moss:#6a8268;color:var(--bp-ink);background:var(--bp-paper)}
+body.botanical-preview header.bp-header .brand img{filter:brightness(0) saturate(100%) invert(22%) sepia(21%) saturate(1026%) hue-rotate(93deg) brightness(93%) contrast(90%)!important;opacity:1!important}
+body.botanical-preview header.bp-header{background:#faf7f0f7!important;color:#244b39!important;border-bottom:1px solid #dce4d7;height:76px}
+.botanical-preview .bp-header .bp-nav-cta,.botanical-preview .bp-cta{background:#355c44;border:1px solid #355c44;border-radius:999px;padding:15px 24px;box-shadow:0 5px 12px #284c3010}
+.botanical-preview .bp-header .bp-nav-cta:hover,.botanical-preview .bp-cta:hover{background:#254735;color:#fff}
+.botanical-preview .bp-header .bp-menu-button{font-size:15px;border:1px solid #a9bcaa;background:#f7f8f0;border-radius:999px;padding:10px 16px;gap:10px}
+.botanical-preview .bp-header .bp-nav .bp-submenu{border-radius:23px;background:#fdfbf5;border-color:#d9e1d1}
+.bp-hero{background:linear-gradient(100deg,#faf7f0f2 3%,#f5f5eadd 48%,#dce7d6b8 100%),url('/renewal/assets/office/lounge.webp') center/cover no-repeat;min-height:clamp(540px,48vw,690px)}
+.bp-hero:before{background:linear-gradient(90deg,#faf7f02a,transparent 75%)}
+.bp-hero figure:before{inset:8% -3% 0;border-radius:48% 48% 25% 25%;background:#dbe6d17a;border:1px solid #d4dfce}
+.bp-hero figure img{border-radius:40px 40px 0 0}
+.bp-hero h1{font-size:clamp(42px,4.7vw,74px);line-height:1.21;font-weight:620;letter-spacing:-.065em}
+.bp-hero-lead{font-size:clamp(20px,2vw,29px);line-height:1.48;font-weight:550;color:#365d45}
+.bp-hero-copy>p:not(.bp-hero-kicker):not(.bp-hero-lead){font-weight:400;max-width:580px;line-height:1.85}
+.bp-hero figcaption{background:#fcfaf1f2;border:1px solid #d1dbc9;border-radius:22px;padding:14px 21px}
+.botanical-preview .cinema-stage .stage-paper{background:linear-gradient(98deg,#faf7f0f0 0%,#f4f5e7bd 55%,#e3e9d68f 100%),url('/renewal/assets/office/botanical.webp') center/cover no-repeat}
+.botanical-preview .cinema-stage .stage-dark{background:linear-gradient(90deg,#163326f2,#193d2dd6),url('/renewal/assets/office/lounge.webp') center/cover no-repeat}
+.botanical-preview .bp-shortcuts{background:#edf0e5;padding-top:18px;padding-bottom:18px;gap:12px}.botanical-preview .bp-shortcuts a{border-radius:25px;border-color:#d3ddcf;background:#fdfbf5;min-height:58px;box-shadow:0 3px 9px #335b3910}.botanical-preview .bp-shortcuts a:nth-child(2){background:#f4f0e8}.botanical-preview .bp-shortcuts a:nth-child(3){background:#f3eee9}.botanical-preview .bp-shortcuts a:nth-child(4){background:#e4ebdd}
+.bp-welcome{padding:clamp(38px,6vw,88px) clamp(22px,8vw,130px);background:var(--bp-paper)}
+.bp-welcome-inner{max-width:1440px;min-height:clamp(280px,28vw,420px);margin:0 auto;padding:clamp(30px,6vw,85px);border:1px solid #d4ddcf;border-radius:36px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:linear-gradient(90deg,#f8f5ebfa 2%,#f8f5ebed 45%,#f8f5eb50 100%),url('/renewal/assets/office/botanical.webp') center right/cover no-repeat;overflow:hidden;box-shadow:0 10px 30px #274a3210}
+.bp-welcome-inner h2{font-size:clamp(31px,4.1vw,55px);font-weight:600;letter-spacing:-.065em;line-height:1.26;margin:0 0 17px!important;color:#244b39}
+.bp-welcome-inner p{font-size:clamp(16px,1.4vw,20px);line-height:1.85;max-width:570px;margin:0 0 24px;color:#4b6654;word-break:keep-all}
+.bp-welcome-actions{display:flex;gap:11px;flex-wrap:wrap;align-items:center}
+.bp-gentle{border:1px solid #b4c5ad;padding:14px 20px;border-radius:999px;background:#fbf9f2;line-height:1.4;font-weight:600;color:#355c44}
+.botanical-preview .bp-section,.botanical-preview .victim-case-section{padding-top:clamp(48px,6vw,90px);padding-bottom:clamp(48px,6vw,90px)}
+.botanical-preview .bp-heading h2{font-weight:600;font-size:clamp(29px,3.6vw,51px);letter-spacing:-.055em;line-height:1.25}
+.botanical-preview .bp-heading p{font-size:17px;color:#4b6654}
+.botanical-preview .bp-type-group,.botanical-preview .bp-guide-card{border-radius:29px;border-color:#d7e0d3;box-shadow:0 5px 15px #2e4c3309;background:#fdfbf5;padding:26px}
+.botanical-preview .bp-type-group:nth-child(2),.botanical-preview .bp-guide-card:nth-child(3n+2){background:#f7f0e8;border-color:#e7dbcb}
+.botanical-preview .bp-type-group:nth-child(3),.botanical-preview .bp-guide-card:nth-child(3n+3){background:#eaf0e3;border-color:#d8e2d2}
+.botanical-preview .bp-type-group h3{font-size:22px;margin:0 0 16px;font-weight:600}
+.botanical-preview .bp-type-group a{font-size:16px;border-color:#70856a2c;padding:13px 0}
+.botanical-preview .bp-guide-card{min-height:155px;transition:transform .25s,box-shadow .25s}.botanical-preview .bp-guide-card:hover{transform:translateY(-3px);box-shadow:0 10px 25px #355c4417}
+.botanical-preview .victim-directory{background:linear-gradient(90deg,#faf7f0f7 0%,#faf7f0ec 55%,#faf7f0d9 100%),url('/renewal/assets/office/botanical.webp') center/cover!important}
+.botanical-preview .victim-directory .bp-office-centers .hub-center{display:flex;position:relative;flex-direction:column;min-height:300px;isolation:isolate;overflow:hidden;padding:30px;border-radius:30px;gap:18px;background:#e8eedf;border:1px solid #d1ddcb;box-shadow:0 10px 26px #35543b10}
+.botanical-preview .victim-directory .bp-office-centers .hub-center:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,#f8f9eff5 5%,#e5eddfc9 70%,#d9e6d880 100%),url('/renewal/assets/office/botanical.webp') center/cover no-repeat}
+.botanical-preview .victim-directory .bp-office-centers .hub-center:nth-child(2):before{background:linear-gradient(120deg,#fbf5eaf5 5%,#f2e9dcca 70%,#e5d9c880 100%),url('/renewal/assets/office/lounge.webp') center/cover no-repeat}
+.botanical-preview .victim-directory .bp-office-centers .hub-center:nth-child(3):before{background:linear-gradient(120deg,#f7f4eaf5 5%,#e5ecdfd9 70%,#d6e1ce80 100%),url('/renewal/assets/office/consultation-original.webp') center/cover no-repeat}
+.botanical-preview .victim-directory .bp-office-centers .hub-center>div{padding:0}.botanical-preview .victim-directory .bp-office-centers .hub-center h3{font-size:clamp(27px,2.45vw,40px);line-height:1.27;margin:0 0 14px}.botanical-preview .victim-directory .bp-office-centers .hub-center p{font-size:16px;color:#405f4b;line-height:1.8}
+.botanical-preview .victim-directory .bp-office-centers .hub-center-link{margin:0;padding-top:16px;border-color:#8fa58c66;font-size:15px}.botanical-preview .victim-directory .victim-procedure-box{border-radius:28px;background:#365c45}
+.botanical-preview .victim-case-section{background:#f3f4eb}
+.botanical-preview .victim-case-section .victim-case-tile{border-radius:26px;background:#fffdf7;border:1px solid #d6dfd1;min-height:220px;padding:25px;box-shadow:0 5px 18px #2d4b3308}
+.botanical-preview .victim-case-section .victim-tile-category{width:fit-content;border-radius:99px;padding:5px 11px;background:#e5eddf;color:#365c44;font-size:13px;font-weight:600}
+.botanical-preview .victim-case-section .victim-tile-result{font-weight:650;color:#2d583f;font-size:clamp(22px,2vw,31px);line-height:1.25}
+.botanical-preview .victim-case-section .victim-case-tile h3{font-size:16px;font-weight:500;line-height:1.65}
+.botanical-preview .victim-case-section .victim-case-tile:hover{background:#fcfcf3;transform:translateY(-2px);border-color:#a3b9a1}
+.botanical-preview .bp-case-controls input,.botanical-preview .bp-case-controls select{border-radius:18px;background:#fdfbf6}
+.botanical-preview .archive-entry,.botanical-preview .archive-controls,.botanical-preview .media-list article{border-radius:25px}
+.botanical-preview .rich-section:not(.issue-section){background:#faf7f0}
+.botanical-preview .rich-section:not(.issue-section) .rich-heading h2,.botanical-preview .media-intro h1{font-weight:600}
+.botanical-preview .rich-section .rich-faq details,.botanical-preview .rich-section .rich-copy article{border-radius:20px}
+.botanical-preview .garden-story{background:#f0f2e7}.botanical-preview .garden-panorama,.botanical-preview .garden-diptych figure{overflow:hidden;border-radius:32px}
+.botanical-preview .contact{position:relative;isolation:isolate;background:linear-gradient(90deg,#203e30ef,#274b38dc),url('/renewal/assets/office/consultation.webp') center/cover!important;color:#fffdf4}
+.botanical-preview .contact h2,.botanical-preview .contact p{color:#fffdf4}.botanical-preview .contact .pill{border-radius:999px}
+.botanical-preview .intro .case-selector button{background:#fdfbf5;border-radius:18px;border:1px solid #d5dfd0;padding:17px 20px;color:#244b39;font-size:16px}
+.botanical-preview .intro .case-selector{gap:12px}
+@media(max-width:1000px){body.botanical-preview header.bp-header{height:69px}.botanical-preview .bp-header .bp-nav{border-radius:27px 0 0 27px;padding:23px 25px}.botanical-preview .bp-header .bp-nav .bp-submenu{background:#e9efe3;border-radius:0 0 20px 20px}.botanical-preview .bp-header .bp-nav .bp-menu-close{font-size:18px;color:#355c44}.botanical-preview .victim-directory .bp-office-centers .hub-center{min-height:0;padding:28px}}
+@media(max-width:600px){.bp-hero{background:linear-gradient(180deg,#faf7f0ed 0%,#f5f5e9e0 45%,#dce7d68a 100%),url('/renewal/assets/office/lounge.webp') 55% center/cover no-repeat}.bp-hero h1{font-size:clamp(35px,8.6vw,45px);line-height:1.2}.bp-hero-copy{padding:39px 0 21px}.bp-hero-lead{font-size:20px;line-height:1.55}.bp-hero figure img,.bp-hero figure.bp-duo img{height:340px}.bp-hero figcaption{border-radius:18px;padding:10px 15px}.bp-welcome{padding:32px 20px}.bp-welcome-inner{padding:28px 23px 31px;min-height:320px;border-radius:29px;background:linear-gradient(145deg,#faf7effa 2%,#f8f5ebef 48%,#f8f5eb8c 100%),url('/renewal/assets/office/botanical.webp') 64% center/cover no-repeat}.bp-welcome-inner h2{font-size:30px}.bp-welcome-inner p{font-size:16px;line-height:1.75}.bp-welcome-actions a{font-size:14px}.botanical-preview .bp-shortcuts a{border-radius:20px;padding:14px 13px;min-height:52px;font-size:14px}.botanical-preview .bp-type-group,.botanical-preview .bp-guide-card{border-radius:24px;padding:22px}.botanical-preview .victim-directory .bp-office-centers .hub-center{border-radius:25px;padding:23px;gap:20px}.botanical-preview .victim-directory .bp-office-centers .hub-center h3{font-size:30px}.botanical-preview .victim-directory .bp-office-centers .hub-center p{font-size:16px}.botanical-preview .victim-case-section .victim-case-tiles{gap:10px}.botanical-preview .victim-case-section .victim-case-tile{border-radius:21px;padding:15px;min-height:208px}.botanical-preview .victim-case-section .victim-tile-category{font-size:11px;padding:5px 9px;line-height:1.4}.botanical-preview .victim-case-section .victim-tile-result{font-size:21px}.botanical-preview .victim-case-section .victim-case-tile h3{font-size:15px;line-height:1.55}.botanical-preview .victim-case-section .victim-tile-link{font-size:12px}.botanical-preview .bp-heading p{font-size:16px}.botanical-preview .garden-panorama,.botanical-preview .garden-diptych figure{border-radius:24px}}
+@media(max-width:380px){.botanical-preview .victim-case-section .victim-case-tiles{grid-template-columns:1fr}}
+
+/* Editorial credentials: use real portraits and book artwork, not image-text tiles. */
+.bp-credential-section{background:#f7f5ed}
+.bp-people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.bp-person{min-width:0;overflow:hidden;border:1px solid #d6dfd0;border-radius:28px;background:#fffdf7;box-shadow:0 8px 25px #2c51320b}
+.bp-person-photo{height:clamp(230px,26vw,385px);background:linear-gradient(165deg,#edf0e7b3,#dce8d3c7),url('/renewal/assets/office/lounge.webp') center/cover;overflow:hidden}
+.bp-person-photo img{width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block}
+.bp-person-body{padding:26px}
+.bp-person-role,.bp-feature-label{font-size:14px!important;color:#4d6c58;font-weight:650;line-height:1.5;margin:0 0 8px!important}
+.bp-person-body h3{font-size:32px!important;line-height:1.2;margin:0 0 19px!important;font-weight:650;color:#254635}
+.bp-person-body ul{padding:0;margin:0 0 18px;list-style:none;display:grid;gap:9px}
+.bp-person-body li{font-size:15px;line-height:1.5;color:#465b4b;padding-left:13px;position:relative;word-break:keep-all}
+.bp-person-body li:before{content:"";width:5px;height:5px;background:#92ad8b;border-radius:50%;position:absolute;left:0;top:.62em}
+.bp-person-body a,.bp-editorial-links a{font-size:15px;color:#28543c;font-weight:650;text-underline-offset:4px;text-decoration:underline}
+.bp-editorial-section{background:#eef2e8}
+.bp-feature{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:stretch;overflow:hidden;border:1px solid #d5ddcf;background:#fffdf7;border-radius:32px;margin-bottom:24px;box-shadow:0 6px 25px #35583c0c}
+.bp-feature figure{margin:0;display:flex;align-items:center;justify-content:center;min-width:0;padding:36px;background:#e7ecde}
+.bp-feature figure img{display:block;max-width:100%;height:auto}
+.bp-book figure{background:linear-gradient(140deg,#e8ebdd,#f0e8da)}
+.bp-book figure img{max-height:350px;width:auto;border-radius:3px 8px 8px 3px;box-shadow:14px 15px 23px #35463133}
+.bp-feature-copy{padding:clamp(28px,4vw,64px);align-self:center;min-width:0}
+.bp-feature-copy h3{font-size:clamp(30px,4vw,53px);letter-spacing:-.055em;line-height:1.16;color:#244b39;margin:0 0 16px!important;font-weight:650;word-break:keep-all}
+.bp-feature-copy p{font-size:17px;line-height:1.8;word-break:keep-all;margin:0 0 16px;color:#435c4a}
+.bp-feature-copy .bp-feature-intro{font-size:clamp(19px,2.1vw,26px);font-weight:600;color:#294d39;line-height:1.48}
+.bp-feature-copy .bp-source{font-size:14px;color:#59685a;margin-bottom:23px}
+.bp-feature-copy>a{display:inline-flex;align-items:center}
+.bp-tech{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);background:#fcfaf3}
+.bp-feature-copy .bp-tech-benefit{padding:15px 19px;border-radius:18px;background:#e7efdf;font-size:16px}
+.bp-tech-visual{display:flex;align-items:center;justify-content:center;padding:32px;background:linear-gradient(145deg,#dfe8d5e0,#e8eedfe6),url('/renewal/assets/office/botanical.webp') center/cover}
+.bp-tech-paper{width:100%;max-width:325px;padding:30px 25px;border-radius:15px;background:#fffdf7;border:1px solid #dce3d5;box-shadow:0 12px 28px #35583c26;transform:rotate(-3deg)}
+.bp-paper-name{color:#53755c;font-size:14px;font-weight:650}
+.bp-tech-paper h4{font-size:28px;color:#264c37;letter-spacing:-.04em;margin:15px 0 22px;font-weight:650}
+.bp-tech-paper ol{list-style:decimal;padding-left:21px;display:grid;gap:12px;font-size:15px;line-height:1.5;color:#465b4b}
+.bp-tech-paper li{padding:6px 0;border-bottom:1px solid #dce3d5}
+.bp-paper-footer{margin-top:23px;border-radius:999px;padding:12px;background:#e8efdf;color:#345b42;font-size:13px;text-align:center}
+.bp-press figure{background:linear-gradient(135deg,#e9ecdf,#dbe6d3);padding:22px 12px 0;align-items:flex-end}
+.bp-press figure img{max-height:410px;object-fit:contain}
+.bp-editorial-links{display:flex;justify-content:flex-end;gap:20px;flex-wrap:wrap}
+@media(max-width:850px){.bp-people{gap:15px}.bp-person-body{padding:20px}.bp-feature-copy{padding:32px}.bp-feature-copy p{font-size:16px}}
+@media(max-width:600px){.bp-people{grid-template-columns:1fr;gap:13px}.bp-person{display:grid;grid-template-columns:36% minmax(0,1fr);border-radius:23px}.bp-person-photo{height:100%;min-height:200px}.bp-person-photo img{object-fit:cover;object-position:50% 12%}.bp-person-body{padding:17px 14px}.bp-person-body h3{font-size:25px!important;margin-bottom:11px!important}.bp-person-body li{font-size:13px}.bp-person-role{font-size:12px!important}.bp-person-body a{font-size:13px}.bp-person-body ul{gap:6px;margin-bottom:12px}.bp-feature{grid-template-columns:1fr;border-radius:25px;margin-bottom:17px}.bp-feature figure{padding:27px}.bp-book figure img{max-height:255px}.bp-feature-copy{padding:25px 23px 30px}.bp-tech-visual{padding:25px 35px;order:-1}.bp-tech-paper{padding:22px;transform:rotate(-2deg)}.bp-tech-paper h4{font-size:24px;margin:11px 0 14px}.bp-tech-paper ol{gap:4px;font-size:14px}.bp-paper-footer{margin-top:14px}.bp-press figure{padding:15px 10px 0}.bp-press figure img{max-height:235px}.bp-editorial-links{justify-content:flex-start;gap:14px}}
+
+/* Post-engagement communication — concise, actual public conversation excerpts. */
+.bp-communication{background:linear-gradient(115deg,#eef2e8fa,#f6f3e9f5),url('/renewal/assets/office/botanical.webp') center/cover}
+.bp-communication-grid,.bp-conversation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.bp-contact-card,.bp-real-conversation{border:1px solid #d4dece;border-radius:28px;background:#fffdf7;padding:28px;box-shadow:0 8px 20px #35583c0a}
+.bp-contact-icon{display:inline-flex;width:54px;height:54px;align-items:center;justify-content:center;border-radius:18px;background:#e7efdf;color:#2e6044;font-size:25px;font-weight:650;margin-bottom:16px}
+.bp-contact-card:nth-child(2) .bp-contact-icon{background:#f0e6ce;color:#725c29;font-size:21px}
+.bp-contact-card h3{font-size:clamp(21px,2.5vw,30px);color:#264b37;margin:0 0 12px;letter-spacing:-.045em;font-weight:650;word-break:keep-all}
+.bp-contact-card p{font-size:17px;line-height:1.75;color:#4b6654;word-break:keep-all;margin:0}
+.bp-conversation-heading h3{font-size:22px;color:#2d523c;font-weight:650;margin:32px 0 16px;letter-spacing:-.04em}
+.bp-real-conversation{background:#e4ebdf}
+.bp-real-conversation h3{font-size:17px;margin:0 0 16px;color:#32543c;font-weight:650}
+.bp-real-conversation .voice-messages{display:grid;gap:13px}
+.bp-real-conversation .voice-message{display:grid;gap:4px;justify-items:start}
+.bp-real-conversation .voice-message.from-lawyer{justify-items:end}
+.bp-real-conversation .voice-message>span{font-size:12px;color:#596d56}
+.bp-real-conversation blockquote{margin:0;padding:12px 15px;border-radius:6px 17px 17px 17px;background:#fffdf7;color:#365443;font-size:15px;line-height:1.6;max-width:95%}
+.bp-real-conversation .from-lawyer blockquote{background:#d0e1c5;border-radius:17px 6px 17px 17px}
+.bp-real-conversation .voice-source,.bp-communication-note{font-size:13px;color:#526c58;line-height:1.6;margin:16px 0 0}
+@media(max-width:600px){.bp-communication-grid,.bp-conversation-grid{grid-template-columns:1fr;gap:13px}.bp-contact-card,.bp-real-conversation{padding:22px;border-radius:23px}.bp-contact-card p{font-size:16px}.bp-contact-icon{width:46px;height:46px;border-radius:15px;margin-bottom:12px}.bp-conversation-heading h3{font-size:20px;margin-top:25px}}
+
+/* Compact procedure guide: the whole card is a link, no tall empty space. */
+.botanical-preview #bp-guides .bp-guide-grid{gap:12px}
+.botanical-preview #bp-guides .bp-guide-card{min-height:0;padding:18px 20px;gap:7px;border-radius:21px;position:relative}
+.botanical-preview #bp-guides .bp-guide-card strong{font-size:18px;line-height:1.35;word-break:keep-all}
+.botanical-preview #bp-guides .bp-guide-card p{font-size:14px;line-height:1.5;word-break:keep-all}
+.botanical-preview #bp-guides .bp-guide-card span{font-size:13px;margin-top:5px}
+@media(max-width:600px){
+ .botanical-preview #bp-guides{padding:32px 20px 35px}
+ .botanical-preview #bp-guides .bp-heading{margin-bottom:16px;gap:8px}
+ .botanical-preview #bp-guides .bp-heading h2{font-size:26px;line-height:1.3}
+ .botanical-preview #bp-guides .bp-heading p{font-size:15px;margin-top:7px;line-height:1.55}
+ .botanical-preview #bp-guides .bp-heading>a{font-size:14px}
+ .botanical-preview #bp-guides .bp-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .botanical-preview #bp-guides .bp-guide-card{padding:13px 12px;gap:5px;border-radius:17px}
+ .botanical-preview #bp-guides .bp-guide-card strong{font-size:16px;line-height:1.35;letter-spacing:-.045em;padding-right:13px}
+ .botanical-preview #bp-guides .bp-guide-card p{font-size:13px;line-height:1.48}
+ .botanical-preview #bp-guides .bp-guide-card span{display:none}
+ .botanical-preview #bp-guides .bp-guide-card:after{content:"↗";position:absolute;top:14px;right:11px;color:#53745d;font-size:12px;font-weight:600}
+}
+@media(max-width:350px){
+ .botanical-preview #bp-guides{padding-left:14px;padding-right:14px}
+ .botanical-preview #bp-guides .bp-guide-card{padding:11px 10px}
+ .botanical-preview #bp-guides .bp-guide-card strong{font-size:15px}
+}
+
+/* Real Sincerity product artwork: preserve full composition and botanical framing. */
+.botanical-preview .bp-tech{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.botanical-preview .bp-tech .bp-tech-visual{margin:0;padding:22px;background:linear-gradient(145deg,#e1ead9,#eef1e6);display:flex;align-items:center;justify-content:center}
+.botanical-preview .bp-tech .bp-tech-visual img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;border-radius:18px;box-shadow:0 8px 22px #2843331c}
+@media(max-width:600px){
+ .botanical-preview .bp-tech{grid-template-columns:1fr}
+ .botanical-preview .bp-tech .bp-tech-visual{padding:12px;order:-1}
+ .botanical-preview .bp-tech .bp-tech-visual img{border-radius:15px}
+ .botanical-preview .bp-tech .bp-feature-copy{padding:22px 23px 26px}
+}
+
+/* Reviews occupy a single horizontal row on all screen sizes. */
+.botanical-preview .bp-review-carousel{margin-top:30px;min-width:0}
+.botanical-preview .bp-review-carousel .bp-conversation-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.botanical-preview .bp-review-carousel .bp-conversation-heading h3{margin:0;font-size:clamp(17px,2vw,23px);line-height:1.4;word-break:keep-all}
+.bp-review-nav{display:flex;gap:6px;flex-shrink:0}
+.bp-review-nav button{height:36px;width:36px;border:1px solid #b7cbb3;border-radius:50%;background:#fffdf7;color:#325a41;font-size:17px;cursor:pointer}
+.bp-review-nav button:disabled{opacity:.38;cursor:default}
+.bp-review-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 28px)/3);align-items:stretch;gap:14px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#a7baa0 transparent;padding:2px 0 9px;min-width:0}
+.bp-review-track>article{min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:0}
+.botanical-preview .bp-review-track .bp-real-conversation,.botanical-preview .bp-review-track .bp-lawtalk-review{padding:18px;border:1px solid #d4dece;border-radius:22px;box-shadow:none}
+.botanical-preview .bp-review-track .bp-real-conversation h3{font-size:16px;line-height:1.4;margin:0 0 11px}
+.botanical-preview .bp-review-track .bp-real-conversation .voice-messages{gap:9px}
+.botanical-preview .bp-review-track .bp-real-conversation blockquote{font-size:14px;line-height:1.5;padding:9px 11px;word-break:keep-all;overflow-wrap:anywhere;max-width:100%}
+.botanical-preview .bp-review-track .bp-real-conversation .voice-source{padding-top:10px;margin:auto 0 0;font-size:11px}
+.bp-lawtalk-review{background:#fffdf7}
+.bp-lawtalk-review .lawtalk-bubble{background:#edf1e6;border-radius:16px;padding:15px;display:grid;gap:10px}
+.bp-lawtalk-review .lawtalk-bubble>span{font-size:13px;font-weight:650;color:#51715b}
+.bp-lawtalk-review .lawtalk-bubble blockquote{margin:0;font-size:16px;font-weight:500;line-height:1.65;color:#294f3b;word-break:keep-all}
+.bp-lawtalk-review .lawtalk-byline{margin-top:auto;padding-top:14px;display:grid;gap:5px;color:#44634c}
+.bp-lawtalk-review .lawtalk-byline strong{font-size:13px}
+.bp-lawtalk-review .lawtalk-byline small{font-size:11px}
+.bp-lawtalk-review .lawtalk-byline a{font-size:13px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.bp-review-foot{display:flex;justify-content:space-between;color:#5e745d;font-size:12px;padding-top:5px}
+.botanical-preview .bp-communication .bp-communication-note{font-size:12px;line-height:1.6;margin-top:8px}
+@media(max-width:900px){.bp-review-track{grid-auto-columns:calc((100% - 14px)/2)}}
+@media(max-width:600px){
+ .botanical-preview .bp-review-carousel{margin-top:24px}
+ .bp-review-track{grid-auto-columns:84%;gap:10px;padding-bottom:7px}
+ .botanical-preview .bp-review-track .bp-real-conversation,.botanical-preview .bp-review-track .bp-lawtalk-review{padding:14px;border-radius:18px}
+ .botanical-preview .bp-review-track .bp-real-conversation h3{font-size:15px;margin-bottom:9px}
+ .botanical-preview .bp-review-track .bp-real-conversation blockquote{font-size:13px;padding:8px 10px}
+ .bp-lawtalk-review .lawtalk-bubble{padding:12px}
+ .bp-lawtalk-review .lawtalk-bubble blockquote{font-size:15px}
+ .bp-review-nav button{width:32px;height:32px;font-size:15px}
+}
+
+/* Press archive: readable, text-led botanical cards with distinct source/date. */
+.botanical-preview .bp-news-home,.botanical-preview .bp-news-list,.botanical-preview .bp-news-detail{background:#edf1e7}
+.bp-news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bp-news-card{min-width:0;background:#fffdf7;border:1px solid #d8e1d2;border-radius:24px;box-shadow:0 5px 20px #36583d0b;overflow:hidden}
+.bp-news-card[hidden]{display:none!important}
+.bp-news-card-link{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:100%;padding:22px;color:#264c37;transition:background .2s}
+.bp-news-card-link:hover{background:#f8f9ef}
+.bp-news-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:13px;color:#4b6e55;font-weight:600}
+.bp-news-meta>span:first-child{border-radius:999px;background:#e7efdf;padding:5px 10px;color:#345a42}
+.bp-news-card h3{font-size:20px;line-height:1.46;letter-spacing:-.035em;font-weight:650;word-break:keep-all;margin:0}
+.bp-news-card p{font-size:15px;color:#536b57;line-height:1.65;word-break:keep-all;margin:0}
+.bp-news-date{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px;font-size:13px;color:#59745d;font-weight:600}
+.bp-news-breadcrumb{font-size:13px;line-height:1.5;color:#57715b;margin-bottom:20px}
+.bp-news-breadcrumb a{text-decoration:underline;text-underline-offset:3px}
+.bp-news-list h1,.bp-news-detail-card h1{font-size:clamp(29px,4vw,52px);font-weight:650;line-height:1.3;letter-spacing:-.05em;color:#264c37;margin:0;word-break:keep-all}
+.bp-news-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.bp-news-toolbar label{display:flex;align-items:center;gap:8px;flex:1;max-width:420px;color:#385f46;font-size:14px;font-weight:600}
+.bp-news-toolbar input{min-width:0;flex:1;border:1px solid #c3d0bd;border-radius:15px;padding:12px;background:#fffdf7;color:#294b36;font-size:15px;min-height:44px}
+.bp-news-toolbar>span{font-size:13px;color:#4d6b54;white-space:nowrap}
+.bp-news-note{font-size:13px;line-height:1.7;color:#53705a;margin:18px 0 0}
+.bp-news-detail .bp-wrap{max-width:900px}
+.bp-news-detail-card{background:#fffdf7;border:1px solid #d8e1d2;border-radius:30px;padding:clamp(24px,5vw,55px);display:flex;flex-direction:column;align-items:flex-start;gap:19px}
+.bp-news-detail-card>p:not(.bp-news-note){font-size:18px;line-height:1.8;color:#466550;margin:0;word-break:keep-all}
+.bp-news-case-note{background:#e7efdf;padding:18px;border-radius:19px;color:#365c43;width:100%;font-size:16px;line-height:1.7}
+.bp-news-case-note p{margin:6px 0 0;word-break:keep-all}
+.bp-back-news{display:inline-block;margin-top:18px}
+@media(max-width:900px){.bp-news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.bp-news-grid{grid-template-columns:1fr;gap:12px}.bp-news-card{border-radius:21px}.bp-news-card-link{padding:18px;gap:10px}.bp-news-card h3{font-size:18px}.bp-news-card p{font-size:15px;line-height:1.6}.bp-news-meta{font-size:12px}.bp-news-date{font-size:12px}.bp-news-toolbar label>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.bp-news-detail-card{border-radius:23px;padding:22px}.bp-news-detail-card>p:not(.bp-news-note){font-size:16px}}
+
+/* Founding interview near the top, with the all-women team visibly foregrounded. */
+.botanical-preview .bp-interview-top{padding-top:clamp(30px,4vw,60px);padding-bottom:clamp(24px,3vw,44px);background:#eef2e8}
+.bp-interview-top .bp-feature{margin-bottom:0}
+.bp-interview-top .bp-feature-copy h2{font-size:clamp(32px,4vw,55px);font-weight:650;letter-spacing:-.055em;line-height:1.2;color:#244b39;margin:0 0 18px}
+.bp-interview-top .bp-women-team{border:1px solid #cbdac5;background:#e7efdf;border-radius:20px;padding:16px 18px;margin-bottom:18px}
+.bp-interview-top .bp-women-team strong{display:block;font-size:clamp(18px,2vw,25px);line-height:1.48;letter-spacing:-.045em;color:#254b35;word-break:keep-all}
+.bp-interview-top .bp-women-team p{font-size:15px;line-height:1.65;margin:8px 0 0}
+@media(max-width:600px){.botanical-preview .bp-interview-top{padding:24px 20px 28px}.bp-interview-top .bp-press figure{padding-top:12px}.bp-interview-top .bp-press figure img{max-height:210px}.bp-interview-top .bp-feature-copy{padding:22px 20px 24px}.bp-interview-top .bp-feature-copy h2{font-size:30px;margin-bottom:14px}.bp-interview-top .bp-women-team{padding:13px 14px;border-radius:16px;margin-bottom:14px}.bp-interview-top .bp-women-team strong{font-size:18px}.bp-interview-top .bp-women-team p{font-size:14px}}
+
+/* Compact, high-contrast promise above attorney profiles. */
+.botanical-preview .bp-counsel-promise{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:24px;padding:clamp(22px,3.2vw,44px);margin:0 0 24px;border-radius:24px;background:#244b39;color:#fffdf7;box-shadow:0 8px 20px #244b3917;word-break:keep-all}
+.botanical-preview .bp-counsel-promise .bp-counsel-lead{margin:0 0 6px;color:#dce9d7;font-size:clamp(15px,1.5vw,19px);font-weight:650;line-height:1.5}
+.botanical-preview .bp-counsel-promise h3{margin:0;color:#fffdf7;font-size:clamp(27px,3.4vw,45px);line-height:1.25;letter-spacing:-.055em;font-weight:750}
+.botanical-preview .bp-counsel-promise .bp-counsel-detail{margin:0;color:#eef4e9;font-size:clamp(16px,1.55vw,20px);line-height:1.7;border-left:1px solid #ffffff40;padding-left:24px}
+.botanical-preview .bp-counsel-promise .bp-counsel-detail strong{color:#fffdf7;font-weight:700}
+@media(max-width:600px){.botanical-preview .bp-counsel-promise{grid-template-columns:1fr;gap:14px;padding:22px 19px;border-radius:20px;margin-bottom:20px}.botanical-preview .bp-counsel-promise h3{font-size:clamp(24px,6.4vw,30px)}.botanical-preview .bp-counsel-promise .bp-counsel-detail{padding-left:0;border-left:0;border-top:1px solid #ffffff40;padding-top:12px;font-size:15px;line-height:1.65}}
+
+/* Final polish: real office photography, concise hierarchy and calm mobile rhythm. */
+.botanical-preview .bp-hero:before{background:linear-gradient(100deg,#f7f4ecf5 5%,#e9eee2eb 46%,#dce6d2a6 100%),url('/renewal/assets/office/botanical.webp') center/cover no-repeat}
+.botanical-preview .bp-hero-promise{display:grid;gap:3px;border-left:3px solid #648366;padding:8px 0 8px 14px;margin:0 0 22px;color:#244537}
+.bp-hero-promise strong{font-size:17px;line-height:1.45}.bp-hero-promise span{font-size:14px;line-height:1.55;color:#405b49}
+.botanical-preview .bp-section{padding-block:clamp(42px,5.5vw,84px)}
+.botanical-preview .bp-heading h2{font-size:clamp(28px,3.6vw,48px);line-height:1.26;letter-spacing:-.045em}
+.botanical-preview .bp-heading p{color:#405d49;font-size:16px;line-height:1.65}
+.bp-proof{background:#f7f4ec}.bp-proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bp-proof-card{display:flex;flex-direction:column;gap:10px;border:1px solid #cbd9c6;border-radius:18px;background:#fffdf7;padding:20px;min-width:0;color:#254b39;transition:background .2s}
+.bp-proof-card:hover{background:#eaf0e4}.bp-proof-card>span{font-size:13px;color:#49634b;font-weight:600}.bp-proof-card>strong{font-size:clamp(21px,2.5vw,30px);line-height:1.35;letter-spacing:-.04em}.bp-proof-card>p{margin:0;font-size:15px;line-height:1.6;overflow-wrap:anywhere}.bp-proof-card>small{font-size:13px;font-weight:600;margin-top:auto;text-decoration:underline;text-underline-offset:3px}
+.bp-faq{background:#f6f1e8}.bp-faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}.bp-faq-grid details{border:1px solid #d5ddce;border-radius:16px;background:#fffdf8;padding:0 18px}.bp-faq-grid summary{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;font-size:16px;font-weight:650;line-height:1.45;color:#254b39}.bp-faq-grid summary::-webkit-details-marker{display:none}.bp-faq-grid summary:after{content:'+';font-size:23px;flex:none}.bp-faq-grid details[open] summary:after{content:'−'}.bp-faq-grid details p{margin:0 0 10px;color:#405b49;line-height:1.7;font-size:15px}.bp-faq-grid details>a{display:inline-block;margin-bottom:15px;text-decoration:underline;text-underline-offset:3px;font-size:14px;font-weight:600}
+.bp-archive{background:#e7eee1}.bp-archive h1{font-size:clamp(30px,4vw,50px);line-height:1.3;margin:0 0 12px}.bp-archive p{margin:0}.bp-case-result{background:#e2eddf;border-radius:99px;padding:5px 13px;font-weight:700;color:#244b39}.bp-related{background:#eaf0e5}.bp-related>div>p a{text-decoration:underline}
+.bp-news-toolbar{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));align-items:end;gap:10px}.bp-news-toolbar label{max-width:none;display:grid;gap:4px;min-width:0}.bp-news-toolbar select{width:100%;min-width:0;min-height:44px;border:1px solid #c3d0bd;border-radius:12px;padding:8px;background:#fffdf7;color:#294b36;font:inherit}.bp-news-toolbar>span{grid-column:1/-1}.bp-news-home .bp-news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.botanical-preview .bp-contact-card p{color:#415b48}.botanical-preview .bp-person-body li{color:#415b48}.botanical-preview .bp-note{font-size:13px;color:#465f4c;line-height:1.6}
+@media(max-width:600px){
+ .botanical-preview .bp-section{padding:35px 18px}.botanical-preview .bp-heading{margin-bottom:18px;gap:8px}.botanical-preview .bp-heading h2{font-size:27px}.botanical-preview .bp-heading p{font-size:14px;margin-top:7px}.botanical-preview .bp-heading>a{font-size:13px}
+ .botanical-preview .bp-hero-copy{padding-top:28px;padding-bottom:8px}.botanical-preview .bp-hero h1{font-size:clamp(33px,8.3vw,42px);line-height:1.22;margin-bottom:14px}.botanical-preview .bp-hero-copy>p:not(.bp-hero-kicker):not(.bp-hero-lead){margin-bottom:14px;line-height:1.65;font-size:15px}.bp-hero-promise strong{font-size:15px}.bp-hero-promise span{font-size:13px}.botanical-preview .bp-hero-promise{margin-bottom:15px}.botanical-preview .bp-hero-kicker{margin-bottom:10px}
+ .bp-proof-grid{grid-template-columns:1fr;gap:8px}.bp-proof-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 14px;border-radius:15px}.bp-proof-card>span{grid-column:1/-1}.bp-proof-card>strong{font-size:20px;grid-column:1/-1}.bp-proof-card>p{font-size:14px;line-height:1.45}.bp-proof-card>small{align-self:end;font-size:12px;white-space:nowrap}
+ .bp-faq-grid{grid-template-columns:1fr;gap:7px}.bp-faq-grid details{padding:0 13px;border-radius:13px}.bp-faq-grid summary{font-size:15px;min-height:52px}.bp-faq-grid details p{font-size:14px}.bp-faq-grid details>a{font-size:13px}
+ .bp-news-toolbar{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.bp-news-toolbar label:first-child{grid-column:1/-1}.bp-news-toolbar label>span{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:12px}.bp-news-home .bp-news-grid{grid-template-columns:1fr}.bp-news-home .bp-news-card-link{padding:14px;gap:7px}.bp-news-home .bp-news-card h3{font-size:16px}.bp-news-home .bp-news-card p{font-size:14px;line-height:1.5}
+ .botanical-preview .bp-guide-card{min-height:0;padding:13px;gap:5px}.botanical-preview .bp-guide-card strong{font-size:16px}.botanical-preview .bp-guide-card p{font-size:13px;line-height:1.5}.botanical-preview .bp-guide-card span{font-size:12px}.botanical-preview .bp-guide-grid{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Existing Kakao inquiry shortcut, rendered without JavaScript dependency. */
+.botanical-preview .renewal-kakao{position:fixed;z-index:45;right:max(18px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fee500;color:#191919;box-shadow:0 4px 20px #0b181426;text-decoration:none}
+.botanical-preview .renewal-kakao-label{position:absolute;right:66px;white-space:nowrap;background:#f6f5f0;color:#243b2d;padding:7px 12px;border:1px solid #d4dccd;border-radius:20px;font-size:13px}
+@media(max-width:800px){.botanical-preview .renewal-kakao{width:50px;height:50px;right:max(14px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom))}.botanical-preview .renewal-kakao-label{right:59px;font-size:12px}}
+
+/* Dedicated legal library: compact cards, readable long-form pages. */
+.bp-legal-home,.bp-legal-archive{background:#f5f2e9}.bp-legal-archive h1{font-size:clamp(30px,4vw,50px);line-height:1.25;margin:0 0 12px}.bp-legal-archive>.bp-wrap>p{margin:0 0 24px;color:#405b49}
+.bp-legal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bp-legal-card{border:1px solid #cbd9c6;border-radius:18px;background:#fffdf7;overflow:hidden;color:#244537;min-width:0}.bp-legal-card[hidden]{display:none!important}.bp-legal-card>a{display:flex;flex-direction:column;gap:8px;padding:18px;height:100%;color:inherit;text-decoration:none}.bp-legal-card>a:hover{background:#eaf1e6}.bp-legal-card span{align-self:flex-start;font-size:12px;line-height:1.3;font-weight:650;background:#e5eddf;padding:6px 10px;border-radius:99px}.bp-legal-card h3{font-size:20px;line-height:1.45;margin:0;word-break:keep-all}.bp-legal-card p{font-size:15px;line-height:1.65;margin:0;color:#405b49}.bp-legal-card small{font-size:13px;font-weight:650;margin-top:auto;padding-top:4px;text-decoration:underline;text-underline-offset:3px}.bp-legal-toolbar{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.bp-legal-byline{font-size:14px;line-height:1.65;color:#526a56}.bp-legal-byline a{text-decoration:underline;text-underline-offset:3px}.bp-legal-answer{background:#e6efdf;border:1px solid #cfddc7;border-radius:16px;padding:18px;width:100%;color:#244537;font-size:16px;line-height:1.7}.bp-legal-answer p{margin:6px 0 0}.bp-prose{width:100%;font-size:17px;line-height:1.85;overflow-wrap:anywhere;color:#304b3a}.bp-prose h2{font-size:24px;line-height:1.45;margin:24px 0 10px;letter-spacing:-.03em}.bp-prose p{margin:0 0 18px}.bp-prose ul{padding-left:22px;margin:0 0 18px;list-style:disc}.bp-prose a,.bp-legal-sources a{text-decoration:underline;text-underline-offset:3px}.bp-legal-sources{width:100%;border-top:1px solid #d6dfd0;padding-top:15px;display:grid;gap:6px}.bp-legal-sources h2,.bp-legal-related h2{font-size:23px;margin:0 0 8px}.bp-legal-detail .bp-faq-grid{width:100%;grid-template-columns:1fr}.bp-legal-related{margin-top:30px}.bp-legal-related .bp-proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){.bp-legal-grid,.bp-legal-related .bp-proof-grid{grid-template-columns:1fr;gap:8px}.bp-legal-card>a{padding:14px;gap:6px}.bp-legal-card h3{font-size:18px}.bp-legal-card p{font-size:14px}.bp-legal-toolbar{grid-template-columns:1fr}.bp-prose{font-size:16px;line-height:1.8}.bp-prose h2{font-size:21px}.bp-legal-answer{padding:14px}.bp-legal-byline{font-size:12px}.bp-case-controls select[data-case-month]{flex:1 1 45%}}
+
+.bp-legal-toc{border:1px solid #cbd7c6;background:#edf2e8;border-radius:16px;padding:17px 20px;margin:12px 0 28px;font-size:15px;line-height:1.7}.bp-legal-toc ol{margin:8px 0;padding-left:21px}.bp-legal-toc a{text-decoration:underline;text-underline-offset:3px}.bp-prose h2[id]{scroll-margin-top:100px}
