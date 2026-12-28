@@ -171,7 +171,12 @@ for (const { source, destination } of routes) {
       nodes.push({
         '@context': 'https://schema.org',
         '@type': 'Service',
-        name: decode(h1[1]),
+        name: source === '/centers' ? '범죄 피해자 전문 법률지원센터' : source === '/centers/sexual-crime' ? '성범죄 피해자 변호사 · 성범죄 피해자 전담센터' : decode(h1[1]),
+        ...(['/centers', '/centers/sexual-crime'].includes(source) ? {
+          '@id': canonical + '#service',
+          serviceType: source === '/centers' ? ['범죄 피해자 대리', '고소대리', '피해자 조사 동행', '손해배상'] : ['성범죄 피해자 대리', '성폭력 피해 고소대리', '피해자 조사 동행', '불송치 이의신청', '손해배상'],
+          audience: { '@type': 'Audience', audienceType: '범죄 피해자' },
+        } : {}),
         ...(description ? { description: decode(description[1] || description[2]) } : {}),
         url: canonical,
         areaServed: { '@type': 'Country', name: 'KR' },

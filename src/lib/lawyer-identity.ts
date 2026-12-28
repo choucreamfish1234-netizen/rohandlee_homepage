@@ -7,13 +7,14 @@ export const lawyers = {
   '이유림': {
     name: '이유림', path: '/lawyers/lee-yurim', role: '대표변호사',
     specialty: '성범죄·스토킹·디지털성범죄 피해자 대리',
-    bio: '성폭력과 디지털성범죄를 비롯한 범죄 피해자 대리. 《피해자 감별사회》 공동저자, 범죄피해자 지원 서비스 《진심의 무게》 개발.',
+    bio: '성폭력과 디지털성범죄를 비롯한 범죄 피해자 대리. 교보문고 베스트셀러 《피해자 감별사회》 공동저자, 범죄피해자 지원 서비스 《진심의 무게》 개발.',
     expertise: ['성폭력 피해자 대리', '강제추행·강간 피해 대응', '디지털성범죄 피해 대리', '스토킹 피해 대응', '피해자 조사 및 수사절차', '성소수자 범죄피해 지원'],
     lawtalk: 'https://www.lawtalk.co.kr/directory/profile/8292-%EC%9D%B4%EC%9C%A0%EB%A6%BC',
     sameAs: ['https://www.lawtalk.co.kr/directory/profile/8292-%EC%9D%B4%EC%9C%A0%EB%A6%BC', 'https://store.kyobobook.co.kr/person/detail/1101757116', 'https://www.yes24.com/product/author/542166'],
     exam: '제11회 변호사시험 합격 (2022년)',
     education: ['충북대학교 법학전문대학원', '한국외국어대학교'],
     centers: [
+      { href: '/centers', name: '종합 피해자 전문센터' },
       { href: '/centers/sexual-crime', name: '성범죄 피해자 전담센터' },
       { href: '/centers/physical-crime', name: '신체범죄·스토킹 피해 지원' },
       { href: '/centers/lgbtq-crime', name: '성소수자 범죄피해 지원센터' },
@@ -23,7 +24,7 @@ export const lawyers = {
   '노채은': {
     name: '노채은', path: '/lawyers/roh-chaeeun', role: '대표변호사',
     specialty: '형사 피의자 대응 · 금융사기 피해자 대리',
-    bio: '형사 피의자·피고인 대응과 금융사기 피해자 대리를 함께 담당. 사기·횡령·배임·보이스피싱·전세사기 관련 법률 조력. 《피해자 감별사회》 공동저자.',
+    bio: '형사 피의자·피고인 대응과 금융사기 피해자 대리를 함께 담당. 사기·횡령·배임·보이스피싱·전세사기 관련 법률 조력. 교보문고 베스트셀러 《피해자 감별사회》 공동저자.',
     expertise: ['형사 피의자·피고인 변호', '경찰조사·검찰 수사 대응', '구속영장·변호인접견 대응', '성범죄 혐의 대응', '보이스피싱 연루 혐의 대응', '사기·횡령·배임 피해 대리', '보이스피싱·전세사기 피해 대리', '피해금 회수'],
     lawtalk: 'https://www.lawtalk.co.kr/directory/profile/7587-%EB%85%B8%EC%B1%84%EC%9D%80',
     sameAs: ['https://www.lawtalk.co.kr/directory/profile/7587-%EB%85%B8%EC%B1%84%EC%9D%80'],
@@ -68,6 +69,7 @@ export const commonBook = {
   name: '피해자 감별사회', publisher: '박영사', date: '2026-08-20', isbn: '9791130303468',
   url: 'https://www.yes24.com/product/goods/195038155',
   catalog: 'https://kobic.net/book/bookInfo/view.do?isbn=9791130303468',
+  kyobo: 'https://product.kyobobook.co.kr/detail/S000220843163',
   publisherUrl: 'https://www.pybook.co.kr/mall/book/field?category=&goodsno=9872&page=&ppt=&ssort=&sword=',
 }
 export const codingBook = {
@@ -90,7 +92,7 @@ export function profileSchema(name: LawyerName, image?: string) {
   const victim = {
     '@type': 'Book', '@id': commonBook.catalog, name: commonBook.name, isbn: commonBook.isbn,
     publisher: { '@type': 'Organization', name: commonBook.publisher },
-    datePublished: commonBook.date, url: commonBook.url, inLanguage: 'ko',
+    datePublished: commonBook.date, url: commonBook.url, sameAs: [commonBook.kyobo, commonBook.catalog], description: '교보문고 베스트셀러 이력이 있는 피해자 법률대리 실무 저서', inLanguage: 'ko',
     author: [lawyerReference('이유림'),lawyerReference('노채은')],
   }
   const coding = {
