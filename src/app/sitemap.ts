@@ -1,3 +1,5 @@
+import multisiteIndexable from '@/data/multisite-indexable.json'
+import multisiteRoutes from '@/data/multisite-release-routes.json'
 import { migratedDestination } from '@/lib/multisite-migrations'
 import centerCardImages from '@/data/center-card-images.json'
 import { caseGuides, CASE_GUIDE_DATE, guideHref } from '@/lib/case-guides'
@@ -176,6 +178,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   })
   const pages = Array.from(new Map([...staticPages, ...dynamicPages, ...renewalPages].map(page => [page.url, page])).values())
-  if(process.env.VERCEL_ENV==='production'&&process.env.ROHANDLEE_MULTISITE_RELEASE==='1')return pages.filter(page=>!migratedDestination(new URL(page.url).pathname))
+  if(process.env.VERCEL_ENV==='production'&&process.env.ROHANDLEE_MULTISITE_RELEASE==='1') {
+    const normalize=(value:string)=>value.replace(/\/$/,'')
+    const indexable=new Set(multisiteIndexable.hub.map(normalize))
+    const result=pages.filter(page=>{const p=new URL(page.url).pathname;return !migratedDestination(p)&&(!Object.prototype.hasOwnProperty.call(multisiteRoutes.hub,p)||indexable.has(normalize(page.url)))})
+    const combined:MetadataRoute.Sitemap=[...result,...multisiteIndexable.hub.map(url=>({url}))]
+    return Array.from(new Map(combined.map(page=>[normalize(page.url),page])).values())
+  }
   return pages
 }
