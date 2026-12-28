@@ -6,7 +6,7 @@ const legacyCases = JSON.parse(readFileSync(new URL('./src/data/legacy-case-rout
 const nextConfig = {
   trailingSlash: false,
   async rewrites() {
-    return { beforeFiles: process.env.ROHANDLEE_RENEWAL_DISABLED === '1' ? [] : renewalRoutes.filter(route => route.source !== '/blog'), afterFiles: [], fallback: [] }
+    return { beforeFiles: process.env.ROHANDLEE_RENEWAL_DISABLED === '1' ? [] : renewalRoutes.filter(route => route.source !== '/blog' && route.source !== '/consultation'), afterFiles: [], fallback: [] }
   },
   images: {
     unoptimized: true,

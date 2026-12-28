@@ -18,6 +18,7 @@ export function middleware(req:NextRequest){
  const p=req.nextUrl.pathname.replace(/\/$/,'')||'/'
  // Never allow internal generated files to become separately indexable URLs.
  if(p.startsWith('/_rohandlee_release/'))return new NextResponse('Not found',{status:404,headers:{'X-Robots-Tag':'noindex'}})
+ if(p==='/consultation')return finish(NextResponse.next())
  if(p.startsWith('/api/')||p.startsWith('/admin')||p.startsWith('/_next/')||p.startsWith('/renewal/'))return finish(NextResponse.next())
  const host=(req.headers.get('host')||'').split(':')[0].toLowerCase()
  const selected=req.nextUrl.searchParams.get('_review')
