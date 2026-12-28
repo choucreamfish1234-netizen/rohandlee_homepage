@@ -150,3 +150,19 @@ body.center-independent .ind-home .rich-faq summary::-webkit-details-marker{disp
 @media(prefers-reduced-motion:reduce){html:has(body.center-independent){scroll-behavior:auto}}
 
 .center-independent .media-list>.archive-entry:not([data-group]){min-height:0}
+
+.center-independent .ind-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;min-height:100%;isolation:isolate;background:#c9d4c8}
+.center-independent .ind-duo::after{display:none}
+.center-independent .ind-duo>div{position:relative;overflow:hidden;min-height:100%;background:#cad4c8}
+.center-independent .ind-duo>div+div{border-left:1px solid #e8ece3}
+.center-independent .ind-duo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%}
+.center-independent .ind-duo>div::after{content:'';position:absolute;inset:55% 0 0;background:linear-gradient(0deg,#0a1b12d6,transparent);pointer-events:none}
+.center-independent .ind-duo>div>a{display:block;color:#fff;position:absolute;z-index:3;bottom:30px;left:22px;right:12px;font-size:18px;text-shadow:0 1px 5px #02150d}
+.center-independent .ind-duo>div>a span{display:block;font-size:14px}
+.center-independent .ind-duo>div>a strong{font-size:29px;font-weight:650}
+.center-independent .ind-justice-issues .archive-list{margin:0;gap:16px}
+.center-independent .ind-justice-issues .archive-entry{min-height:214px;padding:28px;display:flex;flex-direction:column;border:1px solid var(--ci-line)}
+.center-independent .ind-justice-issues .archive-entry h2{font-size:24px;line-height:1.45;letter-spacing:-.035em;margin:0}
+.center-independent .ind-justice-issues .archive-entry p{font-size:17px;line-height:1.8;color:var(--ci-muted)}
+.center-independent .ind-justice-issues .archive-entry .archive-link{margin-top:auto;font-size:16px}
+@media(max-width:700px){.center-independent .ind-duo{min-height:0;height:clamp(340px,95vw,500px)}.center-independent .ind-duo>div>a{left:17px;bottom:20px}.center-independent .ind-duo>div>a strong{font-size:24px}.center-independent .ind-justice-issues .archive-entry{min-height:0;padding:24px}}
