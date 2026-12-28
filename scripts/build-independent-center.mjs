@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {redesignRoot, improveShell} from './independent-design.mjs';
 const key=process.argv[2];
 const settings={
  protect:{domain:'rohandlee-protect.com',base:'/centers/sexual-crime',label:'성범죄·관계폭력 피해자 전문센터',lawyer:'이유림',profile:'/lawyers/lee-yurim',group:'관계',intro:'강간·강제추행·불법촬영·스토킹·교제폭력 피해자 법률지원',other:'https://rohandlee-finance.com'},
@@ -44,15 +45,16 @@ const transform=(html,original,local)=>{
  html=html.replace(/<header>[\s\S]*?<\/header>/,header).replace(/<footer>[\s\S]*?<\/footer>/,footer);
  html=html.replace(/(<a\b[^>]*\bhref=")([^"]+)(")/g,(_,a,h,b)=>a+esc(linkTo(h.replaceAll('&amp;','&')))+b);
  // The original analytics plugin submits to its own application. Keep the original central booking flow instead of copying credentials.
- html=html.replace(/<script\b[^>]*src=["']\/renewal\/(?:analytics|topic-clusters)["'][^>]*><\/script>/gi,'').replace(/\sdata-victim-live-center="[^"]*"/g,'');
+ html=html.replace(/<script\b[^>]*src=["']\/renewal\/(?:analytics|topic-clusters)\.js["'][^>]*><\/script>/gi,'').replace(/\sdata-victim-live-center="[^"]*"/g,'');
  // Root center WebPage points at the new center while the LegalService identity remains the original law firm.
  if(local==='/'){html=html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,(whole,raw)=>{try{const d=JSON.parse(raw);const walk=o=>{if(!o||typeof o!=='object')return;if(Array.isArray(o)){o.forEach(walk);return}if(o['@type']==='WebPage'&&typeof o.url==='string'&&o.url.replace(/\/$/,'')===origin+original){o.url=domain+'/';o['@id']=domain+'/#page'}Object.values(o).forEach(walk)};walk(d);return '<script type="application/ld+json">'+JSON.stringify(d).replaceAll('<','\\u003c')+'</script>'}catch{return whole}})}
  html=canon(html,canonical);
- return html;
+ if(local==='/')html=redesignRoot(html,key,site,origin);
+ return improveShell(html,local==='/');
 };
 const page=(title,description,canonical,body)=>'<!doctype html><html lang="ko"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'"/><link rel="canonical" href="'+esc(canonical)+'"/><meta name="robots" content="noindex,nofollow"/><meta property="og:title" content="'+esc(title)+'"/><meta property="og:description" content="'+esc(description)+'"/><meta property="og:url" content="'+esc(canonical)+'"/><link rel="icon" href="/favicon.ico"/><link rel="stylesheet" href="/renewal/style.css"/><link rel="stylesheet" href="/renewal/practice.css"/><link rel="stylesheet" href="/renewal/case-content.css"/><link rel="stylesheet" href="/renewal/victim-media.css"/><link rel="stylesheet" href="/renewal/victim-preview.css"/><script defer src="/renewal/app.js"></script><script defer src="/renewal/victim-preview.js"></script></head><body class="victim-media-page victim-preview">'+header+'<main>'+body+'</main>'+footer+'</body></html>';
 const saved=[];
-const write=(uri,html)=>{const decoded=decodeURIComponent(uri);const target=uri==='/'?path.join(out,'index.html'):path.join(out,decoded.slice(1)+'.html');fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,html);saved.push(uri)};
+const write=(uri,html)=>{const decoded=decodeURIComponent(uri);const target=uri==='/'?path.join(out,'index.html'):path.join(out,decoded.slice(1)+'.html');fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,html.includes('center-independent')?html:improveShell(html));saved.push(uri)};
 for(const [original,local] of mapped){if(original.startsWith('/cases/')||['/centers/cases','/centers/columns'].includes(original))continue;try{write(local,transform(read(original),original,local))}catch(e){if(original===site.base)throw e;console.warn('Source not present: '+original)}}
 const caseHref=c=>'/cases/'+encodeURIComponent(c.slug);
 const cards=cases.map(c=>'<article class="archive-entry" data-group="'+esc(site.group)+'" data-outcomes="'+esc(c.badge)+'"><span class="archive-tag">'+esc(c.tag)+'</span><strong class="archive-result">'+esc(c.badge)+'</strong><h2><a href="'+caseHref(c)+'">'+esc(c.title)+'</a></h2><p>'+esc(c.summary)+'</p><div class="archive-meta">법률사무소 로앤이 <a href="'+caseHref(c)+'">사례 자세히 보기 ↗</a></div></article>').join('');
