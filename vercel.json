@@ -1,19 +1,19 @@
 {
-  "functions": {
-    "src/app/api/generate-single-blog/route.ts": {
-      "maxDuration": 180
-    },
-    "src/app/api/generate-blog/route.ts": {
-      "maxDuration": 180
-    },
-    "src/app/api/geo-rewrite/route.ts": {
-      "maxDuration": 60
-    }
-  },
-  "crons": [
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
     {
-      "path": "/api/indexnow",
-      "schedule": "10 7 * * *"
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
     }
   ]
 }
