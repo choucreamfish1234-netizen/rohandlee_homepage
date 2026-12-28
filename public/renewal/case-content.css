@@ -6,3 +6,20 @@
 .case-guide-section{background:#edf0e9}.case-guide-card .eyebrow{color:#34543b}.case-guide-card .case-read{margin-top:auto;padding-top:18px}.case-section .case-card:focus-visible,.case-heading>a:focus-visible{outline:2px solid #34543b;outline-offset:5px}.case-guide-section .case-heading h2{max-width:22em}
 
 .case-section .case-thumbnail{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin:0 0 20px;background:#e6e9e3;border-radius:4px}.case-section .case-card:has(.case-thumbnail){padding-top:16px}
+
+/* The homepage's featured cards share the same mobile reading safeguards. */
+#cases .case-heading,#cases .case-heading>div,#cases .case-grid,#cases .case-card{min-width:0;max-width:100%}
+#cases :is(h2,h3,p,strong,.eyebrow,.case-read){white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
+#cases .case-heading h2{line-height:1.35}
+#cases .case-card{height:auto;box-sizing:border-box}
+#cases .case-card h3{line-height:1.55}
+#cases .case-card>p{line-height:1.9}
+@media(max-width:560px){
+ #cases.case-section{padding:48px clamp(16px,6vw,24px)}
+ #cases .case-heading h2{font-size:clamp(26px,8vw,34px)}
+ #cases .case-heading>a{white-space:normal;max-width:100%;line-height:1.6}
+ #cases .case-grid{grid-template-columns:minmax(0,1fr)}
+ #cases .case-card h3{font-size:21px;letter-spacing:-.025em}
+ #cases .case-card>p{font-size:14px}
+ #cases .case-thumbnail{object-fit:contain;height:auto;aspect-ratio:auto;max-width:100%}
+}

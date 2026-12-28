@@ -91,3 +91,38 @@
 .case-experience .archive-copy h3{font-size:clamp(19px,2vw,24px);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 .case-experience .archive-copy>div:first-child>span{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
 @media(max-width:640px){.case-experience .record-legacy h1{font-size:clamp(27px,7.5vw,32px);line-height:1.4}.case-experience .case-content h2{font-size:22px}.case-experience .case-content h3{font-size:19px}}
+
+/* Keep every rich case record readable at narrow phone widths. */
+.case-experience{min-width:0;max-width:100%}
+.case-experience :is(.records-hero,.records-archive,.record-legacy,.archive-card,.archive-copy,.case-content){min-width:0;max-width:100%}
+.case-experience :is(.records-hero,.records-archive,.record-legacy) :is(.grid,.flex)>*{min-width:0}
+.case-experience :is(.archive-copy,.record-legacy article) :is(h1,h2,h3,p,li,dt,dd,a,span){overflow-wrap:anywhere}
+.case-experience :is(.archive-copy,.record-legacy article) :is(h1,h2,h3){word-break:keep-all;white-space:normal}
+.case-experience .case-content :is(p,li,blockquote){line-height:1.95}
+.case-experience .case-content .flex>h2{flex:1;min-width:0}
+.case-experience .case-content .flex>div:first-child{flex-shrink:0}
+.case-experience .case-content li>span:first-child{flex-shrink:0}
+.case-experience .case-content li>span:last-child{flex:1;min-width:0}
+.case-experience .case-content table{display:block;width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain; -webkit-overflow-scrolling:touch}
+.case-experience .case-content :is(th,td){min-width:6rem;padding:8px 10px;vertical-align:top;white-space:normal;overflow-wrap:anywhere;line-height:1.65}
+.case-experience .case-content pre{max-width:100%;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.case-experience .record-legacy article .case-content img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
+.case-experience .record-legacy article svg{flex-shrink:0}
+.case-experience .archive-card .archive-image img{max-width:100%}
+@media(max-width:640px){
+ .case-experience .records-hero h1{font-size:clamp(36px,10.5vw,49px);line-height:1.2}
+ .case-experience .record-legacy article{box-sizing:border-box;padding-inline:clamp(16px,5vw,24px)}
+ .case-experience .record-legacy h1{font-size:clamp(26px,7.5vw,32px);line-height:1.45;letter-spacing:-.035em}
+ .case-experience .record-legacy h2,.case-experience .case-content h2{font-size:22px;line-height:1.55}
+ .case-experience .record-legacy h3,.case-experience .case-content h3{line-height:1.6}
+ .case-experience .record-legacy article p,.case-experience .record-legacy article li{line-height:1.9}
+ .case-experience .record-legacy article [aria-labelledby="case-result"],.case-experience .record-legacy article [aria-labelledby="case-media"]{padding:16px}
+ .case-experience .record-legacy .record-thumbnail{aspect-ratio:auto;background:#e9ebe5}
+ .case-experience .record-legacy .record-thumbnail img{display:block;width:100%;height:auto;object-fit:contain}
+ .case-experience .archive-image{aspect-ratio:16/9;background:#e9ebe5}
+ .case-experience .archive-image img{object-fit:contain;transform:none}
+ .case-experience .archive-copy>div:first-child{gap:8px;justify-content:flex-start;align-items:baseline;flex-wrap:wrap}
+ .case-experience .archive-copy>div:first-child>span{display:inline-block;max-width:100%;white-space:normal;line-height:1.55}
+ .case-experience .records-archive nav button{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+ .case-experience .record-legacy article a{max-width:100%}
+}
