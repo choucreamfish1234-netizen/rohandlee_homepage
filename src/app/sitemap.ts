@@ -168,7 +168,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const cardCenter = centerCardImages.find(c => c.path === source)
     return {
       url,
-      lastModified: cardCenter?.updatedAt || (['/', '/defense', '/defense/warrant'].includes(source) ? '2026-12-20' : updatedCaseCenters.has(source) ? CASE_GUIDE_DATE : isForeignVictimHub ? '2026-10-27' : '2026-10-14'),
+      lastModified: ['/centers/news', '/centers/columns'].includes(source) ? '2026-12-29' : cardCenter?.updatedAt || (['/', '/defense', '/defense/warrant'].includes(source) ? '2026-12-20' : updatedCaseCenters.has(source) ? CASE_GUIDE_DATE : isForeignVictimHub ? '2026-10-27' : '2026-10-14'),
       changeFrequency: 'monthly',
       priority: source === '/' ? 1 : 0.8,
       ...(isForeignVictimHub ? { alternates: { languages: foreignVictimLanguages } } : {}),

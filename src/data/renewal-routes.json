@@ -1510,5 +1510,13 @@
   {
     "source": "/blog/bucheon-inheritance-lawyer",
     "destination": "/renewal/pages/blog/bucheon-inheritance-lawyer/index.html"
+  },
+  {
+    "source": "/centers/news",
+    "destination": "/renewal/pages/centers/news/index.html"
+  },
+  {
+    "source": "/centers/columns",
+    "destination": "/renewal/pages/centers/columns/index.html"
   }
 ]
