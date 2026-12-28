@@ -15,7 +15,7 @@ const localCategories = {
   'real-estate-lawyer': civil + ' · 부동산·임대차·명도',
   'debt-collection-lawyer': '채권추심', 'assault-lawyer': criminal + ' · 폭행·상해',
   'drug-lawyer': criminal + ' · 마약', 'embezzlement-lawyer': criminal + ' · 사기·횡령·배임',
-  'defamation-lawyer': criminal + ' · 명예훼손·모욕',
+  'defamation-lawyer': victim,
   'voice-phishing-lawyer': '보이스피싱', 'labor-lawyer': civil + ' · 노동·임금 분쟁',
   'traffic-accident-lawyer': criminal + ' · 교통사고·교통범죄',
   'digital-sex-crime-lawyer': victim + ' · 성범죄 피해자 전담센터',
