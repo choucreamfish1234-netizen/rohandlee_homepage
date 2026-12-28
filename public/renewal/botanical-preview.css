@@ -254,3 +254,11 @@ body.botanical-preview header.bp-header{background:#faf7f0f7!important;color:#24
 .bp-interview-top .bp-women-team strong{display:block;font-size:clamp(18px,2vw,25px);line-height:1.48;letter-spacing:-.045em;color:#254b35;word-break:keep-all}
 .bp-interview-top .bp-women-team p{font-size:15px;line-height:1.65;margin:8px 0 0}
 @media(max-width:600px){.botanical-preview .bp-interview-top{padding:24px 20px 28px}.bp-interview-top .bp-press figure{padding-top:12px}.bp-interview-top .bp-press figure img{max-height:210px}.bp-interview-top .bp-feature-copy{padding:22px 20px 24px}.bp-interview-top .bp-feature-copy h2{font-size:30px;margin-bottom:14px}.bp-interview-top .bp-women-team{padding:13px 14px;border-radius:16px;margin-bottom:14px}.bp-interview-top .bp-women-team strong{font-size:18px}.bp-interview-top .bp-women-team p{font-size:14px}}
+
+/* Compact, high-contrast promise above attorney profiles. */
+.botanical-preview .bp-counsel-promise{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:24px;padding:clamp(22px,3.2vw,44px);margin:0 0 24px;border-radius:24px;background:#244b39;color:#fffdf7;box-shadow:0 8px 20px #244b3917;word-break:keep-all}
+.botanical-preview .bp-counsel-promise .bp-counsel-lead{margin:0 0 6px;color:#dce9d7;font-size:clamp(15px,1.5vw,19px);font-weight:650;line-height:1.5}
+.botanical-preview .bp-counsel-promise h3{margin:0;color:#fffdf7;font-size:clamp(27px,3.4vw,45px);line-height:1.25;letter-spacing:-.055em;font-weight:750}
+.botanical-preview .bp-counsel-promise .bp-counsel-detail{margin:0;color:#eef4e9;font-size:clamp(16px,1.55vw,20px);line-height:1.7;border-left:1px solid #ffffff40;padding-left:24px}
+.botanical-preview .bp-counsel-promise .bp-counsel-detail strong{color:#fffdf7;font-weight:700}
+@media(max-width:600px){.botanical-preview .bp-counsel-promise{grid-template-columns:1fr;gap:14px;padding:22px 19px;border-radius:20px;margin-bottom:20px}.botanical-preview .bp-counsel-promise h3{font-size:clamp(24px,6.4vw,30px)}.botanical-preview .bp-counsel-promise .bp-counsel-detail{padding-left:0;border-left:0;border-top:1px solid #ffffff40;padding-top:12px;font-size:15px;line-height:1.65}}
