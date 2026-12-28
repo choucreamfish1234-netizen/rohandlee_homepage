@@ -22,3 +22,65 @@
 @media(max-width:1000px){.botanical-preview .bp-header{backdrop-filter:none;background:#f7f4ec}.botanical-preview .bp-header .bp-overlay{width:100vw;height:100dvh}.botanical-preview .bp-header .bp-nav{margin:0;opacity:1}.botanical-preview .bp-header .bp-nav.open{display:flex;opacity:1}}
 .botanical-preview .bp-header .brand img{filter:brightness(0) saturate(100%) invert(20%) sepia(15%) saturate(1095%) hue-rotate(100deg) brightness(91%) contrast(89%)}
 .botanical-preview section[id]{scroll-margin-top:90px}
+
+
+/* Softer botanical revision: real Ro&Lee office photographs, no baked-in copy. */
+body.botanical-preview{--bp-paper:#faf7f0;--bp-ink:#244b39;--bp-deep:#254735;--bp-sage:#e4ebdc;--bp-soft:#f0f2e8;--bp-line:#d8dfd1;--bp-moss:#6a8268;color:var(--bp-ink);background:var(--bp-paper)}
+body.botanical-preview header.bp-header .brand img{filter:brightness(0) saturate(100%) invert(22%) sepia(21%) saturate(1026%) hue-rotate(93deg) brightness(93%) contrast(90%)!important;opacity:1!important}
+body.botanical-preview header.bp-header{background:#faf7f0f7!important;color:#244b39!important;border-bottom:1px solid #dce4d7;height:76px}
+.botanical-preview .bp-header .bp-nav-cta,.botanical-preview .bp-cta{background:#355c44;border:1px solid #355c44;border-radius:999px;padding:15px 24px;box-shadow:0 5px 12px #284c3010}
+.botanical-preview .bp-header .bp-nav-cta:hover,.botanical-preview .bp-cta:hover{background:#254735;color:#fff}
+.botanical-preview .bp-header .bp-menu-button{font-size:15px;border:1px solid #a9bcaa;background:#f7f8f0;border-radius:999px;padding:10px 16px;gap:10px}
+.botanical-preview .bp-header .bp-nav .bp-submenu{border-radius:23px;background:#fdfbf5;border-color:#d9e1d1}
+.bp-hero{background:linear-gradient(100deg,#faf7f0f2 3%,#f5f5eadd 48%,#dce7d6b8 100%),url('/renewal/assets/office/lounge.webp') center/cover no-repeat;min-height:clamp(540px,48vw,690px)}
+.bp-hero:before{background:linear-gradient(90deg,#faf7f02a,transparent 75%)}
+.bp-hero figure:before{inset:8% -3% 0;border-radius:48% 48% 25% 25%;background:#dbe6d17a;border:1px solid #d4dfce}
+.bp-hero figure img{border-radius:40px 40px 0 0}
+.bp-hero h1{font-size:clamp(42px,4.7vw,74px);line-height:1.21;font-weight:620;letter-spacing:-.065em}
+.bp-hero-lead{font-size:clamp(20px,2vw,29px);line-height:1.48;font-weight:550;color:#365d45}
+.bp-hero-copy>p:not(.bp-hero-kicker):not(.bp-hero-lead){font-weight:400;max-width:580px;line-height:1.85}
+.bp-hero figcaption{background:#fcfaf1f2;border:1px solid #d1dbc9;border-radius:22px;padding:14px 21px}
+.botanical-preview .cinema-stage .stage-paper{background:linear-gradient(98deg,#faf7f0f0 0%,#f4f5e7bd 55%,#e3e9d68f 100%),url('/renewal/assets/office/botanical.webp') center/cover no-repeat}
+.botanical-preview .cinema-stage .stage-dark{background:linear-gradient(90deg,#163326f2,#193d2dd6),url('/renewal/assets/office/lounge.webp') center/cover no-repeat}
+.botanical-preview .bp-shortcuts{background:#edf0e5;padding-top:18px;padding-bottom:18px;gap:12px}.botanical-preview .bp-shortcuts a{border-radius:25px;border-color:#d3ddcf;background:#fdfbf5;min-height:58px;box-shadow:0 3px 9px #335b3910}.botanical-preview .bp-shortcuts a:nth-child(2){background:#f4f0e8}.botanical-preview .bp-shortcuts a:nth-child(3){background:#f3eee9}.botanical-preview .bp-shortcuts a:nth-child(4){background:#e4ebdd}
+.bp-welcome{padding:clamp(38px,6vw,88px) clamp(22px,8vw,130px);background:var(--bp-paper)}
+.bp-welcome-inner{max-width:1440px;min-height:clamp(280px,28vw,420px);margin:0 auto;padding:clamp(30px,6vw,85px);border:1px solid #d4ddcf;border-radius:36px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background:linear-gradient(90deg,#f8f5ebfa 2%,#f8f5ebed 45%,#f8f5eb50 100%),url('/renewal/assets/office/botanical.webp') center right/cover no-repeat;overflow:hidden;box-shadow:0 10px 30px #274a3210}
+.bp-welcome-inner h2{font-size:clamp(31px,4.1vw,55px);font-weight:600;letter-spacing:-.065em;line-height:1.26;margin:0 0 17px!important;color:#244b39}
+.bp-welcome-inner p{font-size:clamp(16px,1.4vw,20px);line-height:1.85;max-width:570px;margin:0 0 24px;color:#4b6654;word-break:keep-all}
+.bp-welcome-actions{display:flex;gap:11px;flex-wrap:wrap;align-items:center}
+.bp-gentle{border:1px solid #b4c5ad;padding:14px 20px;border-radius:999px;background:#fbf9f2;line-height:1.4;font-weight:600;color:#355c44}
+.botanical-preview .bp-section,.botanical-preview .victim-case-section{padding-top:clamp(48px,6vw,90px);padding-bottom:clamp(48px,6vw,90px)}
+.botanical-preview .bp-heading h2{font-weight:600;font-size:clamp(29px,3.6vw,51px);letter-spacing:-.055em;line-height:1.25}
+.botanical-preview .bp-heading p{font-size:17px;color:#4b6654}
+.botanical-preview .bp-type-group,.botanical-preview .bp-guide-card{border-radius:29px;border-color:#d7e0d3;box-shadow:0 5px 15px #2e4c3309;background:#fdfbf5;padding:26px}
+.botanical-preview .bp-type-group:nth-child(2),.botanical-preview .bp-guide-card:nth-child(3n+2){background:#f7f0e8;border-color:#e7dbcb}
+.botanical-preview .bp-type-group:nth-child(3),.botanical-preview .bp-guide-card:nth-child(3n+3){background:#eaf0e3;border-color:#d8e2d2}
+.botanical-preview .bp-type-group h3{font-size:22px;margin:0 0 16px;font-weight:600}
+.botanical-preview .bp-type-group a{font-size:16px;border-color:#70856a2c;padding:13px 0}
+.botanical-preview .bp-guide-card{min-height:155px;transition:transform .25s,box-shadow .25s}.botanical-preview .bp-guide-card:hover{transform:translateY(-3px);box-shadow:0 10px 25px #355c4417}
+.botanical-preview .victim-directory{background:linear-gradient(90deg,#faf7f0f7 0%,#faf7f0ec 55%,#faf7f0d9 100%),url('/renewal/assets/office/botanical.webp') center/cover!important}
+.botanical-preview .victim-directory .bp-office-centers .hub-center{display:flex;position:relative;flex-direction:column;min-height:300px;isolation:isolate;overflow:hidden;padding:30px;border-radius:30px;gap:18px;background:#e8eedf;border:1px solid #d1ddcb;box-shadow:0 10px 26px #35543b10}
+.botanical-preview .victim-directory .bp-office-centers .hub-center:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,#f8f9eff5 5%,#e5eddfc9 70%,#d9e6d880 100%),url('/renewal/assets/office/botanical.webp') center/cover no-repeat}
+.botanical-preview .victim-directory .bp-office-centers .hub-center:nth-child(2):before{background:linear-gradient(120deg,#fbf5eaf5 5%,#f2e9dcca 70%,#e5d9c880 100%),url('/renewal/assets/office/lounge.webp') center/cover no-repeat}
+.botanical-preview .victim-directory .bp-office-centers .hub-center:nth-child(3):before{background:linear-gradient(120deg,#f7f4eaf5 5%,#e5ecdfd9 70%,#d6e1ce80 100%),url('/renewal/assets/office/consultation-original.webp') center/cover no-repeat}
+.botanical-preview .victim-directory .bp-office-centers .hub-center>div{padding:0}.botanical-preview .victim-directory .bp-office-centers .hub-center h3{font-size:clamp(27px,2.45vw,40px);line-height:1.27;margin:0 0 14px}.botanical-preview .victim-directory .bp-office-centers .hub-center p{font-size:16px;color:#405f4b;line-height:1.8}
+.botanical-preview .victim-directory .bp-office-centers .hub-center-link{margin:0;padding-top:16px;border-color:#8fa58c66;font-size:15px}.botanical-preview .victim-directory .victim-procedure-box{border-radius:28px;background:#365c45}
+.botanical-preview .victim-case-section{background:#f3f4eb}
+.botanical-preview .victim-case-section .victim-case-tile{border-radius:26px;background:#fffdf7;border:1px solid #d6dfd1;min-height:220px;padding:25px;box-shadow:0 5px 18px #2d4b3308}
+.botanical-preview .victim-case-section .victim-tile-category{width:fit-content;border-radius:99px;padding:5px 11px;background:#e5eddf;color:#365c44;font-size:13px;font-weight:600}
+.botanical-preview .victim-case-section .victim-tile-result{font-weight:650;color:#2d583f;font-size:clamp(22px,2vw,31px);line-height:1.25}
+.botanical-preview .victim-case-section .victim-case-tile h3{font-size:16px;font-weight:500;line-height:1.65}
+.botanical-preview .victim-case-section .victim-case-tile:hover{background:#fcfcf3;transform:translateY(-2px);border-color:#a3b9a1}
+.botanical-preview .bp-case-controls input,.botanical-preview .bp-case-controls select{border-radius:18px;background:#fdfbf6}
+.botanical-preview .archive-entry,.botanical-preview .archive-controls,.botanical-preview .media-list article{border-radius:25px}
+.botanical-preview .rich-section:not(.issue-section){background:#faf7f0}
+.botanical-preview .rich-section:not(.issue-section) .rich-heading h2,.botanical-preview .media-intro h1{font-weight:600}
+.botanical-preview .rich-section .rich-faq details,.botanical-preview .rich-section .rich-copy article{border-radius:20px}
+.botanical-preview .garden-story{background:#f0f2e7}.botanical-preview .garden-panorama,.botanical-preview .garden-diptych figure{overflow:hidden;border-radius:32px}
+.botanical-preview .contact{position:relative;isolation:isolate;background:linear-gradient(90deg,#203e30ef,#274b38dc),url('/renewal/assets/office/consultation.webp') center/cover!important;color:#fffdf4}
+.botanical-preview .contact h2,.botanical-preview .contact p{color:#fffdf4}.botanical-preview .contact .pill{border-radius:999px}
+.botanical-preview .intro .case-selector button{background:#fdfbf5;border-radius:18px;border:1px solid #d5dfd0;padding:17px 20px;color:#244b39;font-size:16px}
+.botanical-preview .intro .case-selector{gap:12px}
+@media(max-width:1000px){body.botanical-preview header.bp-header{height:69px}.botanical-preview .bp-header .bp-nav{border-radius:27px 0 0 27px;padding:23px 25px}.botanical-preview .bp-header .bp-nav .bp-submenu{background:#e9efe3;border-radius:0 0 20px 20px}.botanical-preview .bp-header .bp-nav .bp-menu-close{font-size:18px;color:#355c44}.botanical-preview .victim-directory .bp-office-centers .hub-center{min-height:0;padding:28px}}
+@media(max-width:600px){.bp-hero{background:linear-gradient(180deg,#faf7f0ed 0%,#f5f5e9e0 45%,#dce7d68a 100%),url('/renewal/assets/office/lounge.webp') 55% center/cover no-repeat}.bp-hero h1{font-size:clamp(35px,8.6vw,45px);line-height:1.2}.bp-hero-copy{padding:39px 0 21px}.bp-hero-lead{font-size:20px;line-height:1.55}.bp-hero figure img,.bp-hero figure.bp-duo img{height:340px}.bp-hero figcaption{border-radius:18px;padding:10px 15px}.bp-welcome{padding:32px 20px}.bp-welcome-inner{padding:28px 23px 31px;min-height:320px;border-radius:29px;background:linear-gradient(145deg,#faf7effa 2%,#f8f5ebef 48%,#f8f5eb8c 100%),url('/renewal/assets/office/botanical.webp') 64% center/cover no-repeat}.bp-welcome-inner h2{font-size:30px}.bp-welcome-inner p{font-size:16px;line-height:1.75}.bp-welcome-actions a{font-size:14px}.botanical-preview .bp-shortcuts a{border-radius:20px;padding:14px 13px;min-height:52px;font-size:14px}.botanical-preview .bp-type-group,.botanical-preview .bp-guide-card{border-radius:24px;padding:22px}.botanical-preview .victim-directory .bp-office-centers .hub-center{border-radius:25px;padding:23px;gap:20px}.botanical-preview .victim-directory .bp-office-centers .hub-center h3{font-size:30px}.botanical-preview .victim-directory .bp-office-centers .hub-center p{font-size:16px}.botanical-preview .victim-case-section .victim-case-tiles{gap:10px}.botanical-preview .victim-case-section .victim-case-tile{border-radius:21px;padding:15px;min-height:208px}.botanical-preview .victim-case-section .victim-tile-category{font-size:11px;padding:5px 9px;line-height:1.4}.botanical-preview .victim-case-section .victim-tile-result{font-size:21px}.botanical-preview .victim-case-section .victim-case-tile h3{font-size:15px;line-height:1.55}.botanical-preview .victim-case-section .victim-tile-link{font-size:12px}.botanical-preview .bp-heading p{font-size:16px}.botanical-preview .garden-panorama,.botanical-preview .garden-diptych figure{border-radius:24px}}
+@media(max-width:380px){.botanical-preview .victim-case-section .victim-case-tiles{grid-template-columns:1fr}}
