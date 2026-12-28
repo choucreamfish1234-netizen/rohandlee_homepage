@@ -1,6 +1,7 @@
 import type { SuccessCase } from '@/lib/cases'
 import raw from '@/data/original-case-metadata.json'
 import summaries from '@/data/published-case-summaries.json'
+import legacyCases from '@/data/legacy-case-routes.json'
 
 // Public media references supplied and identified as this matter by the firm.
 export const SELF_DEFENSE_CASE_SLUG = '쌍방폭행-사건-정당방위-인정-불송치-성공사례'
@@ -31,12 +32,7 @@ export function caseMediaSources(slug: string): readonly { name: string; url: st
 export const selfDefenseCaseHref = '/cases/' + encodeURIComponent(SELF_DEFENSE_CASE_SLUG)
 
 export const originalMetadata = raw as unknown as Record<string, Partial<SuccessCase>>
-export const caseAliases: Record<string,string> = {
-  "voicephishing-7cases-dismissed": "voicephishing-not-guilty",
-  "self-defense-dismissed": "쌍방폭행-사건-정당방위-인정-불송치-성공사례",
-  "sexual-crime-settlement-revoked": "가해자에게-합의서를-써준-상황-합의서-철회하고-처벌된-사",
-  "school-violence-counter-report": "school-violence-cross-report-response"
-}
+export const caseAliases: Record<string,string> = legacyCases.aliases
 export function canonicalCaseSlug(slug: string): string { return caseAliases[slug] || slug }
 export function originalCaseDefaults(c: Pick<SuccessCase,'slug'|'center_categories'>): Partial<SuccessCase> {
   // Current route paths in stored categories indicate an administrator has saved the new taxonomy.

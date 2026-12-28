@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 const renewalRoutes = JSON.parse(readFileSync(new URL('./src/data/renewal-routes.json', import.meta.url), 'utf8'))
+const legacyCases = JSON.parse(readFileSync(new URL('./src/data/legacy-case-routes.json', import.meta.url), 'utf8'))
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -32,6 +33,9 @@ const nextConfig = {
   async redirects() {
     return [
       ...renewalRoutes.map(({ source, destination }) => ({ source: destination, destination: source, permanent: true })),
+      // Keep the originally published case URLs; restore the full database-backed pages.
+      ...legacyCases.staticRoutes.map(route => ({ ...route, permanent: true })),
+      ...Object.entries(legacyCases.aliases).map(([alias, slug]) => ({ source: '/cases/' + alias, destination: '/cases/' + encodeURIComponent(slug), permanent: true })),
       {
         source: '/centers/property-crime',
         destination: '/centers/financial-fraud',

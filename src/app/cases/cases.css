@@ -81,3 +81,13 @@
 
 /* Continue the case collection without a second archive title or color break. */
 .case-experience .records-archive{background:#f6f5f0;border-top:0;padding-top:0}
+
+/* Restore the original rich articles without reintroducing mobile text collisions. */
+.case-experience .record-legacy article{min-width:0;width:100%;max-width:48rem;overflow-wrap:anywhere}
+.case-experience .record-legacy h1,.case-experience .record-legacy h2,.case-experience .record-legacy h3{word-break:keep-all;overflow-wrap:anywhere;line-height:1.45}
+.case-experience .record-legacy .case-content img{display:block;width:100%;max-width:100%;height:auto;object-fit:contain}
+.case-experience .record-legacy .case-content .flex>h2,.case-experience .record-legacy .case-content li>span:last-child{min-width:0;overflow-wrap:anywhere}
+.case-experience .record-legacy .case-content .flex>div:first-child{flex-shrink:0}
+.case-experience .archive-copy h3{font-size:clamp(19px,2vw,24px);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.case-experience .archive-copy>div:first-child>span{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+@media(max-width:640px){.case-experience .record-legacy h1{font-size:clamp(27px,7.5vw,32px);line-height:1.4}.case-experience .case-content h2{font-size:22px}.case-experience .case-content h3{font-size:19px}}

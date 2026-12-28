@@ -156,7 +156,7 @@ export default function CaseDetailContent({ caseData }: { caseData: SuccessCase 
                       alt={alt || ''}
                       width={800}
                       height={450}
-                      className="w-full rounded-lg shadow-md"
+                      className="w-full h-auto rounded-lg shadow-md"
                       unoptimized
                     />
                     {alt && <span className="block text-center text-xs text-gray-400 mt-2">{alt}</span>}

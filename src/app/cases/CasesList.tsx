@@ -373,7 +373,7 @@ export default function CasesList({initialCases = [], initialCenter = ALL_CASES}
                   {canEdit ? (
                     cardContent
                   ) : (
-                    <Link href={`/cases/${c.slug || c.id}`} className="block h-full">
+                    <Link href={`/cases/${encodeURIComponent(c.slug || String(c.id))}`} className="block h-full">
                       {cardContent}
                     </Link>
                   )}

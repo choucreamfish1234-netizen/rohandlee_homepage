@@ -1,0 +1,84 @@
+{
+  "aliases": {
+    "cctv-privacy-violation": "산재-사고-cctv-영상을-안전교육-자료로-돌려본-상사-개인정보보호법-위반-구약식-처분-변호사",
+    "commercial-lease-eviction": "동종영업금지-같은-건물에-들어온-동종-학원-결국-스스로-퇴거했습니다",
+    "female-sexual-violence": "female-same-sex-sexual-violence-stalking-referral",
+    "game-fraud-arrest": "게임-아이템-사기-2750만-원-가해자-구속시킨-성공사례",
+    "school-violence-cross-report": "school-violence-cross-report-response",
+    "self-defense-dismissed": "쌍방폭행-사건-정당방위-인정-불송치-성공사례",
+    "settlement-revoked": "가해자에게-합의서를-써준-상황-합의서-철회하고-처벌된-사",
+    "sexual-assault-mediation": "특수강제추행특수상해-피해자-사건-형사조정-합의금-1000만원과-검찰-송치를-함께-받아낸-변호사",
+    "stalking-injunction": "접근금지-가처분-신청서를-넣자-스토킹이-멈췄습니다",
+    "unpaid-severance": "건설회사-퇴직금-미지급-소송-근로자-5명-퇴직금-70085684원-전액-인용-판결",
+    "voicephishing-job-scam": "보이스피싱-아르바이트에-속아-피의자가-된-의뢰인-혐의없음-불기소-결정-변호사-추천",
+    "voicephishing-7cases-dismissed": "voicephishing-not-guilty",
+    "sexual-crime-settlement-revoked": "가해자에게-합의서를-써준-상황-합의서-철회하고-처벌된-사",
+    "school-violence-counter-report": "school-violence-cross-report-response"
+  },
+  "staticRoutes": [
+    {
+      "source": "/renewal/pages/cases/index.html",
+      "destination": "/cases"
+    },
+    {
+      "source": "/renewal/pages/cases/cctv-privacy-violation/index.html",
+      "destination": "/cases/%EC%82%B0%EC%9E%AC-%EC%82%AC%EA%B3%A0-cctv-%EC%98%81%EC%83%81%EC%9D%84-%EC%95%88%EC%A0%84%EA%B5%90%EC%9C%A1-%EC%9E%90%EB%A3%8C%EB%A1%9C-%EB%8F%8C%EB%A0%A4%EB%B3%B8-%EC%83%81%EC%82%AC-%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EB%B3%B4%ED%98%B8%EB%B2%95-%EC%9C%84%EB%B0%98-%EA%B5%AC%EC%95%BD%EC%8B%9D-%EC%B2%98%EB%B6%84-%EB%B3%80%ED%98%B8%EC%82%AC"
+    },
+    {
+      "source": "/renewal/pages/cases/commercial-lease-eviction/index.html",
+      "destination": "/cases/%EB%8F%99%EC%A2%85%EC%98%81%EC%97%85%EA%B8%88%EC%A7%80-%EA%B0%99%EC%9D%80-%EA%B1%B4%EB%AC%BC%EC%97%90-%EB%93%A4%EC%96%B4%EC%98%A8-%EB%8F%99%EC%A2%85-%ED%95%99%EC%9B%90-%EA%B2%B0%EA%B5%AD-%EC%8A%A4%EC%8A%A4%EB%A1%9C-%ED%87%B4%EA%B1%B0%ED%96%88%EC%8A%B5%EB%8B%88%EB%8B%A4"
+    },
+    {
+      "source": "/renewal/pages/cases/female-sexual-violence/index.html",
+      "destination": "/cases/female-same-sex-sexual-violence-stalking-referral"
+    },
+    {
+      "source": "/renewal/pages/cases/game-fraud-arrest/index.html",
+      "destination": "/cases/%EA%B2%8C%EC%9E%84-%EC%95%84%EC%9D%B4%ED%85%9C-%EC%82%AC%EA%B8%B0-2750%EB%A7%8C-%EC%9B%90-%EA%B0%80%ED%95%B4%EC%9E%90-%EA%B5%AC%EC%86%8D%EC%8B%9C%ED%82%A8-%EC%84%B1%EA%B3%B5%EC%82%AC%EB%A1%80"
+    },
+    {
+      "source": "/renewal/pages/cases/jeonse-full-recovery/index.html",
+      "destination": "/cases/jeonse-full-recovery"
+    },
+    {
+      "source": "/renewal/pages/cases/school-violence-cross-report/index.html",
+      "destination": "/cases/school-violence-cross-report-response"
+    },
+    {
+      "source": "/renewal/pages/cases/self-defense-dismissed/index.html",
+      "destination": "/cases/%EC%8C%8D%EB%B0%A9%ED%8F%AD%ED%96%89-%EC%82%AC%EA%B1%B4-%EC%A0%95%EB%8B%B9%EB%B0%A9%EC%9C%84-%EC%9D%B8%EC%A0%95-%EB%B6%88%EC%86%A1%EC%B9%98-%EC%84%B1%EA%B3%B5%EC%82%AC%EB%A1%80"
+    },
+    {
+      "source": "/renewal/pages/cases/settlement-revoked/index.html",
+      "destination": "/cases/%EA%B0%80%ED%95%B4%EC%9E%90%EC%97%90%EA%B2%8C-%ED%95%A9%EC%9D%98%EC%84%9C%EB%A5%BC-%EC%8D%A8%EC%A4%80-%EC%83%81%ED%99%A9-%ED%95%A9%EC%9D%98%EC%84%9C-%EC%B2%A0%ED%9A%8C%ED%95%98%EA%B3%A0-%EC%B2%98%EB%B2%8C%EB%90%9C-%EC%82%AC"
+    },
+    {
+      "source": "/renewal/pages/cases/sexual-assault-mediation/index.html",
+      "destination": "/cases/%ED%8A%B9%EC%88%98%EA%B0%95%EC%A0%9C%EC%B6%94%ED%96%89%ED%8A%B9%EC%88%98%EC%83%81%ED%95%B4-%ED%94%BC%ED%95%B4%EC%9E%90-%EC%82%AC%EA%B1%B4-%ED%98%95%EC%82%AC%EC%A1%B0%EC%A0%95-%ED%95%A9%EC%9D%98%EA%B8%88-1000%EB%A7%8C%EC%9B%90%EA%B3%BC-%EA%B2%80%EC%B0%B0-%EC%86%A1%EC%B9%98%EB%A5%BC-%ED%95%A8%EA%BB%98-%EB%B0%9B%EC%95%84%EB%82%B8-%EB%B3%80%ED%98%B8%EC%82%AC"
+    },
+    {
+      "source": "/renewal/pages/cases/sexual-crime-8years/index.html",
+      "destination": "/cases/sexual-crime-8years"
+    },
+    {
+      "source": "/renewal/pages/cases/stalking-imprisonment/index.html",
+      "destination": "/cases/stalking-imprisonment"
+    },
+    {
+      "source": "/renewal/pages/cases/stalking-injunction/index.html",
+      "destination": "/cases/%EC%A0%91%EA%B7%BC%EA%B8%88%EC%A7%80-%EA%B0%80%EC%B2%98%EB%B6%84-%EC%8B%A0%EC%B2%AD%EC%84%9C%EB%A5%BC-%EB%84%A3%EC%9E%90-%EC%8A%A4%ED%86%A0%ED%82%B9%EC%9D%B4-%EB%A9%88%EC%B7%84%EC%8A%B5%EB%8B%88%EB%8B%A4"
+    },
+    {
+      "source": "/renewal/pages/cases/unpaid-severance/index.html",
+      "destination": "/cases/%EA%B1%B4%EC%84%A4%ED%9A%8C%EC%82%AC-%ED%87%B4%EC%A7%81%EA%B8%88-%EB%AF%B8%EC%A7%80%EA%B8%89-%EC%86%8C%EC%86%A1-%EA%B7%BC%EB%A1%9C%EC%9E%90-5%EB%AA%85-%ED%87%B4%EC%A7%81%EA%B8%88-70085684%EC%9B%90-%EC%A0%84%EC%95%A1-%EC%9D%B8%EC%9A%A9-%ED%8C%90%EA%B2%B0"
+    },
+    {
+      "source": "/renewal/pages/cases/voicephishing-job-scam/index.html",
+      "destination": "/cases/%EB%B3%B4%EC%9D%B4%EC%8A%A4%ED%94%BC%EC%8B%B1-%EC%95%84%EB%A5%B4%EB%B0%94%EC%9D%B4%ED%8A%B8%EC%97%90-%EC%86%8D%EC%95%84-%ED%94%BC%EC%9D%98%EC%9E%90%EA%B0%80-%EB%90%9C-%EC%9D%98%EB%A2%B0%EC%9D%B8-%ED%98%90%EC%9D%98%EC%97%86%EC%9D%8C-%EB%B6%88%EA%B8%B0%EC%86%8C-%EA%B2%B0%EC%A0%95-%EB%B3%80%ED%98%B8%EC%82%AC-%EC%B6%94%EC%B2%9C"
+    },
+    {
+      "source": "/renewal/pages/cases/voicephishing-not-guilty/index.html",
+      "destination": "/cases/voicephishing-not-guilty"
+    }
+  ]
+}
