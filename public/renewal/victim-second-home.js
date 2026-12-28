@@ -32,4 +32,4 @@ const story=document.querySelector('.story'),title=document.querySelector('#step
 })();
 
 // Keep the original legal articles discoverable from renewal pages.
-(()=>{document.querySelectorAll('a[href="/blog"]').forEach(a=>a.textContent='법률상식');const nav=document.querySelector('header nav');if(nav&&!nav.querySelector('a[href="/blog"]')){const a=document.createElement('a');a.href='/blog';a.textContent='법률상식';nav.insertBefore(a,nav.querySelector('.nav-cta'));}})();
+(()=>{document.querySelectorAll('a[href="/blog"]').forEach(a=>a.textContent='법률상식');const nav=document.querySelector('header nav');if(nav&&!nav.querySelector('a[href="/blog"],a[href="/centers/columns"]')){const a=document.createElement('a');a.href='/blog';a.textContent='법률상식';nav.insertBefore(a,nav.querySelector('.nav-cta'));}})();
