@@ -20,10 +20,10 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
     ogTitle: '법률상식',
     ogDescription: '성범죄·재산범죄·학교폭력·부동산·손해배상 등 피해자를 위한 법률 정보.',
   })
-  if (view.page === 1 && view.category === '전체') return base
-  const listing = await getBlogListing(view.page, view.category)
+  if (view.page === 1 && view.category === '전체' && !view.search && !view.series) return base
+  const listing = await getBlogListing(view.page, view.category, view.search, view.series)
   // Do not turn a transient database failure into an instruction to deindex a valid URL.
-  const index = view.known && (!!listing.error || listing.posts.length > 0)
+  const index = !view.search && view.known && (!!listing.error || listing.posts.length > 0)
   const examples = listing.posts.slice(0, 2).map(p => p.title).filter(Boolean).join(' · ')
   const description = view.known && examples ? `법률사무소 로앤이 ${view.heading}. ${examples} 등 법률정보를 확인하세요.`.slice(0, 160) : view.description
   const canonical = SITE_URL + (view.known ? view.href : '/blog')
@@ -42,6 +42,9 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
 export const dynamic = 'force-dynamic'
 
 const POSTS_PER_PAGE = 12
+const localCollection = process.env.ROHANDLEE_RENEWAL_DISABLED === '1' ? [] : (staticIndex as BlogPost[]).filter(post => post.slug.startsWith('bucheon-'))
+const localSlugs = new Set(localCollection.map(post => post.slug))
+const normalizeSearch = (text: string) => text.toLowerCase().replace(/\s+/g, '')
 
 // Load lightweight published metadata, not full article bodies. Filtering after
 // merging ensures that static, curated and DB articles share one pager and count.
@@ -69,7 +72,7 @@ const getPublishedDatabasePosts = cache(async () => {
   return { posts, error }
 })
 
-const getBlogListing = cache(async (page: number, category: string) => {
+const getBlogListing = cache(async (page: number, category: string, search = '', series = '') => {
   const { posts: database, error } = await getPublishedDatabasePosts()
   const keys = expandedPublicBlogCategories(category)
   const matches = (post: BlogPost) => category === '가상자산·코인'
@@ -95,14 +98,21 @@ const getBlogListing = cache(async (page: number, category: string) => {
     if (!bySlug.has(post.slug)) bySlug.set(post.slug, post)
   }
   const dateOf = (post: BlogPost) => Date.parse(post.published_at || post.created_at || '') || 0
-  const merged = Array.from(bySlug.values()).sort((a, b) => dateOf(b) - dateOf(a) || b.id - a.id)
-  const from = (page - 1) * POSTS_PER_PAGE
-  return { posts: merged.slice(from, from + POSTS_PER_PAGE), totalCount: merged.length, error }
+  const term = normalizeSearch(search)
+  const merged = Array.from(bySlug.values())
+    .filter(post => !series || localSlugs.has(post.slug))
+    .filter(post => !term ||
+      (term === '부천변호사' && localSlugs.has(post.slug)) ||
+      normalizeSearch([post.title, post.excerpt, post.category, ...(post.tags || [])].filter(Boolean).join(' ')).includes(term))
+    .sort((a, b) => dateOf(b) - dateOf(a) || b.id - a.id)
+  const pageSize = series ? 24 : POSTS_PER_PAGE
+  const from = (page - 1) * pageSize
+  return { posts: merged.slice(from, from + pageSize), totalCount: merged.length, pageSize, error }
 })
 
 export default async function Page({ searchParams }: { searchParams: Promise<BlogListParams> }) {
-  const { page, category, heading } = getBlogListView(await searchParams)
-  const { posts, totalCount } = await getBlogListing(page, category)
+  const { page, category, heading, search, series } = getBlogListView(await searchParams)
+  const { posts, totalCount, pageSize } = await getBlogListing(page, category, search, series)
   const { data: featured } = await supabaseAdmin
     .from('blog_posts')
     .select('id, title, slug, excerpt, category, thumbnail_url, view_count, published_at, created_at')
@@ -111,7 +121,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Blo
     .order('view_count', { ascending: false })
     .limit(3)
 
-  const totalPages = Math.ceil(totalCount / POSTS_PER_PAGE)
+  const totalPages = Math.ceil(totalCount / pageSize)
 
   return (
     <BlogListClient
@@ -122,6 +132,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<Blo
       totalCount={totalCount}
       currentCategory={category}
       heading={heading}
+      currentSearch={search}
+      currentSeries={series}
+      localCollection={localCollection}
     />
   )
 }
