@@ -285,3 +285,8 @@ body.botanical-preview header.bp-header{background:#faf7f0f7!important;color:#24
  .bp-news-toolbar{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.bp-news-toolbar label:first-child{grid-column:1/-1}.bp-news-toolbar label>span{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:12px}.bp-news-home .bp-news-grid{grid-template-columns:1fr}.bp-news-home .bp-news-card-link{padding:14px;gap:7px}.bp-news-home .bp-news-card h3{font-size:16px}.bp-news-home .bp-news-card p{font-size:14px;line-height:1.5}
  .botanical-preview .bp-guide-card{min-height:0;padding:13px;gap:5px}.botanical-preview .bp-guide-card strong{font-size:16px}.botanical-preview .bp-guide-card p{font-size:13px;line-height:1.5}.botanical-preview .bp-guide-card span{font-size:12px}.botanical-preview .bp-guide-grid{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Existing Kakao inquiry shortcut, rendered without JavaScript dependency. */
+.botanical-preview .renewal-kakao{position:fixed;z-index:45;right:max(18px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fee500;color:#191919;box-shadow:0 4px 20px #0b181426;text-decoration:none}
+.botanical-preview .renewal-kakao-label{position:absolute;right:66px;white-space:nowrap;background:#f6f5f0;color:#243b2d;padding:7px 12px;border:1px solid #d4dccd;border-radius:20px;font-size:13px}
+@media(max-width:800px){.botanical-preview .renewal-kakao{width:50px;height:50px;right:max(14px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom))}.botanical-preview .renewal-kakao-label{right:59px;font-size:12px}}
