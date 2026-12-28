@@ -1,11 +1,923 @@
 [
   {
+    "source": "/",
+    "destination": "/renewal/pages/home/index.html"
+  },
+  {
     "source": "/administrative",
     "destination": "/renewal/pages/administrative/index.html"
   },
   {
+    "source": "/blog",
+    "destination": "/renewal/pages/blog/index.html"
+  },
+  {
+    "source": "/blog/b2b-receivables-collection",
+    "destination": "/renewal/pages/blog/b2b-receivables-collection/index.html"
+  },
+  {
+    "source": "/blog/certified-letter-debt-demand",
+    "destination": "/renewal/pages/blog/certified-letter-debt-demand/index.html"
+  },
+  {
+    "source": "/blog/child-support-enforcement",
+    "destination": "/renewal/pages/blog/child-support-enforcement/index.html"
+  },
+  {
+    "source": "/blog/court-property-inquiry",
+    "destination": "/renewal/pages/blog/court-property-inquiry/index.html"
+  },
+  {
+    "source": "/blog/crypto-scam-recovery",
+    "destination": "/renewal/pages/blog/crypto-scam-recovery/index.html"
+  },
+  {
+    "source": "/blog/d01-complaint-filed-against-me",
+    "destination": "/renewal/pages/blog/d01-complaint-filed-against-me/index.html"
+  },
+  {
+    "source": "/blog/d01-interrogation-record-review",
+    "destination": "/renewal/pages/blog/d01-interrogation-record-review/index.html"
+  },
+  {
+    "source": "/blog/d01-lawyer-before-police-interview",
+    "destination": "/renewal/pages/blog/d01-lawyer-before-police-interview/index.html"
+  },
+  {
+    "source": "/blog/d01-lawyer-participation-interview",
+    "destination": "/renewal/pages/blog/d01-lawyer-participation-interview/index.html"
+  },
+  {
+    "source": "/blog/d01-police-decision-notice",
+    "destination": "/renewal/pages/blog/d01-police-decision-notice/index.html"
+  },
+  {
+    "source": "/blog/d01-police-summons-first-steps",
+    "destination": "/renewal/pages/blog/d01-police-summons-first-steps/index.html"
+  },
+  {
+    "source": "/blog/d01-recording-police-interview",
+    "destination": "/renewal/pages/blog/d01-recording-police-interview/index.html"
+  },
+  {
+    "source": "/blog/d01-reschedule-police-interview",
+    "destination": "/renewal/pages/blog/d01-reschedule-police-interview/index.html"
+  },
+  {
+    "source": "/blog/d01-right-to-remain-silent",
+    "destination": "/renewal/pages/blog/d01-right-to-remain-silent/index.html"
+  },
+  {
+    "source": "/blog/d01-witness-vs-suspect-interview",
+    "destination": "/renewal/pages/blog/d01-witness-vs-suspect-interview/index.html"
+  },
+  {
+    "source": "/blog/d02-bail-conditions-deposit",
+    "destination": "/renewal/pages/blog/d02-bail-conditions-deposit/index.html"
+  },
+  {
+    "source": "/blog/d02-detainee-visitation",
+    "destination": "/renewal/pages/blog/d02-detainee-visitation/index.html"
+  },
+  {
+    "source": "/blog/d02-detention-hearing-preparation",
+    "destination": "/renewal/pages/blog/d02-detention-hearing-preparation/index.html"
+  },
+  {
+    "source": "/blog/d02-detention-period-calculation",
+    "destination": "/renewal/pages/blog/d02-detention-period-calculation/index.html"
+  },
+  {
+    "source": "/blog/d02-detention-review-petition",
+    "destination": "/renewal/pages/blog/d02-detention-review-petition/index.html"
+  },
+  {
+    "source": "/blog/d02-emergency-arrest-family",
+    "destination": "/renewal/pages/blog/d02-emergency-arrest-family/index.html"
+  },
+  {
+    "source": "/blog/d02-flagrant-arrest-48-hours",
+    "destination": "/renewal/pages/blog/d02-flagrant-arrest-48-hours/index.html"
+  },
+  {
+    "source": "/blog/d02-phone-seizure-forensics",
+    "destination": "/renewal/pages/blog/d02-phone-seizure-forensics/index.html"
+  },
+  {
+    "source": "/blog/d02-search-warrant-response",
+    "destination": "/renewal/pages/blog/d02-search-warrant-response/index.html"
+  },
+  {
+    "source": "/blog/d02-seized-property-return",
+    "destination": "/renewal/pages/blog/d02-seized-property-return/index.html"
+  },
+  {
+    "source": "/blog/d03-false-accusation-complaint-timing",
+    "destination": "/renewal/pages/blog/d03-false-accusation-complaint-timing/index.html"
+  },
+  {
+    "source": "/blog/d03-illegal-filming-first-offense",
+    "destination": "/renewal/pages/blog/d03-illegal-filming-first-offense/index.html"
+  },
+  {
+    "source": "/blog/d03-indecent-assault-police-interview-prep",
+    "destination": "/renewal/pages/blog/d03-indecent-assault-police-interview-prep/index.html"
+  },
+  {
+    "source": "/blog/d03-quasi-rape-intoxication-issues",
+    "destination": "/renewal/pages/blog/d03-quasi-rape-intoxication-issues/index.html"
+  },
+  {
+    "source": "/blog/d03-sex-crime-complaint-first-response",
+    "destination": "/renewal/pages/blog/d03-sex-crime-complaint-first-response/index.html"
+  },
+  {
+    "source": "/blog/d03-sex-crime-criminal-deposit",
+    "destination": "/renewal/pages/blog/d03-sex-crime-criminal-deposit/index.html"
+  },
+  {
+    "source": "/blog/d03-sex-crime-deferred-prosecution",
+    "destination": "/renewal/pages/blog/d03-sex-crime-deferred-prosecution/index.html"
+  },
+  {
+    "source": "/blog/d03-sex-offender-registration-ancillary",
+    "destination": "/renewal/pages/blog/d03-sex-offender-registration-ancillary/index.html"
+  },
+  {
+    "source": "/blog/d03-telecom-obscenity-complaint",
+    "destination": "/renewal/pages/blog/d03-telecom-obscenity-complaint/index.html"
+  },
+  {
+    "source": "/blog/d03-workplace-harassment-report-response",
+    "destination": "/renewal/pages/blog/d03-workplace-harassment-report-response/index.html"
+  },
+  {
+    "source": "/blog/d04-fraud-civil-dispute-opinion-letter",
+    "destination": "/renewal/pages/blog/d04-fraud-civil-dispute-opinion-letter/index.html"
+  },
+  {
+    "source": "/blog/d04-fraud-complaint-first-response",
+    "destination": "/renewal/pages/blog/d04-fraud-complaint-first-response/index.html"
+  },
+  {
+    "source": "/blog/d04-fraud-complaint-withdrawal-vs-non-punishment",
+    "destination": "/renewal/pages/blog/d04-fraud-complaint-withdrawal-vs-non-punishment/index.html"
+  },
+  {
+    "source": "/blog/d04-fraud-intent-repayment-ability",
+    "destination": "/renewal/pages/blog/d04-fraud-intent-repayment-ability/index.html"
+  },
+  {
+    "source": "/blog/d04-fraud-over-500m-aggravated",
+    "destination": "/renewal/pages/blog/d04-fraud-over-500m-aggravated/index.html"
+  },
+  {
+    "source": "/blog/d04-fraud-settlement-non-punishment",
+    "destination": "/renewal/pages/blog/d04-fraud-settlement-non-punishment/index.html"
+  },
+  {
+    "source": "/blog/d04-insurance-fraud-investigation",
+    "destination": "/renewal/pages/blog/d04-insurance-fraud-investigation/index.html"
+  },
+  {
+    "source": "/blog/d04-investment-fraud-operator-recruiter",
+    "destination": "/renewal/pages/blog/d04-investment-fraud-operator-recruiter/index.html"
+  },
+  {
+    "source": "/blog/d04-loan-fraud-complaint",
+    "destination": "/renewal/pages/blog/d04-loan-fraud-complaint/index.html"
+  },
+  {
+    "source": "/blog/d04-used-trade-fraud-complaint",
+    "destination": "/renewal/pages/blog/d04-used-trade-fraud-complaint/index.html"
+  },
+  {
+    "source": "/blog/d05-business-breach-police-investigation",
+    "destination": "/renewal/pages/blog/d05-business-breach-police-investigation/index.html"
+  },
+  {
+    "source": "/blog/d05-ceo-breach-business-judgment",
+    "destination": "/renewal/pages/blog/d05-ceo-breach-business-judgment/index.html"
+  },
+  {
+    "source": "/blog/d05-company-search-seizure-response",
+    "destination": "/renewal/pages/blog/d05-company-search-seizure-response/index.html"
+  },
+  {
+    "source": "/blog/d05-corporate-card-personal-use",
+    "destination": "/renewal/pages/blog/d05-corporate-card-personal-use/index.html"
+  },
+  {
+    "source": "/blog/d05-embezzlement-complaint-response",
+    "destination": "/renewal/pages/blog/d05-embezzlement-complaint-response/index.html"
+  },
+  {
+    "source": "/blog/d05-embezzlement-repayment-deposit",
+    "destination": "/renewal/pages/blog/d05-embezzlement-repayment-deposit/index.html"
+  },
+  {
+    "source": "/blog/d05-partnership-embezzlement-complaint",
+    "destination": "/renewal/pages/blog/d05-partnership-embezzlement-complaint/index.html"
+  },
+  {
+    "source": "/blog/d05-provisional-payment-embezzlement",
+    "destination": "/renewal/pages/blog/d05-provisional-payment-embezzlement/index.html"
+  },
+  {
+    "source": "/blog/d05-real-estate-double-sale-breach",
+    "destination": "/renewal/pages/blog/d05-real-estate-double-sale-breach/index.html"
+  },
+  {
+    "source": "/blog/d05-trade-secret-after-resignation",
+    "destination": "/renewal/pages/blog/d05-trade-secret-after-resignation/index.html"
+  },
+  {
+    "source": "/blog/d06-account-freeze-objection",
+    "destination": "/renewal/pages/blog/d06-account-freeze-objection/index.html"
+  },
+  {
+    "source": "/blog/d06-borrowed-account-fraud-aiding",
+    "destination": "/renewal/pages/blog/d06-borrowed-account-fraud-aiding/index.html"
+  },
+  {
+    "source": "/blog/d06-cash-courier-dolus-eventualis",
+    "destination": "/renewal/pages/blog/d06-cash-courier-dolus-eventualis/index.html"
+  },
+  {
+    "source": "/blog/d06-cash-courier-lawyer-timing",
+    "destination": "/renewal/pages/blog/d06-cash-courier-lawyer-timing/index.html"
+  },
+  {
+    "source": "/blog/d06-check-card-lending-efta",
+    "destination": "/renewal/pages/blog/d06-check-card-lending-efta/index.html"
+  },
+  {
+    "source": "/blog/d06-exchange-coin-purchase-job",
+    "destination": "/renewal/pages/blog/d06-exchange-coin-purchase-job/index.html"
+  },
+  {
+    "source": "/blog/d06-high-pay-job-ad-involvement",
+    "destination": "/renewal/pages/blog/d06-high-pay-job-ad-involvement/index.html"
+  },
+  {
+    "source": "/blog/d06-paid-bank-account-lending",
+    "destination": "/renewal/pages/blog/d06-paid-bank-account-lending/index.html"
+  },
+  {
+    "source": "/blog/d06-victim-settlement-deposit",
+    "destination": "/renewal/pages/blog/d06-victim-settlement-deposit/index.html"
+  },
+  {
+    "source": "/blog/d06-voice-phishing-arrest-warrant-hearing",
+    "destination": "/renewal/pages/blog/d06-voice-phishing-arrest-warrant-hearing/index.html"
+  },
+  {
+    "source": "/blog/d07-12-major-negligence-traffic-accident",
+    "destination": "/renewal/pages/blog/d07-12-major-negligence-traffic-accident/index.html"
+  },
+  {
+    "source": "/blog/d07-dui-accident-dangerous-driving-injury",
+    "destination": "/renewal/pages/blog/d07-dui-accident-dangerous-driving-injury/index.html"
+  },
+  {
+    "source": "/blog/d07-dui-breathalyzer-refusal",
+    "destination": "/renewal/pages/blog/d07-dui-breathalyzer-refusal/index.html"
+  },
+  {
+    "source": "/blog/d07-dui-first-offense-fine-by-bac",
+    "destination": "/renewal/pages/blog/d07-dui-first-offense-fine-by-bac/index.html"
+  },
+  {
+    "source": "/blog/d07-dui-license-revocation-appeal",
+    "destination": "/renewal/pages/blog/d07-dui-license-revocation-appeal/index.html"
+  },
+  {
+    "source": "/blog/d07-dui-repeat-offense-police-investigation",
+    "destination": "/renewal/pages/blog/d07-dui-repeat-offense-police-investigation/index.html"
+  },
+  {
+    "source": "/blog/d07-hit-and-run-injury-unaware",
+    "destination": "/renewal/pages/blog/d07-hit-and-run-injury-unaware/index.html"
+  },
+  {
+    "source": "/blog/d07-school-zone-child-accident",
+    "destination": "/renewal/pages/blog/d07-school-zone-child-accident/index.html"
+  },
+  {
+    "source": "/blog/d07-traffic-accident-settlement-deposit",
+    "destination": "/renewal/pages/blog/d07-traffic-accident-settlement-deposit/index.html"
+  },
+  {
+    "source": "/blog/d07-unlicensed-driving-penalty",
+    "destination": "/renewal/pages/blog/d07-unlicensed-driving-penalty/index.html"
+  },
+  {
+    "source": "/blog/d08-cannabis-smoking-first-offense",
+    "destination": "/renewal/pages/blog/d08-cannabis-smoking-first-offense/index.html"
+  },
+  {
+    "source": "/blog/d08-drug-case-detention-bail",
+    "destination": "/renewal/pages/blog/d08-drug-case-detention-bail/index.html"
+  },
+  {
+    "source": "/blog/d08-drug-hair-test-positive-notice",
+    "destination": "/renewal/pages/blog/d08-drug-hair-test-positive-notice/index.html"
+  },
+  {
+    "source": "/blog/d08-drug-search-seizure-phone-forensics",
+    "destination": "/renewal/pages/blog/d08-drug-search-seizure-phone-forensics/index.html"
+  },
+  {
+    "source": "/blog/d08-drug-treatment-conditional-suspension",
+    "destination": "/renewal/pages/blog/d08-drug-treatment-conditional-suspension/index.html"
+  },
+  {
+    "source": "/blog/d08-drug-urine-hair-test-warrant",
+    "destination": "/renewal/pages/blog/d08-drug-urine-hair-test-warrant/index.html"
+  },
+  {
+    "source": "/blog/d08-methamphetamine-first-offense",
+    "destination": "/renewal/pages/blog/d08-methamphetamine-first-offense/index.html"
+  },
+  {
+    "source": "/blog/d08-telegram-drug-purchase-attempt",
+    "destination": "/renewal/pages/blog/d08-telegram-drug-purchase-attempt/index.html"
+  },
+  {
+    "source": "/blog/d08-unknowing-drug-ingestion-defense",
+    "destination": "/renewal/pages/blog/d08-unknowing-drug-ingestion-defense/index.html"
+  },
+  {
+    "source": "/blog/d08-zolpidem-psychotropic-prescription",
+    "destination": "/renewal/pages/blog/d08-zolpidem-psychotropic-prescription/index.html"
+  },
+  {
+    "source": "/blog/d09-child-abuse-report-parent-teacher",
+    "destination": "/renewal/pages/blog/d09-child-abuse-report-parent-teacher/index.html"
+  },
+  {
+    "source": "/blog/d09-cyber-defamation-purpose-to-slander",
+    "destination": "/renewal/pages/blog/d09-cyber-defamation-purpose-to-slander/index.html"
+  },
+  {
+    "source": "/blog/d09-defamation-complaint-truth-public-interest",
+    "destination": "/renewal/pages/blog/d09-defamation-complaint-truth-public-interest/index.html"
+  },
+  {
+    "source": "/blog/d09-illegal-sports-toto-gambling-investigation",
+    "destination": "/renewal/pages/blog/d09-illegal-sports-toto-gambling-investigation/index.html"
+  },
+  {
+    "source": "/blog/d09-injury-complaint-medical-certificate",
+    "destination": "/renewal/pages/blog/d09-injury-complaint-medical-certificate/index.html"
+  },
+  {
+    "source": "/blog/d09-mutual-assault-police-investigation",
+    "destination": "/renewal/pages/blog/d09-mutual-assault-police-investigation/index.html"
+  },
+  {
+    "source": "/blog/d09-online-comment-insult-complaint",
+    "destination": "/renewal/pages/blog/d09-online-comment-insult-complaint/index.html"
+  },
+  {
+    "source": "/blog/d09-self-defense-requirements",
+    "destination": "/renewal/pages/blog/d09-self-defense-requirements/index.html"
+  },
+  {
+    "source": "/blog/d09-special-assault-dangerous-object",
+    "destination": "/renewal/pages/blog/d09-special-assault-dangerous-object/index.html"
+  },
+  {
+    "source": "/blog/d09-stalking-report-provisional-measures",
+    "destination": "/renewal/pages/blog/d09-stalking-report-provisional-measures/index.html"
+  },
+  {
+    "source": "/blog/d10-after-prosecution-referral-suspect-steps",
+    "destination": "/renewal/pages/blog/d10-after-prosecution-referral-suspect-steps/index.html"
+  },
+  {
+    "source": "/blog/d10-criminal-appeal-deadline-grounds",
+    "destination": "/renewal/pages/blog/d10-criminal-appeal-deadline-grounds/index.html"
+  },
+  {
+    "source": "/blog/d10-criminal-deposit-unknown-victim",
+    "destination": "/renewal/pages/blog/d10-criminal-deposit-unknown-victim/index.html"
+  },
+  {
+    "source": "/blog/d10-deferred-prosecution-record-meaning",
+    "destination": "/renewal/pages/blog/d10-deferred-prosecution-record-meaning/index.html"
+  },
+  {
+    "source": "/blog/d10-indictment-first-hearing-preparation",
+    "destination": "/renewal/pages/blog/d10-indictment-first-hearing-preparation/index.html"
+  },
+  {
+    "source": "/blog/d10-non-referral-objection-suspect-response",
+    "destination": "/renewal/pages/blog/d10-non-referral-objection-suspect-response/index.html"
+  },
+  {
+    "source": "/blog/d10-public-vs-private-defense-counsel",
+    "destination": "/renewal/pages/blog/d10-public-vs-private-defense-counsel/index.html"
+  },
+  {
+    "source": "/blog/d10-sentencing-materials-apology-petition-settlement",
+    "destination": "/renewal/pages/blog/d10-sentencing-materials-apology-petition-settlement/index.html"
+  },
+  {
+    "source": "/blog/d10-summary-order-formal-trial-request",
+    "destination": "/renewal/pages/blog/d10-summary-order-formal-trial-request/index.html"
+  },
+  {
+    "source": "/blog/d10-suspended-sentence-lapse-revocation",
+    "destination": "/renewal/pages/blog/d10-suspended-sentence-lapse-revocation/index.html"
+  },
+  {
+    "source": "/blog/d11-confrontation-interrogation-with-complainant",
+    "destination": "/renewal/pages/blog/d11-confrontation-interrogation-with-complainant/index.html"
+  },
+  {
+    "source": "/blog/d11-defense-opinion-statement-writing",
+    "destination": "/renewal/pages/blog/d11-defense-opinion-statement-writing/index.html"
+  },
+  {
+    "source": "/blog/d11-investigation-notice-to-employer-family",
+    "destination": "/renewal/pages/blog/d11-investigation-notice-to-employer-family/index.html"
+  },
+  {
+    "source": "/blog/d11-long-police-investigation-status-check",
+    "destination": "/renewal/pages/blog/d11-long-police-investigation-status-check/index.html"
+  },
+  {
+    "source": "/blog/d11-minor-child-police-investigation-juvenile",
+    "destination": "/renewal/pages/blog/d11-minor-child-police-investigation-juvenile/index.html"
+  },
+  {
+    "source": "/blog/d11-phone-password-disclosure-refusal",
+    "destination": "/renewal/pages/blog/d11-phone-password-disclosure-refusal/index.html"
+  },
+  {
+    "source": "/blog/d11-police-summons-noncompliance-arrest-warrant",
+    "destination": "/renewal/pages/blog/d11-police-summons-noncompliance-arrest-warrant/index.html"
+  },
+  {
+    "source": "/blog/d11-polygraph-test-request-response",
+    "destination": "/renewal/pages/blog/d11-polygraph-test-request-response/index.html"
+  },
+  {
+    "source": "/blog/d11-public-official-teacher-criminal-case",
+    "destination": "/renewal/pages/blog/d11-public-official-teacher-criminal-case/index.html"
+  },
+  {
+    "source": "/blog/d11-summons-from-other-region-police-transfer",
+    "destination": "/renewal/pages/blog/d11-summons-from-other-region-police-transfer/index.html"
+  },
+  {
+    "source": "/blog/d12-civil-damages-suit-during-criminal-case",
+    "destination": "/renewal/pages/blog/d12-civil-damages-suit-during-criminal-case/index.html"
+  },
+  {
+    "source": "/blog/d12-compensation-order-defendant-response",
+    "destination": "/renewal/pages/blog/d12-compensation-order-defendant-response/index.html"
+  },
+  {
+    "source": "/blog/d12-confiscation-and-collection-scope",
+    "destination": "/renewal/pages/blog/d12-confiscation-and-collection-scope/index.html"
+  },
+  {
+    "source": "/blog/d12-criminal-compensation-cost-reimbursement",
+    "destination": "/renewal/pages/blog/d12-criminal-compensation-cost-reimbursement/index.html"
+  },
+  {
+    "source": "/blog/d12-criminal-trial-absence-consequences",
+    "destination": "/renewal/pages/blog/d12-criminal-trial-absence-consequences/index.html"
+  },
+  {
+    "source": "/blog/d12-fine-record-employment-effect",
+    "destination": "/renewal/pages/blog/d12-fine-record-employment-effect/index.html"
+  },
+  {
+    "source": "/blog/d12-jury-trial-application-pros-cons",
+    "destination": "/renewal/pages/blog/d12-jury-trial-application-pros-cons/index.html"
+  },
+  {
+    "source": "/blog/d12-statute-of-limitations-prosecution",
+    "destination": "/renewal/pages/blog/d12-statute-of-limitations-prosecution/index.html"
+  },
+  {
+    "source": "/blog/d12-suspension-of-sentence-requirements",
+    "destination": "/renewal/pages/blog/d12-suspension-of-sentence-requirements/index.html"
+  },
+  {
+    "source": "/blog/d12-unpaid-fine-installment-community-service",
+    "destination": "/renewal/pages/blog/d12-unpaid-fine-installment-community-service/index.html"
+  },
+  {
+    "source": "/blog/debt-collection-after-garnishment-payment",
+    "destination": "/renewal/pages/blog/debt-collection-after-garnishment-payment/index.html"
+  },
+  {
+    "source": "/blog/debt-collection-bank-account-seizure",
+    "destination": "/renewal/pages/blog/debt-collection-bank-account-seizure/index.html"
+  },
+  {
+    "source": "/blog/debt-collection-judgment-not-paid",
+    "destination": "/renewal/pages/blog/debt-collection-judgment-not-paid/index.html"
+  },
+  {
+    "source": "/blog/debt-collection-order-vs-assignment-order",
+    "destination": "/renewal/pages/blog/debt-collection-order-vs-assignment-order/index.html"
+  },
+  {
+    "source": "/blog/debt-collection-real-estate-auction",
+    "destination": "/renewal/pages/blog/debt-collection-real-estate-auction/index.html"
+  },
+  {
+    "source": "/blog/debt-collection-wage-garnishment",
+    "destination": "/renewal/pages/blog/debt-collection-wage-garnishment/index.html"
+  },
+  {
+    "source": "/blog/debt-statute-of-limitations",
+    "destination": "/renewal/pages/blog/debt-statute-of-limitations/index.html"
+  },
+  {
+    "source": "/blog/debtor-default-registry",
+    "destination": "/renewal/pages/blog/debtor-default-registry/index.html"
+  },
+  {
+    "source": "/blog/debtor-unreachable-service-by-publication",
+    "destination": "/renewal/pages/blog/debtor-unreachable-service-by-publication/index.html"
+  },
+  {
+    "source": "/blog/dongbu-police-custody-family",
+    "destination": "/renewal/pages/blog/dongbu-police-custody-family/index.html"
+  },
+  {
+    "source": "/blog/fraud-damage-recovery",
+    "destination": "/renewal/pages/blog/fraud-damage-recovery/index.html"
+  },
+  {
+    "source": "/blog/fraudulent-transfer-revocation-suit",
+    "destination": "/renewal/pages/blog/fraudulent-transfer-revocation-suit/index.html"
+  },
+  {
+    "source": "/blog/goods-payment-statute-of-limitations-3-years",
+    "destination": "/renewal/pages/blog/goods-payment-statute-of-limitations-3-years/index.html"
+  },
+  {
+    "source": "/blog/incheon-detention-deposit-money",
+    "destination": "/renewal/pages/blog/incheon-detention-deposit-money/index.html"
+  },
+  {
+    "source": "/blog/incheon-detention-family-first-steps",
+    "destination": "/renewal/pages/blog/incheon-detention-family-first-steps/index.html"
+  },
+  {
+    "source": "/blog/incheon-detention-family-information-sheet",
+    "destination": "/renewal/pages/blog/incheon-detention-family-information-sheet/index.html"
+  },
+  {
+    "source": "/blog/incheon-detention-first-visit-checklist",
+    "destination": "/renewal/pages/blog/incheon-detention-first-visit-checklist/index.html"
+  },
+  {
+    "source": "/blog/incheon-detention-lawyer-consultation-preparation",
+    "destination": "/renewal/pages/blog/incheon-detention-lawyer-consultation-preparation/index.html"
+  },
+  {
+    "source": "/blog/incheon-detention-medication-family",
+    "destination": "/renewal/pages/blog/incheon-detention-medication-family/index.html"
+  },
+  {
+    "source": "/blog/incheon-detention-reservation-unavailable",
+    "destination": "/renewal/pages/blog/incheon-detention-reservation-unavailable/index.html"
+  },
+  {
+    "source": "/blog/incheon-detention-visit-recording",
+    "destination": "/renewal/pages/blog/incheon-detention-visit-recording/index.html"
+  },
+  {
+    "source": "/blog/incheon-detention-visit-reservation",
+    "destination": "/renewal/pages/blog/incheon-detention-visit-reservation/index.html"
+  },
+  {
+    "source": "/blog/incheon-general-vs-attorney-visit",
+    "destination": "/renewal/pages/blog/incheon-general-vs-attorney-visit/index.html"
+  },
+  {
+    "source": "/blog/incheon-police-custody-family",
+    "destination": "/renewal/pages/blog/incheon-police-custody-family/index.html"
+  },
+  {
+    "source": "/blog/interrupting-statute-of-limitations",
+    "destination": "/renewal/pages/blog/interrupting-statute-of-limitations/index.html"
+  },
+  {
+    "source": "/blog/loan-recovery-without-iou",
+    "destination": "/renewal/pages/blog/loan-recovery-without-iou/index.html"
+  },
+  {
+    "source": "/blog/payment-order-application-guide",
+    "destination": "/renewal/pages/blog/payment-order-application-guide/index.html"
+  },
+  {
+    "source": "/blog/payment-order-objection-next-steps",
+    "destination": "/renewal/pages/blog/payment-order-objection-next-steps/index.html"
+  },
+  {
+    "source": "/blog/property-disclosure-order",
+    "destination": "/renewal/pages/blog/property-disclosure-order/index.html"
+  },
+  {
+    "source": "/blog/provisional-attachment-application",
+    "destination": "/renewal/pages/blog/provisional-attachment-application/index.html"
+  },
+  {
+    "source": "/blog/self-defense-dismissed",
+    "destination": "/renewal/pages/blog/self-defense-dismissed/index.html"
+  },
+  {
+    "source": "/blog/seoul-area-police-custody",
+    "destination": "/renewal/pages/blog/seoul-area-police-custody/index.html"
+  },
+  {
+    "source": "/blog/seoul-detention-family-first-steps",
+    "destination": "/renewal/pages/blog/seoul-detention-family-first-steps/index.html"
+  },
+  {
+    "source": "/blog/seoul-detention-visit-reservation-family",
+    "destination": "/renewal/pages/blog/seoul-detention-visit-reservation-family/index.html"
+  },
+  {
+    "source": "/blog/seoul-dongbu-attorney-family-report",
+    "destination": "/renewal/pages/blog/seoul-dongbu-attorney-family-report/index.html"
+  },
+  {
+    "source": "/blog/seoul-dongbu-clothes-books-property",
+    "destination": "/renewal/pages/blog/seoul-dongbu-clothes-books-property/index.html"
+  },
+  {
+    "source": "/blog/seoul-dongbu-detention-first-visit",
+    "destination": "/renewal/pages/blog/seoul-dongbu-detention-first-visit/index.html"
+  },
+  {
+    "source": "/blog/seoul-dongbu-family-contact-no-phone",
+    "destination": "/renewal/pages/blog/seoul-dongbu-family-contact-no-phone/index.html"
+  },
+  {
+    "source": "/blog/seoul-dongbu-family-visit-questions",
+    "destination": "/renewal/pages/blog/seoul-dongbu-family-visit-questions/index.html"
+  },
+  {
+    "source": "/blog/seoul-dongbu-foreign-family-visit",
+    "destination": "/renewal/pages/blog/seoul-dongbu-foreign-family-visit/index.html"
+  },
+  {
+    "source": "/blog/seoul-dongbu-smart-video-visit",
+    "destination": "/renewal/pages/blog/seoul-dongbu-smart-video-visit/index.html"
+  },
+  {
+    "source": "/blog/seoul-dongbu-smart-visit-preparation",
+    "destination": "/renewal/pages/blog/seoul-dongbu-smart-visit-preparation/index.html"
+  },
+  {
+    "source": "/blog/seoul-dongbu-urgent-weekend-family",
+    "destination": "/renewal/pages/blog/seoul-dongbu-urgent-weekend-family/index.html"
+  },
+  {
+    "source": "/blog/seoul-dongbu-visit-restriction",
+    "destination": "/renewal/pages/blog/seoul-dongbu-visit-restriction/index.html"
+  },
+  {
+    "source": "/blog/severance-pay-unpaid",
+    "destination": "/renewal/pages/blog/severance-pay-unpaid/index.html"
+  },
+  {
+    "source": "/blog/small-claims-procedure-guide",
+    "destination": "/renewal/pages/blog/small-claims-procedure-guide/index.html"
+  },
+  {
+    "source": "/blog/subcontract-payment-direct-claim",
+    "destination": "/renewal/pages/blog/subcontract-payment-direct-claim/index.html"
+  },
+  {
+    "source": "/blog/suwon-detention-arrest-custody-difference",
+    "destination": "/renewal/pages/blog/suwon-detention-arrest-custody-difference/index.html"
+  },
+  {
+    "source": "/blog/suwon-detention-child-family-visit",
+    "destination": "/renewal/pages/blog/suwon-detention-child-family-visit/index.html"
+  },
+  {
+    "source": "/blog/suwon-detention-evidence-family",
+    "destination": "/renewal/pages/blog/suwon-detention-evidence-family/index.html"
+  },
+  {
+    "source": "/blog/suwon-detention-family-daily-affairs",
+    "destination": "/renewal/pages/blog/suwon-detention-family-daily-affairs/index.html"
+  },
+  {
+    "source": "/blog/suwon-detention-first-week-plan",
+    "destination": "/renewal/pages/blog/suwon-detention-first-week-plan/index.html"
+  },
+  {
+    "source": "/blog/suwon-detention-lawyer-fee-questions",
+    "destination": "/renewal/pages/blog/suwon-detention-lawyer-fee-questions/index.html"
+  },
+  {
+    "source": "/blog/suwon-detention-letter-guide",
+    "destination": "/renewal/pages/blog/suwon-detention-letter-guide/index.html"
+  },
+  {
+    "source": "/blog/suwon-detention-location-pyeongtaek",
+    "destination": "/renewal/pages/blog/suwon-detention-location-pyeongtaek/index.html"
+  },
+  {
+    "source": "/blog/suwon-detention-transfer-court-absence",
+    "destination": "/renewal/pages/blog/suwon-detention-transfer-court-absence/index.html"
+  },
+  {
+    "source": "/blog/suwon-detention-weekday-visit-planning",
+    "destination": "/renewal/pages/blog/suwon-detention-weekday-visit-planning/index.html"
+  },
+  {
+    "source": "/blog/suwon-police-custody-family",
+    "destination": "/renewal/pages/blog/suwon-police-custody-family/index.html"
+  },
+  {
+    "source": "/blog/unpaid-construction-payment",
+    "destination": "/renewal/pages/blog/unpaid-construction-payment/index.html"
+  },
+  {
+    "source": "/blog/unpaid-loan-recovery-roadmap",
+    "destination": "/renewal/pages/blog/unpaid-loan-recovery-roadmap/index.html"
+  },
+  {
+    "source": "/blog/wage-arrears-report",
+    "destination": "/renewal/pages/blog/wage-arrears-report/index.html"
+  },
+  {
+    "source": "/blog/wage-substitute-payment",
+    "destination": "/renewal/pages/blog/wage-substitute-payment/index.html"
+  },
+  {
     "source": "/business",
     "destination": "/renewal/pages/business/index.html"
+  },
+  {
+    "source": "/case-guides",
+    "destination": "/renewal/pages/case-guides/index.html"
+  },
+  {
+    "source": "/case-guides/administrative-disposition-first-response",
+    "destination": "/renewal/pages/case-guides/administrative-disposition-first-response/index.html"
+  },
+  {
+    "source": "/case-guides/administrative-suspension-business-precedent",
+    "destination": "/renewal/pages/case-guides/administrative-suspension-business-precedent/index.html"
+  },
+  {
+    "source": "/case-guides/crypto-gift-inheritance-valuation",
+    "destination": "/renewal/pages/case-guides/crypto-gift-inheritance-valuation/index.html"
+  },
+  {
+    "source": "/case-guides/crypto-overseas-account-report",
+    "destination": "/renewal/pages/case-guides/crypto-overseas-account-report/index.html"
+  },
+  {
+    "source": "/case-guides/crypto-tax-transaction-records",
+    "destination": "/renewal/pages/case-guides/crypto-tax-transaction-records/index.html"
+  },
+  {
+    "source": "/case-guides/crypto-withdrawal-dispute-checklist",
+    "destination": "/renewal/pages/case-guides/crypto-withdrawal-dispute-checklist/index.html"
+  },
+  {
+    "source": "/case-guides/damage-compensation-evidence",
+    "destination": "/renewal/pages/case-guides/damage-compensation-evidence/index.html"
+  },
+  {
+    "source": "/case-guides/divorce-property-contribution",
+    "destination": "/renewal/pages/case-guides/divorce-property-contribution/index.html"
+  },
+  {
+    "source": "/case-guides/foreign-victim-financial-loss",
+    "destination": "/renewal/pages/case-guides/foreign-victim-financial-loss/index.html"
+  },
+  {
+    "source": "/case-guides/foreign-victim-interpreter-report",
+    "destination": "/renewal/pages/case-guides/foreign-victim-interpreter-report/index.html"
+  },
+  {
+    "source": "/case-guides/foreign-worker-unpaid-wages",
+    "destination": "/renewal/pages/case-guides/foreign-worker-unpaid-wages/index.html"
+  },
+  {
+    "source": "/case-guides/gambling-investigation-checklist",
+    "destination": "/renewal/pages/case-guides/gambling-investigation-checklist/index.html"
+  },
+  {
+    "source": "/case-guides/inheritance-limited-acceptance",
+    "destination": "/renewal/pages/case-guides/inheritance-limited-acceptance/index.html"
+  },
+  {
+    "source": "/case-guides/inheritance-limited-acceptance-offset-precedent",
+    "destination": "/renewal/pages/case-guides/inheritance-limited-acceptance-offset-precedent/index.html"
+  },
+  {
+    "source": "/case-guides/inheritance-property-income-precedent",
+    "destination": "/renewal/pages/case-guides/inheritance-property-income-precedent/index.html"
+  },
+  {
+    "source": "/case-guides/lgbtq-outing-privacy",
+    "destination": "/renewal/pages/case-guides/lgbtq-outing-privacy/index.html"
+  },
+  {
+    "source": "/case-guides/lgbtq-partner-health-insurance-precedent",
+    "destination": "/renewal/pages/case-guides/lgbtq-partner-health-insurance-precedent/index.html"
+  },
+  {
+    "source": "/case-guides/lgbtq-threat-protection",
+    "destination": "/renewal/pages/case-guides/lgbtq-threat-protection/index.html"
+  },
+  {
+    "source": "/case-guides/nft-regulatory-classification",
+    "destination": "/renewal/pages/case-guides/nft-regulatory-classification/index.html"
+  },
+  {
+    "source": "/case-guides/school-violence-administrative-appeal",
+    "destination": "/renewal/pages/case-guides/school-violence-administrative-appeal/index.html"
+  },
+  {
+    "source": "/case-guides/school-violence-protection",
+    "destination": "/renewal/pages/case-guides/school-violence-protection/index.html"
+  },
+  {
+    "source": "/cases",
+    "destination": "/renewal/pages/cases/index.html"
+  },
+  {
+    "source": "/cases/cctv-privacy-violation",
+    "destination": "/renewal/pages/cases/cctv-privacy-violation/index.html"
+  },
+  {
+    "source": "/cases/commercial-lease-eviction",
+    "destination": "/renewal/pages/cases/commercial-lease-eviction/index.html"
+  },
+  {
+    "source": "/cases/female-sexual-violence",
+    "destination": "/renewal/pages/cases/female-sexual-violence/index.html"
+  },
+  {
+    "source": "/cases/game-fraud-arrest",
+    "destination": "/renewal/pages/cases/game-fraud-arrest/index.html"
+  },
+  {
+    "source": "/cases/jeonse-full-recovery",
+    "destination": "/renewal/pages/cases/jeonse-full-recovery/index.html"
+  },
+  {
+    "source": "/cases/school-violence-cross-report",
+    "destination": "/renewal/pages/cases/school-violence-cross-report/index.html"
+  },
+  {
+    "source": "/cases/self-defense-dismissed",
+    "destination": "/renewal/pages/cases/self-defense-dismissed/index.html"
+  },
+  {
+    "source": "/cases/settlement-revoked",
+    "destination": "/renewal/pages/cases/settlement-revoked/index.html"
+  },
+  {
+    "source": "/cases/sexual-assault-mediation",
+    "destination": "/renewal/pages/cases/sexual-assault-mediation/index.html"
+  },
+  {
+    "source": "/cases/sexual-crime-8years",
+    "destination": "/renewal/pages/cases/sexual-crime-8years/index.html"
+  },
+  {
+    "source": "/cases/stalking-imprisonment",
+    "destination": "/renewal/pages/cases/stalking-imprisonment/index.html"
+  },
+  {
+    "source": "/cases/stalking-injunction",
+    "destination": "/renewal/pages/cases/stalking-injunction/index.html"
+  },
+  {
+    "source": "/cases/unpaid-severance",
+    "destination": "/renewal/pages/cases/unpaid-severance/index.html"
+  },
+  {
+    "source": "/cases/voicephishing-job-scam",
+    "destination": "/renewal/pages/cases/voicephishing-job-scam/index.html"
+  },
+  {
+    "source": "/cases/voicephishing-not-guilty",
+    "destination": "/renewal/pages/cases/voicephishing-not-guilty/index.html"
+  },
+  {
+    "source": "/centers",
+    "destination": "/renewal/pages/centers/index.html"
   },
   {
     "source": "/centers/asset-recovery",
@@ -32,12 +944,80 @@
     "destination": "/renewal/pages/centers/foreign-victim/index.html"
   },
   {
-    "source": "/centers",
-    "destination": "/renewal/pages/centers/index.html"
+    "source": "/centers/foreign-victim/fraud",
+    "destination": "/renewal/pages/centers/foreign-victim/fraud/index.html"
+  },
+  {
+    "source": "/centers/foreign-victim/guide/process",
+    "destination": "/renewal/pages/centers/foreign-victim/guide/process/index.html"
+  },
+  {
+    "source": "/centers/foreign-victim/guide/report",
+    "destination": "/renewal/pages/centers/foreign-victim/guide/report/index.html"
+  },
+  {
+    "source": "/centers/foreign-victim/guide/visa",
+    "destination": "/renewal/pages/centers/foreign-victim/guide/visa/index.html"
+  },
+  {
+    "source": "/centers/foreign-victim/rental-fraud",
+    "destination": "/renewal/pages/centers/foreign-victim/rental-fraud/index.html"
+  },
+  {
+    "source": "/centers/foreign-victim/sexual-crime",
+    "destination": "/renewal/pages/centers/foreign-victim/sexual-crime/index.html"
+  },
+  {
+    "source": "/centers/foreign-victim/stalking",
+    "destination": "/renewal/pages/centers/foreign-victim/stalking/index.html"
+  },
+  {
+    "source": "/centers/foreign-victim/violence",
+    "destination": "/renewal/pages/centers/foreign-victim/violence/index.html"
+  },
+  {
+    "source": "/centers/foreign-victim/wage-theft",
+    "destination": "/renewal/pages/centers/foreign-victim/wage-theft/index.html"
   },
   {
     "source": "/centers/lgbtq-crime",
     "destination": "/renewal/pages/centers/lgbtq-crime/index.html"
+  },
+  {
+    "source": "/centers/lgbtq-crime/dating-app",
+    "destination": "/renewal/pages/centers/lgbtq-crime/dating-app/index.html"
+  },
+  {
+    "source": "/centers/lgbtq-crime/drug-facilitated",
+    "destination": "/renewal/pages/centers/lgbtq-crime/drug-facilitated/index.html"
+  },
+  {
+    "source": "/centers/lgbtq-crime/guide/evidence",
+    "destination": "/renewal/pages/centers/lgbtq-crime/guide/evidence/index.html"
+  },
+  {
+    "source": "/centers/lgbtq-crime/guide/privacy",
+    "destination": "/renewal/pages/centers/lgbtq-crime/guide/privacy/index.html"
+  },
+  {
+    "source": "/centers/lgbtq-crime/guide/process",
+    "destination": "/renewal/pages/centers/lgbtq-crime/guide/process/index.html"
+  },
+  {
+    "source": "/centers/lgbtq-crime/hate-crime",
+    "destination": "/renewal/pages/centers/lgbtq-crime/hate-crime/index.html"
+  },
+  {
+    "source": "/centers/lgbtq-crime/outing-blackmail",
+    "destination": "/renewal/pages/centers/lgbtq-crime/outing-blackmail/index.html"
+  },
+  {
+    "source": "/centers/lgbtq-crime/revenge-porn",
+    "destination": "/renewal/pages/centers/lgbtq-crime/revenge-porn/index.html"
+  },
+  {
+    "source": "/centers/lgbtq-crime/sexual-violence",
+    "destination": "/renewal/pages/centers/lgbtq-crime/sexual-violence/index.html"
   },
   {
     "source": "/centers/physical-crime",
@@ -56,6 +1036,94 @@
     "destination": "/renewal/pages/centers/sexual-crime/index.html"
   },
   {
+    "source": "/centers/sexual-crime/deepfake",
+    "destination": "/renewal/pages/centers/sexual-crime/deepfake/index.html"
+  },
+  {
+    "source": "/centers/sexual-crime/distribution",
+    "destination": "/renewal/pages/centers/sexual-crime/distribution/index.html"
+  },
+  {
+    "source": "/centers/sexual-crime/family",
+    "destination": "/renewal/pages/centers/sexual-crime/family/index.html"
+  },
+  {
+    "source": "/centers/sexual-crime/guide/appeal",
+    "destination": "/renewal/pages/centers/sexual-crime/guide/appeal/index.html"
+  },
+  {
+    "source": "/centers/sexual-crime/guide/cost-recovery",
+    "destination": "/renewal/pages/centers/sexual-crime/guide/cost-recovery/index.html"
+  },
+  {
+    "source": "/centers/sexual-crime/guide/damages",
+    "destination": "/renewal/pages/centers/sexual-crime/guide/damages/index.html"
+  },
+  {
+    "source": "/centers/sexual-crime/guide/evidence",
+    "destination": "/renewal/pages/centers/sexual-crime/guide/evidence/index.html"
+  },
+  {
+    "source": "/centers/sexual-crime/guide/false-accusation",
+    "destination": "/renewal/pages/centers/sexual-crime/guide/false-accusation/index.html"
+  },
+  {
+    "source": "/centers/sexual-crime/guide/investigation",
+    "destination": "/renewal/pages/centers/sexual-crime/guide/investigation/index.html"
+  },
+  {
+    "source": "/centers/sexual-crime/guide/settlement",
+    "destination": "/renewal/pages/centers/sexual-crime/guide/settlement/index.html"
+  },
+  {
+    "source": "/centers/sexual-crime/guide/statute-of-limitations",
+    "destination": "/renewal/pages/centers/sexual-crime/guide/statute-of-limitations/index.html"
+  },
+  {
+    "source": "/centers/sexual-crime/guide/trial",
+    "destination": "/renewal/pages/centers/sexual-crime/guide/trial/index.html"
+  },
+  {
+    "source": "/centers/sexual-crime/hidden-camera",
+    "destination": "/renewal/pages/centers/sexual-crime/hidden-camera/index.html"
+  },
+  {
+    "source": "/centers/sexual-crime/intoxication",
+    "destination": "/renewal/pages/centers/sexual-crime/intoxication/index.html"
+  },
+  {
+    "source": "/centers/sexual-crime/minors",
+    "destination": "/renewal/pages/centers/sexual-crime/minors/index.html"
+  },
+  {
+    "source": "/centers/sexual-crime/molestation",
+    "destination": "/renewal/pages/centers/sexual-crime/molestation/index.html"
+  },
+  {
+    "source": "/centers/sexual-crime/online",
+    "destination": "/renewal/pages/centers/sexual-crime/online/index.html"
+  },
+  {
+    "source": "/centers/sexual-crime/rape",
+    "destination": "/renewal/pages/centers/sexual-crime/rape/index.html"
+  },
+  {
+    "source": "/centers/sexual-crime/stalking",
+    "destination": "/renewal/pages/centers/sexual-crime/stalking/index.html"
+  },
+  {
+    "source": "/centers/sexual-crime/std",
+    "destination": "/renewal/pages/centers/sexual-crime/std/index.html"
+  },
+  {
+    "source": "/centers/sexual-crime/workplace",
+    "destination": "/renewal/pages/centers/sexual-crime/workplace/index.html"
+  },
+  {
+    "source": "/civil",
+    "destination": "/renewal/pages/civil/index.html"
+  },
+  {
     "source": "/civil/construction",
     "destination": "/renewal/pages/civil/construction/index.html"
   },
@@ -70,10 +1138,6 @@
   {
     "source": "/civil/divorce",
     "destination": "/renewal/pages/civil/divorce/index.html"
-  },
-  {
-    "source": "/civil",
-    "destination": "/renewal/pages/civil/index.html"
   },
   {
     "source": "/civil/inheritance",
@@ -96,6 +1160,10 @@
     "destination": "/renewal/pages/civil/real-estate/index.html"
   },
   {
+    "source": "/collection",
+    "destination": "/renewal/pages/collection/index.html"
+  },
+  {
     "source": "/collection/alimony",
     "destination": "/renewal/pages/collection/alimony/index.html"
   },
@@ -116,10 +1184,6 @@
     "destination": "/renewal/pages/collection/fraud-recovery/index.html"
   },
   {
-    "source": "/collection",
-    "destination": "/renewal/pages/collection/index.html"
-  },
-  {
     "source": "/collection/personal-loan",
     "destination": "/renewal/pages/collection/personal-loan/index.html"
   },
@@ -130,6 +1194,14 @@
   {
     "source": "/collection/wage",
     "destination": "/renewal/pages/collection/wage/index.html"
+  },
+  {
+    "source": "/consultation",
+    "destination": "/renewal/pages/consultation/index.html"
+  },
+  {
+    "source": "/crypto",
+    "destination": "/renewal/pages/crypto/index.html"
   },
   {
     "source": "/crypto/defi",
@@ -148,10 +1220,6 @@
     "destination": "/renewal/pages/crypto/ico-compliance/index.html"
   },
   {
-    "source": "/crypto",
-    "destination": "/renewal/pages/crypto/index.html"
-  },
-  {
     "source": "/crypto/listing",
     "destination": "/renewal/pages/crypto/listing/index.html"
   },
@@ -162,6 +1230,10 @@
   {
     "source": "/crypto/tax",
     "destination": "/renewal/pages/crypto/tax/index.html"
+  },
+  {
+    "source": "/defense",
+    "destination": "/renewal/pages/defense/index.html"
   },
   {
     "source": "/defense/assault",
@@ -192,10 +1264,6 @@
     "destination": "/renewal/pages/defense/gambling/index.html"
   },
   {
-    "source": "/defense",
-    "destination": "/renewal/pages/defense/index.html"
-  },
-  {
     "source": "/defense/medical",
     "destination": "/renewal/pages/defense/medical/index.html"
   },
@@ -216,11 +1284,75 @@
     "destination": "/renewal/pages/defense/warrant/index.html"
   },
   {
+    "source": "/defense/warrant/incheon",
+    "destination": "/renewal/pages/defense/warrant/incheon/index.html"
+  },
+  {
+    "source": "/defense/warrant/seoul",
+    "destination": "/renewal/pages/defense/warrant/seoul/index.html"
+  },
+  {
+    "source": "/defense/warrant/seoul-dongbu",
+    "destination": "/renewal/pages/defense/warrant/seoul-dongbu/index.html"
+  },
+  {
+    "source": "/defense/warrant/suwon",
+    "destination": "/renewal/pages/defense/warrant/suwon/index.html"
+  },
+  {
+    "source": "/directions",
+    "destination": "/renewal/pages/directions/index.html"
+  },
+  {
+    "source": "/en/foreign-victim",
+    "destination": "/renewal/pages/en/foreign-victim/index.html"
+  },
+  {
+    "source": "/en/foreign-victim/fraud",
+    "destination": "/renewal/pages/en/foreign-victim/fraud/index.html"
+  },
+  {
+    "source": "/en/foreign-victim/guide/process",
+    "destination": "/renewal/pages/en/foreign-victim/guide/process/index.html"
+  },
+  {
+    "source": "/en/foreign-victim/guide/report",
+    "destination": "/renewal/pages/en/foreign-victim/guide/report/index.html"
+  },
+  {
+    "source": "/en/foreign-victim/guide/visa",
+    "destination": "/renewal/pages/en/foreign-victim/guide/visa/index.html"
+  },
+  {
+    "source": "/en/foreign-victim/rental-fraud",
+    "destination": "/renewal/pages/en/foreign-victim/rental-fraud/index.html"
+  },
+  {
+    "source": "/en/foreign-victim/sexual-crime",
+    "destination": "/renewal/pages/en/foreign-victim/sexual-crime/index.html"
+  },
+  {
+    "source": "/en/foreign-victim/stalking",
+    "destination": "/renewal/pages/en/foreign-victim/stalking/index.html"
+  },
+  {
+    "source": "/en/foreign-victim/violence",
+    "destination": "/renewal/pages/en/foreign-victim/violence/index.html"
+  },
+  {
+    "source": "/en/foreign-victim/wage-theft",
+    "destination": "/renewal/pages/en/foreign-victim/wage-theft/index.html"
+  },
+  {
     "source": "/family",
     "destination": "/renewal/pages/family/index.html"
   },
   {
-    "source": "/",
+    "source": "/fr/foreign-victim",
+    "destination": "/renewal/pages/fr/foreign-victim/index.html"
+  },
+  {
+    "source": "/home",
     "destination": "/renewal/pages/home/index.html"
   },
   {
@@ -228,12 +1360,80 @@
     "destination": "/renewal/pages/inheritance/index.html"
   },
   {
+    "source": "/ja/foreign-victim",
+    "destination": "/renewal/pages/ja/foreign-victim/index.html"
+  },
+  {
     "source": "/labor",
     "destination": "/renewal/pages/labor/index.html"
   },
   {
+    "source": "/lawyers",
+    "destination": "/renewal/pages/lawyers/index.html"
+  },
+  {
+    "source": "/lawyers/lee-yurim",
+    "destination": "/renewal/pages/lawyers/lee-yurim/index.html"
+  },
+  {
+    "source": "/lawyers/roh-chaeeun",
+    "destination": "/renewal/pages/lawyers/roh-chaeeun/index.html"
+  },
+  {
+    "source": "/privacy",
+    "destination": "/renewal/pages/privacy/index.html"
+  },
+  {
     "source": "/real-estate",
     "destination": "/renewal/pages/real-estate/index.html"
+  },
+  {
+    "source": "/terms",
+    "destination": "/renewal/pages/terms/index.html"
+  },
+  {
+    "source": "/vi/foreign-victim",
+    "destination": "/renewal/pages/vi/foreign-victim/index.html"
+  },
+  {
+    "source": "/vi/foreign-victim/fraud",
+    "destination": "/renewal/pages/vi/foreign-victim/fraud/index.html"
+  },
+  {
+    "source": "/vi/foreign-victim/guide/process",
+    "destination": "/renewal/pages/vi/foreign-victim/guide/process/index.html"
+  },
+  {
+    "source": "/vi/foreign-victim/guide/report",
+    "destination": "/renewal/pages/vi/foreign-victim/guide/report/index.html"
+  },
+  {
+    "source": "/vi/foreign-victim/guide/visa",
+    "destination": "/renewal/pages/vi/foreign-victim/guide/visa/index.html"
+  },
+  {
+    "source": "/vi/foreign-victim/rental-fraud",
+    "destination": "/renewal/pages/vi/foreign-victim/rental-fraud/index.html"
+  },
+  {
+    "source": "/vi/foreign-victim/sexual-crime",
+    "destination": "/renewal/pages/vi/foreign-victim/sexual-crime/index.html"
+  },
+  {
+    "source": "/vi/foreign-victim/stalking",
+    "destination": "/renewal/pages/vi/foreign-victim/stalking/index.html"
+  },
+  {
+    "source": "/vi/foreign-victim/violence",
+    "destination": "/renewal/pages/vi/foreign-victim/violence/index.html"
+  },
+  {
+    "source": "/vi/foreign-victim/wage-theft",
+    "destination": "/renewal/pages/vi/foreign-victim/wage-theft/index.html"
+  },
+  {
+    "source": "/voice-phishing",
+    "destination": "/renewal/pages/voice-phishing/index.html"
   },
   {
     "source": "/voice-phishing/account-access",
@@ -248,10 +1448,6 @@
     "destination": "/renewal/pages/voice-phishing/cash-delivery/index.html"
   },
   {
-    "source": "/voice-phishing",
-    "destination": "/renewal/pages/voice-phishing/index.html"
-  },
-  {
     "source": "/voice-phishing/investigation",
     "destination": "/renewal/pages/voice-phishing/investigation/index.html"
   },
@@ -260,23 +1456,43 @@
     "destination": "/renewal/pages/voice-phishing/job-scam/index.html"
   },
   {
-    "source": "/en/foreign-victim",
-    "destination": "/renewal/pages/en/foreign-victim/index.html"
-  },
-  {
     "source": "/zh/foreign-victim",
     "destination": "/renewal/pages/zh/foreign-victim/index.html"
   },
   {
-    "source": "/vi/foreign-victim",
-    "destination": "/renewal/pages/vi/foreign-victim/index.html"
+    "source": "/zh/foreign-victim/fraud",
+    "destination": "/renewal/pages/zh/foreign-victim/fraud/index.html"
   },
   {
-    "source": "/fr/foreign-victim",
-    "destination": "/renewal/pages/fr/foreign-victim/index.html"
+    "source": "/zh/foreign-victim/guide/process",
+    "destination": "/renewal/pages/zh/foreign-victim/guide/process/index.html"
   },
   {
-    "source": "/ja/foreign-victim",
-    "destination": "/renewal/pages/ja/foreign-victim/index.html"
+    "source": "/zh/foreign-victim/guide/report",
+    "destination": "/renewal/pages/zh/foreign-victim/guide/report/index.html"
+  },
+  {
+    "source": "/zh/foreign-victim/guide/visa",
+    "destination": "/renewal/pages/zh/foreign-victim/guide/visa/index.html"
+  },
+  {
+    "source": "/zh/foreign-victim/rental-fraud",
+    "destination": "/renewal/pages/zh/foreign-victim/rental-fraud/index.html"
+  },
+  {
+    "source": "/zh/foreign-victim/sexual-crime",
+    "destination": "/renewal/pages/zh/foreign-victim/sexual-crime/index.html"
+  },
+  {
+    "source": "/zh/foreign-victim/stalking",
+    "destination": "/renewal/pages/zh/foreign-victim/stalking/index.html"
+  },
+  {
+    "source": "/zh/foreign-victim/violence",
+    "destination": "/renewal/pages/zh/foreign-victim/violence/index.html"
+  },
+  {
+    "source": "/zh/foreign-victim/wage-theft",
+    "destination": "/renewal/pages/zh/foreign-victim/wage-theft/index.html"
   }
 ]
