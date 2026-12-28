@@ -1,0 +1,13 @@
+import manifest from '@/data/multisite-release-routes.json'
+type Site = keyof typeof manifest
+export const domains:Record<Site,string>={hub:'lawfirmrohandlee.com',protect:'rohandlee-protect.com',finance:'rohandlee-finance.com',justice:'rohandlee-justice.com',general:'rohandlee-defense.com'}
+const routes=manifest as Record<Site,Record<string,string>>
+export function migratedDestination(p:string):string|null {
+  const sections:[string,Site][]=[['/centers/sexual-crime','protect'],['/centers/financial-fraud','finance'],['/centers/general-crime','justice']]
+  for(const [root,target] of sections){
+    if(p===root)return 'https://'+domains[target]+'/'
+    if(p.startsWith(root+'/')&&!p.includes('/guide/')&&routes[target][p])return 'https://'+domains[target]+p
+  }
+  if(/^\/(?:defense|civil|family|collection|crypto)(?:\/|$)/.test(p)&&routes.general[p])return 'https://'+domains.general+p
+  return null
+}

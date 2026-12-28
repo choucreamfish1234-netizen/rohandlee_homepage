@@ -21,6 +21,7 @@ for(const [site,host] of Object.entries(sites)){
   const own='https://'+host+(r==='/'?'/':r);
   const unique=(canonicalUrl===own||canonicalUrl===own.replace(/\/$/,'')) && !/^\/(?:centers\/cases|cases)(?:\/|$)/.test(r) && (site==='hub'||!/^\/(?:lawyers|centers\/news)(?:\/|$)/.test(r)) && !/\/guide\//.test(r);
   html=html.replace(/<meta\b(?=[^>]*name=["']robots["'])[^>]*>/gi,'').replace('</head>','<meta name="robots" content="'+(release&&unique?'index,follow':'noindex,follow')+'"/></head>');
+  if(release&&site==='hub'&&r==='/')html=html.replace('</head>','<meta name="naver-site-verification" content="5995d5d81d20805936e25878f764b2917885455a"/></head>');
   // Keep the existing source content; review approval was provided by the representative attorney.
   html=html.replaceAll('공개 전 담당변호사 검토 예정','담당 변호사 검수 완료').replaceAll('담당 변호사 검토 예정','담당 변호사 검수 완료');
   for(const [key,domain] of [...Object.entries(previous),...Object.entries(latest)]){

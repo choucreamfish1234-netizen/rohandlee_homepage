@@ -1,3 +1,4 @@
+import { migratedDestination } from '@/lib/multisite-migrations'
 import centerCardImages from '@/data/center-card-images.json'
 import { caseGuides, CASE_GUIDE_DATE, guideHref } from '@/lib/case-guides'
 import { detentionGuides } from '@/lib/detention-guides'
@@ -174,5 +175,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...(isForeignVictimHub ? { alternates: { languages: foreignVictimLanguages } } : {}),
     }
   })
-  return Array.from(new Map([...staticPages, ...dynamicPages, ...renewalPages].map(page => [page.url, page])).values())
+  const pages = Array.from(new Map([...staticPages, ...dynamicPages, ...renewalPages].map(page => [page.url, page])).values())
+  if(process.env.VERCEL_ENV==='production'&&process.env.ROHANDLEE_MULTISITE_RELEASE==='1')return pages.filter(page=>!migratedDestination(new URL(page.url).pathname))
+  return pages
 }

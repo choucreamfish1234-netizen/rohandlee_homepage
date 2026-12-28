@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import manifest from './data/multisite-release-routes.json'
+import { migratedDestination } from './lib/multisite-migrations'
 type Site = keyof typeof manifest
 const hosts: Record<string,Site> = {
  'lawfirmrohandlee.com':'hub','www.lawfirmrohandlee.com':'hub',
@@ -8,7 +9,6 @@ const hosts: Record<string,Site> = {
  'rohandlee-justice.com':'justice','www.rohandlee-justice.com':'justice',
  'rohandlee-defense.com':'general','www.rohandlee-defense.com':'general'
 }
-const domains:Record<Site,string>={hub:'lawfirmrohandlee.com',protect:'rohandlee-protect.com',finance:'rohandlee-finance.com',justice:'rohandlee-justice.com',general:'rohandlee-defense.com'}
 const routes=manifest as Record<Site,Record<string,string>>
 const valid=(x:string|null|undefined):x is Site => !!x&&Object.prototype.hasOwnProperty.call(routes,x)
 const live=process.env.VERCEL_ENV==='production'&&process.env.ROHANDLEE_MULTISITE_RELEASE==='1'
@@ -26,10 +26,8 @@ export function middleware(req:NextRequest){
  if(!live&&valid(selected)){const u=req.nextUrl.clone();u.searchParams.delete('_review');const res=NextResponse.redirect(u,307);res.cookies.set('rohandlee_review',selected,{path:'/',httpOnly:true,sameSite:'lax',maxAge:3600});return finish(res)}
  if(!live&&valid(req.cookies.get('rohandlee_review')?.value))site=req.cookies.get('rohandlee_review')!.value as Site
  if(live&&site==='hub'){
-  const sections:[string,Site][]=[['/centers/sexual-crime','protect'],['/centers/financial-fraud','finance'],['/centers/general-crime','justice']]
-  for(const [root,target] of sections){if(p===root||routes[target][p]){if(p===root||p.startsWith(root+'/'))return NextResponse.redirect(new URL('https://'+domains[target]+(p===root?'/':p)+req.nextUrl.search),308)}}
-  // Only paths that exist on the new site are redirected. Keep legacy long-tail articles and case details.
-  if(/^\/(?:defense|civil|family|collection|crypto)(?:\/|$)/.test(p)&&routes.general[p])return NextResponse.redirect(new URL('https://'+domains.general+p+req.nextUrl.search),308)
+  const destination=migratedDestination(p)
+  if(destination)return NextResponse.redirect(new URL(destination+req.nextUrl.search),301)
  }
  if(p==='/robots.txt'||p==='/sitemap-centers.xml'||(p==='/sitemap.xml'&&site!=='hub')){
   const u=req.nextUrl.clone();u.pathname='/_rohandlee_release/'+site+'/'+(p==='/robots.txt'?'robots.txt':'sitemap.xml');return finish(NextResponse.rewrite(u))
