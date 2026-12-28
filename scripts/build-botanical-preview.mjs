@@ -1,1 +1,1 @@
-import './build-hub-botanical-preview.mjs';
+import './build-general-botanical-preview.mjs';
