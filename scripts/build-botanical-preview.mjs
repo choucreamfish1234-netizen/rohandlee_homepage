@@ -91,10 +91,141 @@ for(const m of pressTemplate.matchAll(/<article class="media-entry">([\s\S]*?)<\
  const extras=[...html.matchAll(/<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map(x=>({url:clean(x[1]),label:strip(x[2])})).filter(x=>x.url!==source);
  pressRecords.push({slug,date,media,category,title:clean(strip(a[2])),summary:warmText(summary.replace(/기사\.$/,'기사예요.').replace(/보도\.$/,'보도예요.').replace(/인터뷰\.$/,'인터뷰예요.').replace(/방송\.$/,'방송이에요.').replace(/소식\.$/,'소식이에요.')),source,extras});
 }
+const additionalPress = [
+  {
+    "slug": "2026-11-19-lawtalknews-velaejme9olj",
+    "date": "2026-11-19",
+    "media": "로톡뉴스",
+    "category": "법률 의견",
+    "title": "포트홀 사고 피해, 과실비율과 손해배상은 어떻게 판단할까요?",
+    "summary": "이유림 변호사가 도로 하자로 인한 사고에서 과실비율을 다투기 위한 현장 사진, 진료기록과 사고 자료의 중요성을 설명했어요.",
+    "source": "https://lawtalknews.co.kr/article/VELAEJME9OLJ"
+  },
+  {
+    "slug": "2026-07-10-lawtalknews-ywhropi4jexl",
+    "date": "2026-07-10",
+    "media": "로톡뉴스",
+    "category": "법률 의견",
+    "title": "성형수술 가격 후기와 명예훼손 고소, 소비자의 대응",
+    "summary": "이유림 변호사가 실제 결제자료와 견적서의 중요성, 병원 측 연락을 증거로 보존할 필요성을 짚었어요.",
+    "source": "https://lawtalknews.co.kr/article/YWHROPI4JEXL"
+  },
+  {
+    "slug": "2026-07-09-lawtalknews-1nqi4jrpo7dh",
+    "date": "2026-07-09",
+    "media": "로톡뉴스",
+    "category": "법률 의견",
+    "title": "온라인 게임에서 성적 비하를 당했다면? 모욕과 통매음 쟁점",
+    "summary": "이유림 변호사가 다툼의 경위와 반복적이고 구체적인 성적 발언이 통신매체이용음란죄 판단에 미칠 수 있는 영향을 설명했어요.",
+    "source": "https://lawtalknews.co.kr/article/1NQI4JRPO7DH"
+  },
+  {
+    "slug": "2026-06-28-lawtalknews-4hrk1h2bxfw3",
+    "date": "2026-06-28",
+    "media": "로톡뉴스",
+    "category": "법률 의견",
+    "title": "약혼 파기 피해와 예식장 비용, 손해배상 쟁점",
+    "summary": "노채은 변호사가 약혼 관계를 알고도 파혼에 영향을 미친 제3자의 책임을 판단할 때 살펴볼 사정을 설명했어요.",
+    "source": "https://lawtalknews.co.kr/article/4HRK1H2BXFW3"
+  },
+  {
+    "slug": "2025-11-25-lawtalknews-2ugxbvugneuo",
+    "date": "2025-11-25",
+    "media": "로톡뉴스",
+    "category": "법률 의견",
+    "title": "원청 부도와 하도급 공사대금 피해, 발주처 책임",
+    "summary": "이유림 변호사가 공공기관 발주처의 선금 관리 및 감독 의무와 손해배상 책임의 쟁점을 설명했어요.",
+    "source": "https://lawtalknews.co.kr/article/2UGXBVUGNEUO"
+  },
+  {
+    "slug": "2025-11-05-lawtalknews-k0jw09rg3d36",
+    "date": "2025-11-05",
+    "media": "로톡뉴스",
+    "category": "법률 의견",
+    "title": "인스타그램 스토리와 DM에서 발생한 명예훼손·모욕",
+    "summary": "이유림 변호사가 SNS에서 구체적인 허위사실을 유포해 타인의 사회적 평가를 훼손하는 행위의 법적 쟁점을 분석했어요.",
+    "source": "https://lawtalknews.co.kr/article/K0JW09RG3D36"
+  },
+  {
+    "slug": "2025-10-28-lawtalknews-dasrtwor2eej",
+    "date": "2025-10-28",
+    "media": "로톡뉴스",
+    "category": "법률 의견",
+    "title": "대여금 미반환과 온라인 명예훼손 피해의 법률 대응",
+    "summary": "이유림 변호사가 채무자 소재를 알 수 없을 때의 민사소송 절차와 판결 이후 피해금 회복 경로를 설명했어요.",
+    "source": "https://lawtalknews.co.kr/article/DASRTWOR2EEJ"
+  },
+  {
+    "slug": "2025-10-23-lawtalknews-isi09d2s1mp5",
+    "date": "2025-10-23",
+    "media": "로톡뉴스",
+    "category": "법률 의견",
+    "title": "허위 스토킹·협박 고소와 무고죄 판단의 쟁점",
+    "summary": "이유림 변호사가 무고죄 판단에서 협박 관련 주관적 감정과 객관적 허위사실을 구분하는 어려움을 설명했어요.",
+    "source": "https://lawtalknews.co.kr/article/ISI09D2S1MP5"
+  },
+  {
+    "slug": "2025-10-23-lawtalknews-abj7b07lff8z",
+    "date": "2025-10-23",
+    "media": "로톡뉴스",
+    "category": "법률 의견",
+    "title": "대학 비리 고발 이후 보복성 수사와 증거능력 쟁점",
+    "summary": "이유림 변호사가 공익적 문제 제기 이후 형사사건에 휘말린 교직원 사례에서 위법하게 수집된 증거를 다투는 문제를 짚었어요.",
+    "source": "https://lawtalknews.co.kr/article/ABJ7B07LFF8Z"
+  },
+  {
+    "slug": "2025-10-23-lawtalknews-jguod97a0ep2",
+    "date": "2025-10-23",
+    "media": "로톡뉴스",
+    "category": "법률 의견",
+    "title": "이별 후 반복 연락과 주거침입, 스토킹 피해 대응",
+    "summary": "이유림 변호사가 상대방의 명백한 접근 거부 의사에도 주거에 침입한 행위의 위법성에 관한 의견을 전했어요.",
+    "source": "https://lawtalknews.co.kr/article/JGUOD97A0EP2"
+  },
+  {
+    "slug": "2025-10-22-lawtalknews-z0y5q0g5y85q",
+    "date": "2025-10-22",
+    "media": "로톡뉴스",
+    "category": "법률 의견",
+    "title": "장기 별거와 협박으로 인한 이혼, 혼인관계 파탄 판단",
+    "summary": "이유림 변호사가 과거의 이혼 요구 등 혼인관계 파탄을 판단할 수 있는 사정을 설명했어요.",
+    "source": "https://lawtalknews.co.kr/article/Z0Y5Q0G5Y85Q"
+  },
+  {
+    "slug": "2025-10-20-lawtalknews-elmzuyro63zk",
+    "date": "2025-10-20",
+    "media": "로톡뉴스",
+    "category": "법률 의견",
+    "title": "허위 성매매 소문으로 인한 명예훼손과 피해 회복",
+    "summary": "이유림 변호사가 허위 소문으로 정신적·사회적 피해를 입은 사람이 사과와 재발 방지, 합의 등을 통해 명예를 회복하는 문제를 설명했어요.",
+    "source": "https://lawtalknews.co.kr/article/ELMZUYRO63ZK"
+  },
+  {
+    "slug": "2025-10-01-lawtalknews-80rar7fch3gp",
+    "date": "2025-10-01",
+    "media": "로톡뉴스",
+    "category": "법률 의견",
+    "title": "숙박시설 하자로 다친 피해자, 손해배상을 위한 증거",
+    "summary": "이유림 변호사가 현장 사진과 영상, 목격자 진술을 조기에 확보하는 일이 중요하다고 설명했어요.",
+    "source": "https://lawtalknews.co.kr/article/80RAR7FCH3GP"
+  },
+  {
+    "slug": "2026-07-18-weekly-donga-supplementary-investigation",
+    "date": "2026-07-18",
+    "media": "주간동아",
+    "category": "법률 의견",
+    "title": "검찰 보완수사권 폐지 논의와 범죄 피해자의 권리구제 우려",
+    "summary": "노채은 대표변호사가 경찰 수사의 역량을 보완할 대책 없이 검찰의 직접 보완수사권을 없앨 경우 발생할 수 있는 피해자 권리구제의 공백에 관해 의견을 전했어요.",
+    "source": "https://weekly.donga.com/society/article/all/11/6309796/1"
+  }
+];
+for(const n of additionalPress){if(!pressRecords.some(x=>x.source===n.source))pressRecords.push(n);}
+const nanaPress=pressRecords.find(n=>n.source.includes('2026062413283524259'));
+if(nanaPress){nanaPress.title='나나 정당방위와 불법촬영 피해자의 방어권';nanaPress.summary='이유림·노채은 변호사가 정당방위의 상당성 기준, 나나법 입법 논의와 디지털 성범죄 피해자의 방어권에 관해 의견을 전했어요.';}
 pressRecords.sort((a,b)=>b.date.localeCompare(a.date));
 for(const n of pressRecords){n.path=newsRoot+'/'+n.slug;allowed.add(n.path);}
 function newsCards(list){return '<div class="bp-news-grid">'+list.map(n=>`<article class="bp-news-card"><a href="${n.path}" class="bp-news-card-link"><div class="bp-news-meta"><span>${esc(n.firmCase?"로앤이 수행 사건":n.category)}</span><span>${esc(n.media)}</span></div><h3>${esc(n.title)}</h3><p>${esc(n.summary)}</p><div class="bp-news-date"><time datetime="${n.date}">${n.date.replaceAll('-','.')}</time><span>자세히 보기 ↗</span></div></a></article>`).join('')+'</div>';}
-function protectNews(){return `<section class="bp-section bp-news-home" id="bp-news"><div class="bp-wrap"><div class="bp-heading"><div><h2>뉴스·언론 보도</h2><p>로앤이의 피해자 대리와 법률 활동 소식을 만나보세요.</p></div><a href="${newsRoot}">전체 뉴스 ${pressRecords.length}건 ↗</a></div>${newsCards(pressRecords.slice(0,3))}</div></section>`;}
+function protectNews(){return `<section class="bp-section bp-news-home" id="bp-news"><div class="bp-wrap"><div class="bp-heading"><div><h2>뉴스·언론 보도</h2><p>로앤이의 피해자 대리와 법률 활동 소식을 만나보세요.</p></div><a href="${newsRoot}">전체 뉴스 ${pressRecords.length}건 ↗</a></div>${newsCards([...pressRecords.filter(n=>n.firmCase).slice(0,2),...pressRecords.filter(n=>n.slug.includes('weekly-donga-supplementary')||n===nanaPress),...pressRecords.filter(n=>/1nqi4jrpo7dh|jguod97a0ep2/.test(n.slug))].slice(0,6))}</div></section>`;}
 function pressList(html){return html.replaceAll('https://lawfirmrohandlee.com/centers/news',newsOrigin+newsRoot).replace(/<main>[\s\S]*?<\/main>/,`<main><section class="bp-section bp-news-list" id="bp-news"><div class="bp-wrap"><div class="bp-news-breadcrumb"><a href="/centers/sexual-crime">성범죄·관계폭력 피해자 전문센터</a> / 뉴스</div><div class="bp-heading"><div><h1>로앤이 뉴스·언론 보도</h1><p>피해자 대리 활동, 언론 인터뷰와 법률 의견을 확인해 보세요.</p></div><a href="/centers/columns">법률 칼럼 ↗</a></div><div class="bp-news-toolbar"><label><span>기사 검색</span><input type="search" placeholder="언론사, 제목, 주제 검색" data-news-search/></label><span data-news-count aria-live="polite">${pressRecords.length}건의 보도</span></div>${newsCards(pressRecords)}<p data-news-empty hidden>검색 조건에 맞는 기사가 없어요.</p><p class="bp-news-note">언론 보도 내용을 요약한 소개 제목이에요. 기사 원문은 해당 언론사에서 확인해 주세요. 수사 단계의 혐의와 송치 결과는 유죄 확정을 의미하지 않아요.</p></div></section></main>`).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':'CollectionPage',name:'로앤이 뉴스·언론 보도',url:newsOrigin+newsRoot,mainEntity:{'@type':'ItemList',numberOfItems:pressRecords.length,itemListElement:pressRecords.map((n,i)=>({'@type':'ListItem',position:i+1,name:n.title,url:newsOrigin+n.path}))}})+'</script>');}
 function pressDetail(n){
  const title=n.title+' | '+n.media+' 보도 | 로앤이',canonical=newsOrigin+n.path,desc=n.summary;
