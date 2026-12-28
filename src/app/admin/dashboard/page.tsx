@@ -924,7 +924,7 @@ export default function AdminDashboardPage() {
         <h2 className="text-sm font-bold text-black mb-3">SEO 블로그 대량 생성 (AI 자동 주제)</h2>
         <p className="text-xs text-gray-500 mb-4">
           AI가 기존 글과 중복되지 않는 새로운 주제 30개를 자동 생성한 뒤, 각 주제별 본문을 작성합니다.
-          센터별 담당 발행자, 핵심 답변, FAQ, 공식 법령 자료가 자동 적용됩니다. 검토가 필요한 법률 수치·판례 등은 임시저장됩니다.
+          형사사건은 피의자·피고인 방어, 피해자 전문센터는 피해자 권리 보호 관점으로 분리합니다. 센터별 담당 발행자, 핵심 답변, FAQ, 공식 법령 자료가 자동 적용됩니다. 검토가 필요한 법률 수치·판례 등은 임시저장됩니다.
         </p>
         <div className="flex flex-wrap items-center gap-4 mb-4 text-xs">
           <span className="px-3 py-1.5 bg-white border border-gray-200 rounded font-medium text-gray-700">
@@ -1375,7 +1375,7 @@ export default function AdminDashboardPage() {
                       else next.add(center.key)
                       return next
                     })} className="w-full flex items-center justify-between gap-2 text-left py-4">
-                      <span className="font-semibold text-[#1B3B2F] text-sm">{center.key}
+                      <span className="font-semibold text-[#1B3B2F] text-sm">{center.key}{center.key === '형사사건' && ' (피의자·피고인 대응)'}
                         <span className="ml-2 text-xs text-gray-400 font-normal">{selectedCount ? `${selectedCount}개 선택 / ` : ''}{children.length}개 하위 분야</span>
                       </span>
                       <span aria-hidden="true" className="text-xl text-[#1B3B2F]">{isOpen ? '−' : '+'}</span>

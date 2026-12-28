@@ -4,6 +4,7 @@ import { requireAdmin } from '@/lib/admin-auth'
 import { BLOG_TOPIC_SUBCATEGORIES } from '@/data/blog-center-categories'
 import { DETENTION_CATEGORY, detentionFocusPrompt, isDetentionTopic } from '@/lib/detention-regions'
 import { similarBlogTitles, normalizeBlogTitle } from '@/lib/blog-generation-policy'
+import { blogAudiencePrompt, isDefenseCategory, isDefenseBlogTitle } from '@/lib/blog-audience-policy'
 import { publishedGuides } from '@/lib/editorial-guides'
 import { detentionGuides } from '@/lib/detention-guides'
 
@@ -74,6 +75,10 @@ async function generateBatch(
   signal: AbortSignal,
 ): Promise<Topic[]> {
   const requests = slots.map((slot, i) => `${i + 1}. [${slot.category}] 검색형 법률 블로그 제목 하나`).join('\n')
+  const audiences = Array.from(new Set(slots.map(slot => slot.category))).map(category => {
+    const rule = blogAudiencePrompt(category)
+    return rule ? '[' + category + ']\n' + rule : ''
+  }).filter(Boolean).join('\n\n')
   const previous = existingTitles.slice(-180).map(title => `- ${title}`).join('\n')
 
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -90,7 +95,7 @@ async function generateBatch(
         max_tokens: attempt === 0 ? 1800 : 2600,
         system: `당신은 한국 법률사무소의 블로그 편집자입니다.
 아래 분야별로 검색 의도가 구체적인 법률 블로그 제목을 생성합니다.
-형사 피의자 대응과 범죄 피해자 대응을 구별하고, 실제 판례나 성공 결과는 지어내지 마세요.
+카테고리가 독자를 결정합니다. 형사사건 하위 분야는 피의자·피고인·피고소인 및 가족의 방어·대응만, 피해자 전문센터 하위 분야는 피해자 관점만 생성하세요. 실제 판례나 성공 결과는 지어내지 마세요.\n${audiences}
 반드시 JSON 객체 {"titles":["제목1","제목2",...]}만 출력하세요.
 titles는 요청된 순서대로 정확히 ${slots.length}개의 문자열이어야 합니다.
 카테고리·작성자 값은 출력하지 마세요. 서버가 원래 선택한 값을 직접 적용합니다.
@@ -121,12 +126,15 @@ titles는 요청된 순서대로 정확히 ${slots.length}개의 문자열이어
     const raw = (data.content || []).filter(block => block.type === 'text').map(block => block.text || '').join('\n')
     const titles = getTitles(raw, slots.length)
 
-    if (titles.length === slots.length && titles.every((title,i)=> slots[i].category !== DETENTION_CATEGORY || isDetentionTopic(title))) {
-      return slots.map((slot, index) => ({
-        title: titles[index].slice(0, 160),
-        category: slot.category,
-        author: slot.author,
-      }))
+    if (titles.length === slots.length) {
+      const valid = slots.flatMap((slot, index) => {
+        const title = titles[index].slice(0, 160)
+        if (isDefenseCategory(slot.category) && !isDefenseBlogTitle(title)) return []
+        if (slot.category === DETENTION_CATEGORY && !isDetentionTopic(title)) return []
+        return [{ title, category: slot.category, author: slot.author }]
+      })
+      // Preserve valid slots. The existing refill loop regenerates rejected slots in their original specialty.
+      if (valid.length) return valid
     }
 
     console.warn('generate-topics: incomplete batch', {
@@ -134,7 +142,7 @@ titles는 요청된 순서대로 정확히 ${slots.length}개의 문자열이어
       stopReason: data.stop_reason, attempt: attempt + 1, rawLength: raw.length,
     })
   }
-  throw new Error(`${batchNumber}번째 묶음에서 AI가 필요한 제목 수를 반환하지 않았습니다. 다시 시도해 주세요.`)
+  throw new Error(`${batchNumber}번째 묶음에서 AI가 필요한 제목 수 또는 독자 관점 조건을 충족하지 못했습니다. 다시 시도해 주세요.`)
 }
 
 export async function POST(req: NextRequest) {
@@ -259,7 +267,7 @@ async function generateTopics(body: { categories?: unknown }) {
       existingCount: existingTitles.length,
       requestedCount: TOTAL_TOPICS,
       warning: topics.length < TOTAL_TOPICS
-        ? `30개 중 ${topics.length}개 생성 완료. ${batchErrors.length ? batchErrors.join(' / ') : '중복 제목 제외'}`
+        ? `30개 중 ${topics.length}개 생성 완료. ${batchErrors.length ? batchErrors.join(' / ') : '중복 또는 독자 관점 불일치 제목 제외'}`
         : undefined,
     })
   } catch (error) {

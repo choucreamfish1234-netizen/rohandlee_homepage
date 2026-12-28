@@ -8,6 +8,7 @@ import { requireAdmin } from '@/lib/admin-auth'
 import { stripEmphasis } from '@/lib/strip-emphasis'
 import { BLOG_TOPIC_SUBCATEGORIES } from '@/data/blog-center-categories'
 import { blogEditorialPrompt, editorialCheck, appendOfficialReferences, normalizeBlogTitle } from '@/lib/blog-generation-policy'
+import { isDefenseCategory, isDefenseBlogTitle, DEFENSE_TITLE_ERROR, verifyDefenseAudience } from '@/lib/blog-audience-policy'
 import { submitIndexNow } from '@/lib/indexnow'
 import { DETENTION_CATEGORY, detentionFocusPrompt, isDetentionTopic } from '@/lib/detention-regions'
 
@@ -58,6 +59,7 @@ async function generate(body: { topic?: string; category?: string; index?: numbe
 
     const finalTitle = (typeof preTitle === 'string' && preTitle.trim() ? preTitle.trim() : topic.trim()).slice(0, 200)
     if (cat === DETENTION_CATEGORY && !isDetentionTopic(finalTitle)) return NextResponse.json({success:false,error:'구속 대응은 인천·서울·수원·서울동부구치소 및 인근 경찰관서를 제목에 포함하세요.',retryable:false,index},{status:400})
+    if (isDefenseCategory(cat) && !isDefenseBlogTitle(finalTitle)) return NextResponse.json({success:false,error:DEFENSE_TITLE_ERROR,retryable:false,index},{status:400})
     const rawSlug = normalizeBlogTitle(finalTitle).slice(0, 70)
     // A deterministic suffix makes retries and collisions safe even with a lost response.
     const hash = createHash('sha256').update(cat + '\n' + normalizeBlogTitle(finalTitle)).digest('hex').slice(0, 12)
@@ -109,6 +111,9 @@ async function generate(body: { topic?: string; category?: string; index?: numbe
       }
     }
     if (!checked || checked.issues.length) return NextResponse.json({success:false,error:failure,retryable:true,index},{status:503})
+    const audience = await verifyDefenseAudience(apiKey, cat, finalTitle, checked.content)
+    if (audience === 'mismatch') return NextResponse.json({success:false,error:'생성 본문이 형사 방어 관점과 불일치하여 저장하지 않았습니다. 다시 생성하세요.',retryable:true,index},{status:422})
+    if (audience === 'unverified') return NextResponse.json({success:false,error:'형사 방어 관점 검수에 실패하여 저장하지 않았습니다. 다시 시도하세요.',retryable:true,index},{status:503})
     const review = checked.risk.length>0
     const content = appendOfficialReferences(checked.content, cat, specialty)
     const excerpt = checked.excerpt
