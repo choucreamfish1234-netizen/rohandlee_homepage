@@ -106,7 +106,7 @@ export default function ConsultationForm() {
           transition={{ duration: 0.6 }}
         >
           <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold text-black">무료 비밀 상담 신청</h2>
+            <h2 className="text-3xl sm:text-4xl font-bold text-black">비밀 상담 신청</h2>
             {centerLabel(sourceCenter) && <p className="mt-3 text-sm font-semibold text-[#1B3B2F]">{centerLabel(sourceCenter)}</p>}
             <p className="mt-4 text-gray-500 text-sm">
               아래 양식을 작성해 주시면 빠른 시간 내에 연락드리겠습니다.
