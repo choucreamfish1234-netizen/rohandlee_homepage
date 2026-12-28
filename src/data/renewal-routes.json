@@ -1430,5 +1430,85 @@
   {
     "source": "/zh/foreign-victim/wage-theft",
     "destination": "/renewal/pages/zh/foreign-victim/wage-theft/index.html"
+  },
+  {
+    "source": "/blog/bucheon-criminal-lawyer",
+    "destination": "/renewal/pages/blog/bucheon-criminal-lawyer/index.html"
+  },
+  {
+    "source": "/blog/bucheon-civil-lawyer",
+    "destination": "/renewal/pages/blog/bucheon-civil-lawyer/index.html"
+  },
+  {
+    "source": "/blog/bucheon-divorce-lawyer",
+    "destination": "/renewal/pages/blog/bucheon-divorce-lawyer/index.html"
+  },
+  {
+    "source": "/blog/bucheon-female-lawyer",
+    "destination": "/renewal/pages/blog/bucheon-female-lawyer/index.html"
+  },
+  {
+    "source": "/blog/bucheon-detention-lawyer",
+    "destination": "/renewal/pages/blog/bucheon-detention-lawyer/index.html"
+  },
+  {
+    "source": "/blog/bucheon-fraud-lawyer",
+    "destination": "/renewal/pages/blog/bucheon-fraud-lawyer/index.html"
+  },
+  {
+    "source": "/blog/bucheon-dui-lawyer",
+    "destination": "/renewal/pages/blog/bucheon-dui-lawyer/index.html"
+  },
+  {
+    "source": "/blog/bucheon-sexual-crime-lawyer",
+    "destination": "/renewal/pages/blog/bucheon-sexual-crime-lawyer/index.html"
+  },
+  {
+    "source": "/blog/bucheon-stalking-lawyer",
+    "destination": "/renewal/pages/blog/bucheon-stalking-lawyer/index.html"
+  },
+  {
+    "source": "/blog/bucheon-real-estate-lawyer",
+    "destination": "/renewal/pages/blog/bucheon-real-estate-lawyer/index.html"
+  },
+  {
+    "source": "/blog/bucheon-debt-collection-lawyer",
+    "destination": "/renewal/pages/blog/bucheon-debt-collection-lawyer/index.html"
+  },
+  {
+    "source": "/blog/bucheon-assault-lawyer",
+    "destination": "/renewal/pages/blog/bucheon-assault-lawyer/index.html"
+  },
+  {
+    "source": "/blog/bucheon-drug-lawyer",
+    "destination": "/renewal/pages/blog/bucheon-drug-lawyer/index.html"
+  },
+  {
+    "source": "/blog/bucheon-embezzlement-lawyer",
+    "destination": "/renewal/pages/blog/bucheon-embezzlement-lawyer/index.html"
+  },
+  {
+    "source": "/blog/bucheon-defamation-lawyer",
+    "destination": "/renewal/pages/blog/bucheon-defamation-lawyer/index.html"
+  },
+  {
+    "source": "/blog/bucheon-voice-phishing-lawyer",
+    "destination": "/renewal/pages/blog/bucheon-voice-phishing-lawyer/index.html"
+  },
+  {
+    "source": "/blog/bucheon-labor-lawyer",
+    "destination": "/renewal/pages/blog/bucheon-labor-lawyer/index.html"
+  },
+  {
+    "source": "/blog/bucheon-traffic-accident-lawyer",
+    "destination": "/renewal/pages/blog/bucheon-traffic-accident-lawyer/index.html"
+  },
+  {
+    "source": "/blog/bucheon-digital-sex-crime-lawyer",
+    "destination": "/renewal/pages/blog/bucheon-digital-sex-crime-lawyer/index.html"
+  },
+  {
+    "source": "/blog/bucheon-inheritance-lawyer",
+    "destination": "/renewal/pages/blog/bucheon-inheritance-lawyer/index.html"
   }
 ]
