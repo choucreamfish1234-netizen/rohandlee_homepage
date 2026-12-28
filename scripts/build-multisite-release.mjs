@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
+import {enhanceSeo} from './multisite-seo.mjs';
 const release=process.env.VERCEL_ENV==='production'&&process.env.ROHANDLEE_MULTISITE_RELEASE==='1';
 const sites={hub:'lawfirmrohandlee.com',protect:'rohandlee-protect.com',finance:'rohandlee-finance.com',justice:'rohandlee-justice.com',general:'rohandlee-defense.com'};
 const previous={hub:'rohandlee-homepage-3lnwi2dmb-yurimlees-projects-0690ba71.vercel.app',protect:'rohandlee-protect-qvxee4epj-yurimlees-projects-0690ba71.vercel.app',finance:'rohandlee-finance-nwyq68gsj-yurimlees-projects-0690ba71.vercel.app',justice:'rohandlee-justice-m6qgqdiu8-yurimlees-projects-0690ba71.vercel.app'};
@@ -33,6 +34,7 @@ for(const [site,host] of Object.entries(sites)){
   html=html.replace(/(\bhref=["'])(?:https:\/\/lawfirmrohandlee\.com)?\/consultation(?:\?[^"'#]*)?(?:#[^"']*)?(["'])/gi, (_,a,b)=>a+inquiry+b);
   // Preview URLs above are root links. Remove trailing slash from query values.
   html=html.replace(/(\?_review=(?:hub|protect|finance|justice|general))\//g,'$1');
+  html=enhanceSeo(html,site,r,release);
   const dest=path.join(root,site,r==='/'?'':r.slice(1),'index.html');
   fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,html);
   manifest[site][r]='/'+dest.slice('public/'.length);
@@ -44,4 +46,5 @@ for(const [site,host] of Object.entries(sites)){
  console.log(site,Object.keys(manifest[site]).length,'routes;',canonical[site].length,'canonical sitemap entries');
 }
 fs.writeFileSync('src/data/multisite-release-routes.json',JSON.stringify(manifest,null,2));
+fs.writeFileSync('src/data/multisite-indexable.json',JSON.stringify(canonical,null,2));
 fs.rmSync('dist-botanical',{recursive:true,force:true});
