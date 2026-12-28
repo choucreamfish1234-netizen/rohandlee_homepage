@@ -180,3 +180,39 @@ body.botanical-preview header.bp-header{background:#faf7f0f7!important;color:#24
  .botanical-preview .bp-tech .bp-tech-visual img{border-radius:15px}
  .botanical-preview .bp-tech .bp-feature-copy{padding:22px 23px 26px}
 }
+
+/* Reviews occupy a single horizontal row on all screen sizes. */
+.botanical-preview .bp-review-carousel{margin-top:30px;min-width:0}
+.botanical-preview .bp-review-carousel .bp-conversation-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.botanical-preview .bp-review-carousel .bp-conversation-heading h3{margin:0;font-size:clamp(17px,2vw,23px);line-height:1.4;word-break:keep-all}
+.bp-review-nav{display:flex;gap:6px;flex-shrink:0}
+.bp-review-nav button{height:36px;width:36px;border:1px solid #b7cbb3;border-radius:50%;background:#fffdf7;color:#325a41;font-size:17px;cursor:pointer}
+.bp-review-nav button:disabled{opacity:.38;cursor:default}
+.bp-review-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 28px)/3);align-items:stretch;gap:14px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#a7baa0 transparent;padding:2px 0 9px;min-width:0}
+.bp-review-track>article{min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:0}
+.botanical-preview .bp-review-track .bp-real-conversation,.botanical-preview .bp-review-track .bp-lawtalk-review{padding:18px;border:1px solid #d4dece;border-radius:22px;box-shadow:none}
+.botanical-preview .bp-review-track .bp-real-conversation h3{font-size:16px;line-height:1.4;margin:0 0 11px}
+.botanical-preview .bp-review-track .bp-real-conversation .voice-messages{gap:9px}
+.botanical-preview .bp-review-track .bp-real-conversation blockquote{font-size:14px;line-height:1.5;padding:9px 11px;word-break:keep-all;overflow-wrap:anywhere;max-width:100%}
+.botanical-preview .bp-review-track .bp-real-conversation .voice-source{padding-top:10px;margin:auto 0 0;font-size:11px}
+.bp-lawtalk-review{background:#fffdf7}
+.bp-lawtalk-review .lawtalk-bubble{background:#edf1e6;border-radius:16px;padding:15px;display:grid;gap:10px}
+.bp-lawtalk-review .lawtalk-bubble>span{font-size:13px;font-weight:650;color:#51715b}
+.bp-lawtalk-review .lawtalk-bubble blockquote{margin:0;font-size:16px;font-weight:500;line-height:1.65;color:#294f3b;word-break:keep-all}
+.bp-lawtalk-review .lawtalk-byline{margin-top:auto;padding-top:14px;display:grid;gap:5px;color:#44634c}
+.bp-lawtalk-review .lawtalk-byline strong{font-size:13px}
+.bp-lawtalk-review .lawtalk-byline small{font-size:11px}
+.bp-lawtalk-review .lawtalk-byline a{font-size:13px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.bp-review-foot{display:flex;justify-content:space-between;color:#5e745d;font-size:12px;padding-top:5px}
+.botanical-preview .bp-communication .bp-communication-note{font-size:12px;line-height:1.6;margin-top:8px}
+@media(max-width:900px){.bp-review-track{grid-auto-columns:calc((100% - 14px)/2)}}
+@media(max-width:600px){
+ .botanical-preview .bp-review-carousel{margin-top:24px}
+ .bp-review-track{grid-auto-columns:84%;gap:10px;padding-bottom:7px}
+ .botanical-preview .bp-review-track .bp-real-conversation,.botanical-preview .bp-review-track .bp-lawtalk-review{padding:14px;border-radius:18px}
+ .botanical-preview .bp-review-track .bp-real-conversation h3{font-size:15px;margin-bottom:9px}
+ .botanical-preview .bp-review-track .bp-real-conversation blockquote{font-size:13px;padding:8px 10px}
+ .bp-lawtalk-review .lawtalk-bubble{padding:12px}
+ .bp-lawtalk-review .lawtalk-bubble blockquote{font-size:15px}
+ .bp-review-nav button{width:32px;height:32px;font-size:15px}
+}
