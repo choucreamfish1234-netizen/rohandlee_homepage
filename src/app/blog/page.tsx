@@ -42,6 +42,14 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
 export const dynamic = 'force-dynamic'
 
 const POSTS_PER_PAGE = 12
+// Keep the new regional articles in the ordinary descending-date list.
+// Their source schema contains a date (not time), so they come first
+// among posts published on that date; future publication days still lead.
+const bucheonOrder = new Map((staticIndex as BlogPost[])
+  .filter(post => post.slug.startsWith('bucheon-'))
+  .map((post, index) => [post.slug, index] as const))
+const pageSizeFor = (category: string) => category === '전체' ? Math.max(POSTS_PER_PAGE, bucheonOrder.size + 4) : POSTS_PER_PAGE
+const kstDay = (time: number) => Math.floor((time + 9 * 60 * 60 * 1000) / 86400000)
 
 // Load lightweight published metadata, not full article bodies. Filtering after
 // merging ensures that static, curated and DB articles share one pager and count.
@@ -95,9 +103,19 @@ const getBlogListing = cache(async (page: number, category: string) => {
     if (!bySlug.has(post.slug)) bySlug.set(post.slug, post)
   }
   const dateOf = (post: BlogPost) => Date.parse(post.published_at || post.created_at || '') || 0
-  const merged = Array.from(bySlug.values()).sort((a, b) => dateOf(b) - dateOf(a) || b.id - a.id)
-  const from = (page - 1) * POSTS_PER_PAGE
-  return { posts: merged.slice(from, from + POSTS_PER_PAGE), totalCount: merged.length, error }
+  const merged = Array.from(bySlug.values()).sort((a, b) => {
+    const dayDiff = kstDay(dateOf(b)) - kstDay(dateOf(a))
+    if (dayDiff) return dayDiff
+    const aRank = bucheonOrder.get(a.slug)
+    const bRank = bucheonOrder.get(b.slug)
+    if (aRank !== undefined || bRank !== undefined) {
+      return (aRank ?? Number.MAX_SAFE_INTEGER) - (bRank ?? Number.MAX_SAFE_INTEGER)
+    }
+    return dateOf(b) - dateOf(a) || b.id - a.id
+  })
+  const pageSize = pageSizeFor(category)
+  const from = (page - 1) * pageSize
+  return { posts: merged.slice(from, from + pageSize), totalCount: merged.length, error }
 })
 
 export default async function Page({ searchParams }: { searchParams: Promise<BlogListParams> }) {
@@ -111,7 +129,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Blo
     .order('view_count', { ascending: false })
     .limit(3)
 
-  const totalPages = Math.ceil(totalCount / POSTS_PER_PAGE)
+  const totalPages = Math.ceil(totalCount / pageSizeFor(category))
 
   return (
     <BlogListClient
