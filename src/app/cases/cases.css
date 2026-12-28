@@ -128,7 +128,7 @@
 }
 
 /* Reserve a dedicated mobile action strip instead of covering case evidence. */
-@media(max-width:640px){
+@media(max-width:800px){
  body:has(.case-experience){padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
  body:has(.case-experience)>div.fixed:has(>[aria-label="전화 상담"]){
   left:0;right:0;bottom:0;top:auto;width:100%;box-sizing:border-box;
