@@ -42,9 +42,9 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
 export const dynamic = 'force-dynamic'
 
 const POSTS_PER_PAGE = 12
-// Keep the new regional articles in the ordinary descending-date list.
-// Their source schema contains a date (not time), so they come first
-// among posts published on that date; future publication days still lead.
+// Regional static articles share the same publication date (without a time).
+// Preserve their series order only when timestamps tie; newer database posts
+// should appear above older articles in the ordinary chronological feed.
 const bucheonOrder = new Map((staticIndex as BlogPost[])
   .filter(post => post.slug.startsWith('bucheon-'))
   .map((post, index) => [post.slug, index] as const))
@@ -106,12 +106,14 @@ const getBlogListing = cache(async (page: number, category: string) => {
   const merged = Array.from(bySlug.values()).sort((a, b) => {
     const dayDiff = kstDay(dateOf(b)) - kstDay(dateOf(a))
     if (dayDiff) return dayDiff
+    const timeDiff = dateOf(b) - dateOf(a)
+    if (timeDiff) return timeDiff
     const aRank = bucheonOrder.get(a.slug)
     const bRank = bucheonOrder.get(b.slug)
     if (aRank !== undefined || bRank !== undefined) {
       return (aRank ?? Number.MAX_SAFE_INTEGER) - (bRank ?? Number.MAX_SAFE_INTEGER)
     }
-    return dateOf(b) - dateOf(a) || b.id - a.id
+    return b.id - a.id
   })
   const pageSize = pageSizeFor(category)
   const from = (page - 1) * pageSize

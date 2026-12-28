@@ -14,6 +14,12 @@ const urls = ['collection', 'defense', 'detention']
   .flatMap((s) => JSON.parse(readFileSync(`src/data/${s}/guides.json`, 'utf8')))
   .filter((g) => recent(g.updatedAt || g.publishedAt))
   .map((g) => `https://${HOST}/blog/${g.slug}`)
+// Database-published legal columns are verified before adding to this manifest.
+// Submit their canonical URLs along with the existing curated guides.
+const powerlinkPublication = JSON.parse(readFileSync('scripts/publications/powerlink-seo-20261228.json', 'utf8'))
+const newPowerlinkUrls = powerlinkPublication.posts.filter(p => recent(p.publishedAt)).map(p => `https://${HOST}/blog/${p.slug}`)
+urls.push(...newPowerlinkUrls)
+console.log('IndexNow: verified powerlink publication URLs ' + newPowerlinkUrls.length)
 const changedRegions = JSON.parse(readFileSync('src/data/detention/regions.json','utf8')).filter(r=>recent(r.updatedAt))
 for (const r of changedRegions) urls.push(`https://${HOST}/defense/warrant/${r.slug}`)
 if (changedRegions.length) urls.push(`https://${HOST}/blog/detention-family-guides`)
