@@ -108,12 +108,63 @@ def generate_blog_page(slug, title, excerpt, body, canonical_path, breadcrumbs, 
 <html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>{e_title} | 법률사무소 로앤이</title><meta content="{e_excerpt}" name="description"/><meta content="#0b1814" name="theme-color"/><link href="/renewal/style.css" rel="stylesheet"/><link href="/renewal/cinematic.css" rel="stylesheet"/><link href="/renewal/practice.css" rel="stylesheet"/><script defer="" src="/renewal/app.js"></script><script defer="" src="/renewal/cinematic.js"></script><script defer="" src="/renewal/practice.js"></script><meta content="index,follow,max-image-preview:large" name="robots"/><link href="{canonical}" rel="canonical"/><meta content="article" property="og:type"/><meta content="ko_KR" property="og:locale"/><meta content="법률사무소 로앤이" property="og:site_name"/><meta content="{e_title} | 법률사무소 로앤이" property="og:title"/><meta content="{e_excerpt}" property="og:description"/><meta content="{canonical}" property="og:url"/><meta content="summary_large_image" name="twitter:card"/><meta content="y8B4tXoCgV9DVJRsVV5PJAj0PiSnD2oe6etWwNUriUg" name="google-site-verification"/><meta content="5995d5d81d20805936e25878f764b2917885455a" name="naver-site-verification"/><meta content="A0ED0FC2A7C12594BB1D24ED91052900" name="msvalidate.01"/><link href="/favicon.ico" rel="icon"/><script type="application/ld+json">{jsonld}</script><script defer="" src="/renewal/analytics.js"></script></head><body class="">{HEADER_NAV}<main><section class="subhero detail-hero"><div class="breadcrumb">{''.join(f'<a href="{b["url"]}">{html.escape(b["name"])}</a>' + (' / ' if i < len(breadcrumbs)-1 else '') for i, b in enumerate(breadcrumbs))}</div><span class="eyebrow">ROH &amp; LEE / {html.escape(category)}</span><h1>{e_title}</h1><p>{e_excerpt}</p></section><article class="rich-section"><div class="rich-copy">{body_html}</div></article>{CONTACT_SECTION}</main>{FOOTER}</body></html>'''
 
 
+def validate_perspective(data_file, slug, title, body):
+    """Validate that defense guides are written from suspect/defendant perspective,
+    not victim perspective. Returns list of warnings."""
+    warnings = []
+    if 'defense' not in data_file:
+        return warnings  # Only check defense guides
+
+    # Victim-action phrases that should NOT appear in defense guides
+    # (피의자/피고인이 읽는 글에 "고소하세요" 같은 피해자 행동 안내가 있으면 안 됨)
+    victim_instructions = [
+        '고소하세요', '고소를 진행하', '고소장을 작성하', '고소장을 제출하',
+        '신고하세요', '피해 신고를 하', '피해 접수를 하',
+        '피해자가 직접 고소', '피해자분은 고소',
+    ]
+    for phrase in victim_instructions:
+        if phrase in body:
+            warnings.append(f'PERSPECTIVE: "{phrase}" found in defense guide {slug} — defense guides should be for suspects/defendants, not victims')
+
+    return warnings
+
+
+def assign_author(data_file, slug, title):
+    """Auto-assign author based on content category.
+    이유림: 성범죄, 스토킹, 디지털성범죄, 피해자 대리
+    노채은: 구치소 접견, 재산범죄, 사기·횡령, 보이스피싱, 채권추심, 피의자·피고인 형사
+    """
+    # Detention guides → 노채은
+    if 'detention' in data_file:
+        return '노채은'
+
+    # Collection guides → 노채은
+    if 'collection' in data_file:
+        return '노채은'
+
+    # Defense guides — check by topic
+    if 'defense' in data_file:
+        # 성범죄 혐의 대응 (d03- prefix) → 이유림
+        if slug.startswith('d03-'):
+            return '이유림'
+        # Everything else in defense → 노채은
+        return '노채은'
+
+    # Case guides — check by topic
+    sex_keywords = ['성범죄', '성폭력', '강제추행', '스토킹', '촬영', '딥페이크', 'lgbtq', '성소수자']
+    if any(kw in title for kw in sex_keywords):
+        return '이유림'
+
+    return '노채은'
+
+
 def process_guides(data_file, url_prefix, bc_parent_name, bc_parent_url, category):
     """Process a JSON guide file and generate static pages."""
     with open(os.path.join(DATA_DIR, data_file)) as f:
         guides = json.load(f)
 
     count = 0
+    perspective_warnings = []
     for g in guides:
         slug = g.get('slug', '')
         title = g.get('title', '')
@@ -133,6 +184,13 @@ def process_guides(data_file, url_prefix, bc_parent_name, bc_parent_url, categor
         if not body or not title:
             continue
 
+        # Validate perspective (defense guides must be suspect/defendant POV)
+        warnings = validate_perspective(data_file, slug, title, body)
+        perspective_warnings.extend(warnings)
+
+        # Auto-assign author
+        author = assign_author(data_file, slug, title)
+
         canonical_path = f'{url_prefix}/{slug}'
         out_dir = os.path.join(BASE_DIR, url_prefix.lstrip('/'), slug)
         os.makedirs(out_dir, exist_ok=True)
@@ -149,6 +207,11 @@ def process_guides(data_file, url_prefix, bc_parent_name, bc_parent_url, categor
         with open(out_file, 'w') as f:
             f.write(page_html)
         count += 1
+
+    if perspective_warnings:
+        print(f'\n⚠️  Perspective warnings ({len(perspective_warnings)}):')
+        for w in perspective_warnings:
+            print(f'  {w}')
 
     return count
 
