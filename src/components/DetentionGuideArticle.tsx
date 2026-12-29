@@ -1,6 +1,6 @@
 import { firmEntity, lawyerReference } from '@/lib/lawyer-identity'
 import GuideConsultationButton from './GuideConsultationButton'
-import Link from 'next/link'
+import Link from '@/components/PublicLink'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { detentionGuides, GUIDE_BASE, type DetentionGuide } from '@/lib/detention-guides'

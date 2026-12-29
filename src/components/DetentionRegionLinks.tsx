@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/PublicLink'
 import { detentionRegions, detentionRegionHref } from '@/lib/detention-regions'
 export default function DetentionRegionLinks({ compact = false }: { compact?: boolean }) {
   return <section aria-label="구치소·유치장별 구속 대응" className={compact ? 'mb-10 bg-[#183a2c] text-[#f7f7f2] p-5 sm:p-8' : 'bg-[#183a2c] text-[#f7f7f2] p-6 sm:p-10'}>

@@ -84,20 +84,20 @@ const nextConfig = {
         destination: '/centers/corporate',
         statusCode: 301,
       },
-      // 중복 블로그 글 통합 리다이렉트
+      // Redirect only obsolete English aliases. Keep existing Korean articles on their own URLs.
       {
-        source: '/blog/:slug(.*중고거래.*사기.*환불.*|.*secondhand.*fraud.*refund.*)',
-        destination: '/blog/secondhand-trade-fraud-prosecution',
+        source: '/blog/:slug(.*secondhand.*fraud.*refund.*|secondhand-trade-fraud-prosecution)',
+        destination: '/blog/'+encodeURIComponent('중고거래-사기-당했을-때-환불받는-방법'),
         statusCode: 301,
       },
       {
-        source: '/blog/:slug(.*국선변호사.*활용.*|.*public-defender-usage.*)',
-        destination: '/blog/sexual-violence-victim-public-defender',
+        source: '/blog/:slug(.*public-defender-usage.*|sexual-violence-victim-public-defender)',
+        destination: '/blog/'+encodeURIComponent('성범죄-피해자-국선변호사-제도-완벽-가이드'),
         statusCode: 301,
       },
       {
-        source: '/blog/:slug(.*개인회생.*신청.*자격.*가능.*|.*personal-rehabilitation-eligibility.*)',
-        destination: '/blog/personal-rehabilitation-procedure',
+        source: '/blog/:slug(.*personal-rehabilitation-eligibility.*|personal-rehabilitation-procedure)',
+        destination: '/blog/'+encodeURIComponent('개인회생-신청-자격과-절차-총정리'),
         statusCode: 301,
       },
       {

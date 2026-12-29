@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/PublicLink'
 import { EditableText } from '@/components/Editable'
 import { defenseNav, victimNav, collectionNav, cryptoNav, businessNav } from '@/data/practice/nav'
 

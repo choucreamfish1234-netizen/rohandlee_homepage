@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import RenewalHeader from './RenewalHeader'
-import Link from 'next/link'
+import Link from '@/components/PublicLink'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useConsultation } from './ConsultationProvider'

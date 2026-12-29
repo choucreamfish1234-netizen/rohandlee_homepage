@@ -1,5 +1,5 @@
 import { getCuratedMetadata } from '@/lib/page-metadata'
-import Link from 'next/link'
+import Link from '@/components/PublicLink'
 import type { Metadata } from 'next'
 import { detentionGuides } from '@/lib/detention-guides'
 import { detentionRegions, detentionRegionHref } from '@/lib/detention-regions'

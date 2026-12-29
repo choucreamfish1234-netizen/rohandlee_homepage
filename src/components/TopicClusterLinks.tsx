@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/PublicLink'
 import { type Topic, type ClusterLink, authorProfile, topicBlogHref, topicCasesHref, selectTopicCases, selectTopicPosts } from '@/lib/topic-clusters'
 import { SELF_DEFENSE_CASE_SLUG, SELF_DEFENSE_CASE_TITLE, selfDefenseCaseHref } from '@/lib/original-cases'
 import { getTopicCatalog } from '@/lib/topic-cluster-data'
