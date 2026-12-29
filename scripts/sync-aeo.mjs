@@ -27,6 +27,9 @@ const related = {
 const release = process.env.ROHANDLEE_MULTISITE_RELEASE==='1' && process.env.VERCEL_ENV==='production'
 const manifest=JSON.parse(readFileSync('src/data/multisite-release-routes.json','utf8'))
 function direct(href) {
+ if(href==='/#lawyers')return '/#bp-lawyers'
+ if(href==='/defense/warrant#detention-regions')return '/blog/detention-family-guides'
+ if(href==='/centers/financial-fraud#issues')return 'https://rohandlee-finance.com/#bp-types'
  const key=href.split(/[?#]/)[0]
  const url=related[key] || (key.startsWith('/centers/sexual-crime/')&&!key.includes('/guide/')&&manifest.protect[key]?'https://rohandlee-protect.com'+key:/^\/(?:defense|civil|family|collection|crypto)(?:\/|$)/.test(key)&&manifest.general[key]?'https://rohandlee-defense.com'+key:null)
  return url?url+href.slice(key.length):href
@@ -158,6 +161,16 @@ for (const { source, destination } of routes) {
     html = html.replace(/(<meta[^>]*name="naver-site-verification"[^>]*>)/, `$1<meta content="${BING_VERIFICATION}" name="msvalidate.01"/>`)
   }
   html = html.replace(/<script type="application\/ld\+json" data-aeo="">[\s\S]*?<\/script>/g, '')
+  // These archived documents expose no FAQ section. Do not advertise invisible Q&As.
+  if(/\/foreign-victim\//.test(source))html=html.replace(/(<script\b[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g,(all,open,raw,close)=>{
+    if(!raw.includes('"FAQPage"'))return all
+    const data=JSON.parse(raw)
+    if(!Array.isArray(data))return all
+    const kept=data.filter(n=>n['@type']!=='FAQPage'||n.mainEntity?.every(q=>html.slice(html.indexOf('<body')).includes(q.name)))
+    return kept.length?open+ld(kept)+close:''
+  })
+  if(source==='/privacy'||source==='/terms')html=html.replaceAll('href="#contact"','href="/#contact"')
+  html=html.replaceAll('https://rohandlee-finance.com/#issues','https://rohandlee-finance.com/#bp-types')
   html = enrichLegalService(html)
   if(release) html=html.replace(/(<a\b[^>]*?\bhref=")(?:https:\/\/lawfirmrohandlee\.com)?(\/[^"]*)"/gi,(match,pre,path)=>direct(path)===path?match:pre+direct(path)+'"')
   html=html.replace(/( \| 법률사무소 로앤이)\1(?=<\/title>|["'])/g,'$1')

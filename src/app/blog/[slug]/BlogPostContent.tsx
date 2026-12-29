@@ -177,7 +177,7 @@ export default function BlogPostContent({ slug, initialPost }: { slug: string; i
         {/* Content - Rich Markdown */}
         <div className="blog-content">
           <ReactMarkdown
-            remarkPlugins={[remarkGfm]}
+            remarkPlugins={[[remarkGfm, { singleTilde: false }]]}
             components={{
               // The article title above is the only H1, even if stored Markdown starts with "# 제목".
               h1: ({ children }) => {

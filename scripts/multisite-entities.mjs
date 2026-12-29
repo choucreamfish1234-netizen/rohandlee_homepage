@@ -13,7 +13,7 @@ const meta={
  protect:['성범죄 피해자 변호사 | 강간·스토킹·불법촬영 피해 대응 | 로앤이','이유림 대표변호사가 성범죄·관계폭력 피해자의 고소와 조사 동행, 보호조치를 안내합니다. 강간·준강간, 강제추행, 스토킹, 불법촬영 피해별 법률정보와 수행 사례를 살펴보세요.'],
  finance:['사기 피해자 변호사 | 금융·재산범죄와 보이스피싱 피해금 회복 | 로앤이','노채은 대표변호사가 투자사기·전세사기·코인사기와 횡령·배임 등 재산범죄 피해자의 고소, 가압류, 민사소송과 보이스피싱 피해금 회복 절차를 안내합니다.'],
  justice:['폭행·협박·학교폭력 피해자 변호사 | 종합범죄 피해자 전문센터 | 로앤이','폭행·상해, 협박, 학교폭력 피해자와 범죄피해 유족을 위한 법률정보와 수행 사례를 살펴보세요. 신고 이후의 보호조치, 형사절차와 손해배상을 안내합니다.'],
- general:['부천·인천 형사변호사 | 구속영장·구치소 접견·민사소송 | 로앤이 민형사종합법률센터','부천·인천에서 여성변호사 상담을 찾는 분께 구속영장실질심사와 구치소 접견, 부동산·임대차, 이혼·상속 및 채권추심 절차를 안내합니다.']
+ general:['부천·인천 형사변호사 | 구속영장·구치소 접견·민사소송 | 로앤이','부천·인천에서 여성변호사 상담을 찾는 분께 구속영장실질심사와 구치소 접견, 부동산·임대차, 이혼·상속 및 채권추심 절차를 안내합니다.']
 };
 const types=(n,t)=>[n?.['@type']].flat().includes(t);
 const firstPublished=new Set(['/legal-information/impersonation-after-breakup','/legal-information/extortion-after-transfer','/civil/eviction']);
@@ -26,6 +26,7 @@ const identity=x=>{
  return x;
 };
 export function connectGraph(html,nodes,sites,site,route,canon,clean,esc){
+ html=html.replaceAll('href="/#lawyers"','href="/#bp-lawyers"').replaceAll('https://rohandlee-finance.com/#issues','https://rohandlee-finance.com/#bp-types');
  const home='https://'+sites[site].host+'/',id=home+'#legalservice',root=route==='/',label=sites[site].label;
  const find=t=>nodes.find(x=>types(x,t));
  const ensure=t=>{const prev=find(t);if(prev)return prev;const entry={'@type':t};nodes.push(entry);return entry};

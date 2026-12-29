@@ -6,6 +6,16 @@ import { useConsultation } from './ConsultationProvider'
 import columns from '@/data/renewal-navigation.json'
 import './renewal-header.css'
 
+import { migratedDestination } from '@/lib/multisite-migrations'
+
+function navTarget(href:string) {
+  if(href==='/defense/warrant#detention-regions')return '/blog/detention-family-guides'
+  const [path,fragment]=href.split('#')
+  const to=migratedDestination(path)
+  if(!to)return href
+  return to+(fragment?'#'+(fragment==='issues'&&path==='/centers/financial-fraud'?'bp-types':fragment):'')
+}
+
 export default function RenewalHeader() {
   const [open, setOpen] = useState(false)
   const root = useRef<HTMLElement>(null)
@@ -33,12 +43,12 @@ export default function RenewalHeader() {
       <a className="renewal-brand" href="/"><img src="/renewal/assets/logo.svg" alt="법률사무소 로앤이" width="453" height="95" /></a>
       <button ref={toggle} type="button" className="renewal-menu" aria-expanded={open} aria-controls="renewal-navigation" onClick={() => setOpen(!open)}>{open ? '닫기 −' : '메뉴 +'}</button>
       <nav id="renewal-navigation" aria-label="주 메뉴" className={open ? 'is-open' : ''}>
-        <a href="/defense">형사 사건 대응</a>
-        <a href="/defense/warrant#detention-regions">구치소·유치장 대응</a>
+        <a href={navTarget("/defense")}>형사 사건 대응</a>
+        <a href="/blog/detention-family-guides">구치소·유치장 대응</a>
         <details className="renewal-mega"><summary>업무 분야 <span>+</span></summary><div className="renewal-mega-content">
-          {columns.map((column, i) => <div className="renewal-mega-column" key={i}>{column.map((link, j) => <a className={j === 0 ? 'renewal-mega-title' : ''} href={link.href} key={link.href}>{link.label}</a>)}</div>)}
+          {columns.map((column, i) => <div className="renewal-mega-column" key={i}>{column.map((link, j) => <a className={j === 0 ? 'renewal-mega-title' : ''} href={navTarget(link.href)} key={link.href}>{link.label}</a>)}</div>)}
         </div></details>
-        <a href="/#lawyers">변호사 소개</a>
+        <a href="/#bp-lawyers">변호사 소개</a>
         <a href="/centers">피해자 전문센터 ↗</a>
         <a href="/cases" aria-current={pathname === '/cases' ? 'page' : undefined}>성공사례</a>
         <a href="/blog" aria-current={pathname === '/blog' ? 'page' : undefined}>법률상식</a>

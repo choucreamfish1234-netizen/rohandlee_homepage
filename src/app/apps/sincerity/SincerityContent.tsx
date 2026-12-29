@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { useAdmin } from '@/components/AdminMode'
 
 /* ─── Animation variants ─── */
@@ -402,7 +402,7 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
       className="border-b border-[#F0F0F0]"
     >
       <button
-        onClick={() => setOpen(!open)}
+        aria-expanded={open} onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between py-5 text-left"
       >
         <span className="text-[15px] font-medium text-[#111111] pr-4">{q}</span>
@@ -415,19 +415,15 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 9l-7 7-7-7" />
         </svg>
       </button>
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="overflow-hidden"
-          >
-            <p className="pb-5 text-sm text-[#444444] leading-relaxed">{a}</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <motion.div
+        initial={false}
+        animate={{ height: open ? 'auto' : 0, opacity: open ? 1 : 0 }}
+        aria-hidden={!open}
+        transition={{ duration: 0.2, ease: 'easeOut' }}
+        className="overflow-hidden"
+      >
+        <p className="pb-5 text-sm text-[#444444] leading-relaxed">{a}</p>
+      </motion.div>
     </motion.div>
   )
 }

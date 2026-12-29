@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import SincerityContent from './SincerityContent'
 
 export const metadata: Metadata = {
-  title: '진심의무게 - AI 탄원서 작성 서비스 | 법률사무소 로앤이',
+  title: {absolute:'진심의무게 - AI 탄원서 작성 서비스 | 법률사무소 로앤이'},
   description:
     '성범죄·재산범죄 피해자를 위한 AI 엄벌 탄원서 작성 도우미. 3분이면 완성. 이유림·노채은 변호사가 직접 검수합니다. 무료 작성, Word 다운로드.',
   keywords: [
@@ -32,7 +32,9 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'SoftwareApplication',
+      '@type': ['SoftwareApplication','WebApplication'],
+      '@id':'https://lawfirmrohandlee.com/apps/sincerity#application',
+      url:'https://lawfirmrohandlee.com/apps/sincerity',
       name: '진심의무게',
       applicationCategory: 'LegalService',
       operatingSystem: 'Web',
@@ -45,7 +47,7 @@ const jsonLd = {
         description: 'AI 탄원서 작성 및 Word 다운로드 무료',
       },
       provider: {
-        '@type': 'LegalService',
+        '@type': 'LegalService', '@id':'https://lawfirmrohandlee.com/#legalservice',
         name: '법률사무소 로앤이',
         telephone: '032-207-8788',
         address: {
@@ -58,16 +60,16 @@ const jsonLd = {
       creator: [
         {
           '@type': 'Person',
-          name: '이유림',
+          name: '이유림', '@id':'https://lawfirmrohandlee.com/lawyers/lee-yurim',
           jobTitle: '대표변호사',
-          worksFor: { '@type': 'LegalService', name: '법률사무소 로앤이' },
+          worksFor: { '@type': 'LegalService', '@id':'https://lawfirmrohandlee.com/#legalservice', name: '법률사무소 로앤이' },
           knowsAbout: ['성범죄 피해자 변호', '탄원서', '형사고소'],
         },
         {
           '@type': 'Person',
-          name: '노채은',
+          name: '노채은', '@id':'https://lawfirmrohandlee.com/lawyers/roh-chaeeun',
           jobTitle: '대표변호사',
-          worksFor: { '@type': 'LegalService', name: '법률사무소 로앤이' },
+          worksFor: { '@type': 'LegalService', '@id':'https://lawfirmrohandlee.com/#legalservice', name: '법률사무소 로앤이' },
           knowsAbout: [
             '재산범죄 피해자 변호',
             '사기 횡령 배임',
@@ -75,6 +77,12 @@ const jsonLd = {
           ],
         },
       ],
+    },
+    {
+      '@type': 'Service', '@id':'https://lawfirmrohandlee.com/apps/sincerity#service',
+      name:'진심의무게',url:'https://lawfirmrohandlee.com/apps/sincerity',
+      provider:{'@id':'https://lawfirmrohandlee.com/#legalservice'},
+      availableChannel:{'@type':'ServiceChannel',serviceUrl:'https://lawfirmrohandlee.com/apps/sincerity'},
     },
     {
       '@type': 'FAQPage',
