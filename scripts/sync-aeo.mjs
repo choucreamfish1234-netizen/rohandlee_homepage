@@ -1,5 +1,5 @@
 import { withLegalDirectory } from './legal-directory.mjs'
-import { retiredForeignPaths, archiveOnly, replaceOldLinks } from '../src/lib/retired-centers.mjs'
+import { archiveOnly, replaceOldLinks } from '../src/lib/retired-centers.mjs'
 import { withGeneralMobile } from './general-mobile.mjs'
 // AEO(답변 엔진) 보강 — 리뉴얼 정적 문서의 화면 디자인은 건드리지 않는다.
 // 1) 기존 FAQ 아코디언(.rich-faq)에 scripts/aeo/faq-additions.json 항목을 같은 마크업으로 추가
@@ -175,7 +175,7 @@ for (const { source, destination } of routes) {
     html=withLegalDirectory(replaceOldLinks(html),source)
     html=html.replace(/<link\b[^>]*\bhreflang=[^>]+>/gi,tag=>{
       const href=tag.match(/\bhref=["']([^"']+)/i)?.[1]
-      return href && retiredForeignPaths.has(href.replace(/^https:\/\/lawfirmrohandlee\.com/,'').replace(/\/$/,''))?'':tag
+      return href && archiveOnly.has(href.replace(/^https:\/\/lawfirmrohandlee\.com/,'').replace(/\/$/,''))?'':tag
     })
     if(archiveOnly.has(source)){
       html=html.replace(/<meta\b(?=[^>]*name=["'](?:robots|googlebot|yeti|bingbot)["'])[^>]*>/gi,'')

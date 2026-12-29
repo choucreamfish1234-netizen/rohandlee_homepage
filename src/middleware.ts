@@ -1,5 +1,5 @@
 import { directoryPath, legalDirectory } from './lib/legal-directory.mjs'
-import { retiredForeignPaths, archiveOnly } from './lib/retired-centers.mjs'
+import { archiveOnly } from './lib/retired-centers.mjs'
 import archived from './data/renewal-routes.json'
 import caseRoutes from './data/legacy-case-routes.json'
 import { NextRequest, NextResponse } from 'next/server'
@@ -24,13 +24,15 @@ function finish(res:NextResponse){if(!live){res.headers.set('X-Robots-Tag','noin
 export function middleware(req:NextRequest){
  const p=req.nextUrl.pathname.replace(/\/$/,'')||'/'
  const host=(req.headers.get('host')||'').split(':')[0].toLowerCase()
- if(retiredForeignPaths.has(p) || retiredForeignPaths.has(directories.get(p.replace(/\/index(?:\.html)?$/i,'')) || '')){
+ const source=directories.get(p.replace(/\/index(?:\.html)?$/i,'')) || ''
+ const oldPreview=/^\/(?:renewal\/(?:review-before\/(?:home|drugs)|[^/]+-draft-preview)|design-review\/mobile(?:\/index)?)(?:\.html)?$/.test(p)
+ if(live && (archiveOnly.has(p) || archiveOnly.has(source) || oldPreview)){
   return new NextResponse(null,{status:410,headers:{'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store'}})
  }
  // Retire only the mixed listing, including old bookmarks and pager URLs.
  // Individual posts, cover assets, admin and the publication pipeline stay live.
  if((req.method==='GET'||req.method==='HEAD') &&
-    (p==='/blog'||/^\/renewal\/pages\/blog(?:\/index(?:\.html)?)?$/.test(p))){
+    (p==='/case-guides'||source==='/case-guides'||p==='/blog'||/^\/renewal\/pages\/blog(?:\/index(?:\.html)?)?$/.test(p))){
   const site=hosts[host]||'hub'
   const target=site==='hub'?legalDirectory('',req.nextUrl.searchParams.get('category')||''):directoryPath
   const url=new URL(target,live?'https://'+domains[site]:req.url)
@@ -51,7 +53,7 @@ export function middleware(req:NextRequest){
    }
   }
   // Keep bookmarked copies readable without advertising them in search.
-  if(archiveOnly.has(p) || p.startsWith('/renewal/pages/') || p.startsWith('/renewal/review-before/') ||
+  if(p.startsWith('/renewal/pages/') || p.startsWith('/renewal/review-before/') ||
     p.startsWith('/design-review/') || /^\/renewal\/[^/]+-draft-preview(?:\.html)?$/.test(p)){
    const res=NextResponse.next()
    res.headers.set('X-Robots-Tag','noindex, follow')

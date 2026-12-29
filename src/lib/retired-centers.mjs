@@ -7,6 +7,7 @@ const general = 'https://rohandlee-defense.com'
 
 export const centerMoves = new Map([
   ['/centers', hub + '/'],
+  ['/case-guides', hub + '/legal-information'],
   ['/centers/columns', hub + '/legal-information'],
   ['/centers/sexual-crime', protect + '/'],
   ['/centers/sexual-crime-blog', protect + '/legal-information'],
@@ -30,7 +31,7 @@ export const centerMoves = new Map([
   ['/real-estate', general + '/civil/real-estate'],
 ])
 
-// No matching replacement. Keep the underlying records readable from bookmarks.
+// No matching replacement. Keep source records for restoration, serve Gone on public routes.
 // New practice pages must be opted in explicitly rather than inheriting a broad exclusion.
 export const retiredForeignPaths = new Set(['en','zh','vi','centers'].flatMap(lang =>
   ['sexual-crime','stalking','fraud','violence','rental-fraud','wage-theft',
@@ -39,6 +40,8 @@ export const retiredForeignPaths = new Set(['en','zh','vi','centers'].flatMap(la
 
 export const archiveOnly = new Set([
   ...retiredForeignPaths,
+  ...['dating-app','drug-facilitated','guide/evidence','guide/privacy','guide/process',
+      'hate-crime','outing-blackmail','revenge-porn','sexual-violence'].map(slug => '/centers/lgbtq-crime/' + slug),
   '/centers/corporate', '/centers/foreign-victim', '/centers/lgbtq-crime',
   ...['en','vi','zh','fr','ja'].map(lang => '/' + lang + '/foreign-victim'),
   '/administrative', '/labor', '/civil/labor',
