@@ -1,5 +1,5 @@
 import { directoryPath, legalDirectory } from './lib/legal-directory.mjs'
-import { archiveOnly } from './lib/retired-centers.mjs'
+import { retiredForeignPaths, archiveOnly } from './lib/retired-centers.mjs'
 import archived from './data/renewal-routes.json'
 import caseRoutes from './data/legacy-case-routes.json'
 import { NextRequest, NextResponse } from 'next/server'
@@ -24,6 +24,9 @@ function finish(res:NextResponse){if(!live){res.headers.set('X-Robots-Tag','noin
 export function middleware(req:NextRequest){
  const p=req.nextUrl.pathname.replace(/\/$/,'')||'/'
  const host=(req.headers.get('host')||'').split(':')[0].toLowerCase()
+ if(retiredForeignPaths.has(p) || retiredForeignPaths.has(directories.get(p.replace(/\/index(?:\.html)?$/i,'')) || '')){
+  return new NextResponse(null,{status:410,headers:{'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store'}})
+ }
  // Retire only the mixed listing, including old bookmarks and pager URLs.
  // Individual posts, cover assets, admin and the publication pipeline stay live.
  if((req.method==='GET'||req.method==='HEAD') &&

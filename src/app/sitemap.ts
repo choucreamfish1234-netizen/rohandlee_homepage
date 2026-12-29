@@ -1,4 +1,4 @@
-import { archiveOnly } from '@/lib/retired-centers.mjs'
+import { retiredForeignPaths, archiveOnly } from '@/lib/retired-centers.mjs'
 import multisiteIndexable from '@/data/multisite-indexable.json'
 import multisiteRoutes from '@/data/multisite-release-routes.json'
 import { migratedDestination } from '@/lib/multisite-migrations'
@@ -84,22 +84,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     })),
-    ...['en', 'zh', 'vi'].flatMap(locale => [
-      { url: `${baseUrl}/${locale}/foreign-victim`, lastModified: '2026-09-28', changeFrequency: 'monthly' as const, priority: 0.8 },
-      ...['sexual-crime', 'stalking', 'fraud', 'violence', 'rental-fraud', 'wage-theft'].map(slug => ({
-        url: `${baseUrl}/${locale}/foreign-victim/${slug}`,
-        lastModified: '2026-09-28',
-        changeFrequency: 'monthly' as const,
-        priority: 0.7,
-      })),
-      ...['report', 'visa', 'process'].map(slug => ({
-        url: `${baseUrl}/${locale}/foreign-victim/guide/${slug}`,
-        lastModified: '2026-09-28',
-        changeFrequency: 'monthly' as const,
-        priority: 0.6,
-      })),
-    ]),
-
     { url: `${baseUrl}/lawyers/lee-yurim`, lastModified: '2026-12-20', changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/lawyers/roh-chaeeun`, lastModified: '2026-12-20', changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/lawyers`, lastModified: '2026-12-20', changeFrequency: 'monthly', priority: 0.8 },
@@ -183,7 +167,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const indexable=new Set(multisiteIndexable.hub.map(normalize))
     const result=pages.filter(page=>{const p=new URL(page.url).pathname;return !archiveOnly.has(p)&&!migratedDestination(p)&&(!Object.prototype.hasOwnProperty.call(multisiteRoutes.hub,p)||indexable.has(normalize(page.url)))})
     const combined:MetadataRoute.Sitemap=[...result,...multisiteIndexable.hub.map(url=>({url}))]
-    return Array.from(new Map(combined.map(page=>[normalize(page.url),page])).values())
+    return Array.from(new Map(combined.filter(page=>!retiredForeignPaths.has(normalize(new URL(page.url).pathname))).map(page=>[normalize(page.url),page])).values())
   }
   return pages
 }
