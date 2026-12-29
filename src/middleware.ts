@@ -26,6 +26,13 @@ export function middleware(req:NextRequest){
  const host=(req.headers.get('host')||'').split(':')[0].toLowerCase()
  const source=directories.get(p.replace(/\/index(?:\.html)?$/i,'')) || ''
  const oldPreview=/^\/(?:renewal\/(?:review-before\/(?:home|drugs)|[^/]+-draft-preview)|design-review\/mobile(?:\/index)?)(?:\.html)?$/.test(p)
+ // Also reject direct HTML, alternate encodings and directory aliases of withdrawn posts.
+ let decoded=p
+ try{ decoded=decodeURIComponent(p) }catch{}
+ const blogAlias=decoded.replace(/^\/renewal\/pages\//,'/').replace(/(?:\/index(?:\.html)?|\.html|\/)$/i,'')
+ if(blogAlias.startsWith('/blog/')&&archiveOnly.has(blogAlias)){
+  return new NextResponse(null,{status:410,headers:{'X-Robots-Tag':'noindex, nofollow','Cache-Control':'private, no-store'}})
+ }
  if(live && (archiveOnly.has(p) || archiveOnly.has(source) || oldPreview)){
   return new NextResponse(null,{status:410,headers:{'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store'}})
  }

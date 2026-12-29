@@ -34,6 +34,7 @@ function collect(node, out) {
   if (['Article', 'BlogPosting', 'NewsArticle'].includes(node['@type'])) out.push(node)
   if (node['@graph']) collect(node['@graph'], out)
 }
+import { archiveOnly, centerMoves } from '../src/lib/retired-centers.mjs'
 const posts = []
 for (const {source, destination} of routes) {
   if (!/^\/blog\/[^/]+$/.test(source)) continue
@@ -59,5 +60,5 @@ for (const {source, destination} of routes) {
 }
 assert.ok(posts.length > 0, 'Static blog catalog must contain at least one article')
 assert.equal(new Set(posts.map(p => p.slug)).size, posts.length, 'Duplicate static post slugs')
-writeFileSync('src/data/static-blog-index.json', JSON.stringify(posts) + '\n')
+writeFileSync('src/data/static-blog-index.json', JSON.stringify(posts.filter(p=>!archiveOnly.has('/blog/'+p.slug)&&!centerMoves.has('/blog/'+p.slug))) + '\n')
 console.log('Static blog article index: ' + posts.length + ' articles')

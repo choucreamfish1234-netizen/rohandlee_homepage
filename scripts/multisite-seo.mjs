@@ -36,7 +36,7 @@ export function enhanceSeo(html,site,route,release){
    if(!node||typeof node!=='object'||type(node,'Review')||type(node,'AggregateRating'))continue;
    if(type(node,'FAQPage')){if(!faq.length)found.push(scrub(node));continue;}
    if(type(node,'LegalService')){existingFirm={...existingFirm,...scrub(node)};continue;}
-   if(type(node,'Article') && (site==='protect'||site==='finance'||site==='general') && (/^\/legal-information\//.test(route)||/^\/(?:civil|defense|crypto)\//.test(route))){
+   if(type(node,'Article') && !(site==='general' && route.startsWith('/legal-information/d') && node.author) && (site==='protect'||site==='finance'||site==='general') && (/^\/legal-information\//.test(route)||/^\/(?:civil|defense|crypto)\//.test(route))){
     const person=site==='protect'?['이유림','lee-yurim']:['노채은','roh-chaeeun'];
     node.author={'@type':'Person',name:person[0],jobTitle:'대표변호사',url:hub+'/lawyers/'+person[1]};
    }

@@ -5,7 +5,9 @@ const finance = 'https://rohandlee-finance.com'
 const justice = 'https://rohandlee-justice.com'
 const general = 'https://rohandlee-defense.com'
 
+import {transferred,hiddenSlugs} from './defense-transfer.mjs'
 export const centerMoves = new Map([
+  ...transferred.map(([slug])=>['/blog/'+slug, general+'/legal-information/'+slug]),
   ['/centers', hub + '/'],
   ['/case-guides', hub + '/legal-information'],
   ['/centers/columns', hub + '/legal-information'],
@@ -40,6 +42,7 @@ export const retiredForeignPaths = new Set(['en','zh','vi','centers'].flatMap(la
 
 export const archiveOnly = new Set([
   ...retiredForeignPaths,
+  ...hiddenSlugs.map(slug=>'/blog/'+slug),
   ...['dating-app','drug-facilitated','guide/evidence','guide/privacy','guide/process',
       'hate-crime','outing-blackmail','revenge-porn','sexual-violence'].map(slug => '/centers/lgbtq-crime/' + slug),
   '/centers/corporate', '/centers/foreign-victim', '/centers/lgbtq-crime',

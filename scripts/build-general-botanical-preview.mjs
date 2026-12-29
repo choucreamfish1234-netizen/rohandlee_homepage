@@ -98,7 +98,27 @@ for(const t of allTopics){
  const schema=[{'@type':'Article',headline:a.title,description:a.answer,url:domain+t.url,publisher:{'@id':org['@id']},inLanguage:'ko-KR',citation:a.sources.map(([name,url])=>({'@type':'CreativeWork',name,url}))},{'@type':'FAQPage',mainEntity:a.faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))},{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'로앤이 민·형사 종합법률센터',item:domain+'/'},{'@type':'ListItem',position:2,name:t.c.name,item:domain+t.c.url},{'@type':'ListItem',position:3,name:a.title,item:domain+t.url}]}];
  write(t.url,page(t.url,a.title+' | 로앤이',a.answer,body,schema));
 }
-write('/legal-information',page('/legal-information','센터별 법률정보 | 로앤이 민·형사 종합법률센터','다섯 전문센터의 사건별 상담 준비 안내.',innerHero('센터별 법률정보','필요한 업무 분야를 선택해 안내를 확인해요.','', 'botanical')+centers.map(c=>section('legal-'+c.key,c.name,'',topicCards(allTopics.filter(t=>t.c===c)))).join('')+contact));
+import { transferred } from '../src/lib/defense-transfer.mjs'
+const readingGroups=new Map()
+for(const [slug,group] of transferred){
+ const raw=fs.readFileSync('public/renewal/pages/blog/'+slug+'/index.html','utf8')
+ const url='/legal-information/'+slug
+ const graph=[...raw.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].flatMap(m=>{const d=JSON.parse(m[1]);return d['@graph']||d})
+ const original=graph.find(n=>n.headline&&n['@type']?.includes('Article'))
+ const title=strip(raw.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1]||'')
+ const copy=raw.match(/<article[^>]*>([\s\S]*?)<\/article>/i)?.[1]
+ if(!original||!title||!copy)throw Error('Missing source for '+slug)
+ const {datePublished,dateModified,author,description,image}=original
+ const authorName=author?.name||brand
+ const data={'@type':'Article',headline:title,url:domain+url,datePublished,dateModified,description,image,author:author||{'@type':'Organization',name:brand}}
+ const crumb='<nav class="general-breadcrumb"><a href="/">홈</a> / <a href="/legal-information">법률정보</a> / '+esc(group)+'</nav>'
+ const body='<article class="general-reading"><p class="general-note">'+esc(authorName)+(datePublished?' · '+esc(datePublished.slice(0,10)):'')+'</p>'+copy+'</article>'
+ write(url,page(url,title+' | 로앤이',description||title,innerHero(title,group,crumb,'lounge')+section('guide','사건별 안내','',body)+contact,[data]))
+ if(!readingGroups.has(group))readingGroups.set(group,[])
+ readingGroups.get(group).push('<p>'+link(url,title)+'</p>')
+}
+const readings=section('criminal-guides','형사사건 법률정보','관심 있는 주제를 열어 글을 선택하세요.','<div class="bp-faq-grid">'+[...readingGroups].map(([name,links])=>'<details><summary>'+esc(name)+' ('+links.length+')</summary><div class="bp-prose">'+links.join('')+'</div></details>').join('')+'</div>')
+write('/legal-information',page('/legal-information','센터별 법률정보 | 로앤이 민·형사 종합법률센터','다섯 전문센터의 사건별 상담 준비 안내.',innerHero('센터별 법률정보','필요한 업무 분야를 선택해 안내를 확인해요.','', 'botanical')+centers.map(c=>section('legal-'+c.key,c.name,'',topicCards(allTopics.filter(t=>t.c===c)))).join('')+readings+contact));
 write('/cases',page('/cases','실제 수행 사례 | 로앤이 민·형사 종합법률센터','로앤이 기존 공개 기록의 관련 사례 검색.',innerHero('실제 수행 사례','업무 분야와 결과별로 기존 공개 사례를 찾아보세요.','', 'lounge')+caseSection(cases,true)+contact));
 for(const c of cases){write(c.path,page(c.path,c.title+' | 로앤이 실제 수행 사례',c.summary||c.title,innerHero(c.title,c.result,'<nav class="general-breadcrumb"><a href="/">홈</a> / <a href="/cases">실제 수행 사례</a></nav>','lounge')+section('case-summary','사건의 개요와 공개된 결과','','<article class="general-reading"><p>'+esc(c.summary||c.title)+'</p><h3>'+esc(c.result)+'</h3><p>해당 사례는 기존 로앤이 홈페이지에 공개된 사건 기록이에요. 상세 내용은 원문에서 확인해 주세요.</p>'+link(live+c.source,'기존 공개 사례 원문')+'<p class="general-note">다른 사건의 결과를 보장하지 않아요.</p></article>')+contact));}
 write('/news',page('/news','뉴스·언론 보도 | 로앤이 민·형사 종합법률센터','로앤이 대표변호사의 법률 활동과 기술 분야 언론 보도.',innerHero('뉴스·언론 보도','기존에 공개된 로앤이 관련 보도를 확인해요.','','lounge')+section('news-list','언론 보도','',pressCards(press))+contact));

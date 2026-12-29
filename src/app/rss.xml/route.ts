@@ -1,3 +1,4 @@
+import { archiveOnly, centerMoves } from '@/lib/retired-centers.mjs'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 
 const base = 'https://lawfirmrohandlee.com'
@@ -38,7 +39,7 @@ export async function GET() {
   if (error || !data?.length) {
     return new Response('Public feed temporarily unavailable', {status:503,headers:{'Cache-Control':'no-store'}})
   }
-  const items = data.filter(p => p.slug && p.title && p.published_at && !Number.isNaN(Date.parse(p.published_at))).map(p => {
+  const items = data.filter(p => p.slug && !archiveOnly.has("/blog/"+p.slug) && !centerMoves.has("/blog/"+p.slug) && p.title && p.published_at && !Number.isNaN(Date.parse(p.published_at))).map(p => {
     const url = base + '/blog/' + encodeURIComponent(p.slug)
     const description = p.excerpt || clean(p.content).slice(0,200)
     return '<item><title>' + xml(p.title) + '</title><link>' + xml(url) + '</link><guid isPermaLink="true">' + xml(url) + '</guid><pubDate>' + new Date(p.published_at).toUTCString() + '</pubDate><category>' + xml(p.category) + '</category><description>' + xml(description) + '</description><content:encoded>' + cdata(articleHtml(p.content,p.thumbnail_url,p.title)) + '</content:encoded></item>'

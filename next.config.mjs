@@ -1,4 +1,4 @@
-import { centerMoves } from './src/lib/retired-centers.mjs'
+import { centerMoves, archiveOnly } from './src/lib/retired-centers.mjs'
 import { readFileSync } from 'node:fs'
 const renewalRoutes = JSON.parse(readFileSync(new URL('./src/data/renewal-routes.json', import.meta.url), 'utf8'))
 const legacyCases = JSON.parse(readFileSync(new URL('./src/data/legacy-case-routes.json', import.meta.url), 'utf8'))
@@ -48,7 +48,7 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      ...renewalRoutes.filter(({source})=>source!=='/home').map(({source,destination})=>({source:destination,destination:canonical(source),statusCode:301})),
+      ...renewalRoutes.filter(({source})=>source!=='/home' && !(released && archiveOnly.has(source) && source.startsWith('/blog/'))).map(({source,destination})=>({source:destination,destination:canonical(source),statusCode:301})),
       // Keep the originally published case URLs; restore the full database-backed pages.
       ...legacyCases.staticRoutes.map(route => ({ ...route, statusCode: 301 })),
       ...Object.entries(legacyCases.aliases).map(([alias, slug]) => ({ source: '/cases/' + alias, destination: '/cases/' + encodeURIComponent(slug), statusCode: 301 })),
