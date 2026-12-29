@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from '@/components/PublicLink'
+import { naverRel } from '@/lib/naver-sublinks.mjs'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { type SuccessCase, CENTER_CATEGORY_OPTIONS, caseCenterPath } from '@/lib/cases'
@@ -138,7 +139,7 @@ export default function CaseDetailContent({ caseData }: { caseData: SuccessCase 
                   </li>
                 ),
                 a: ({ href, children }) => (
-                  <a href={href} className="text-[#1B3B2F] font-medium underline underline-offset-2 hover:text-[#2d5a47] transition-colors" target="_blank" rel="noopener noreferrer">
+                  <a href={href} className="text-[#1B3B2F] font-medium underline underline-offset-2 hover:text-[#2d5a47] transition-colors" target="_blank" rel={naverRel(href, "noopener noreferrer")}>
                     {children}
                   </a>
                 ),
