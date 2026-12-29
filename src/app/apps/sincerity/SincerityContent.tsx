@@ -880,6 +880,14 @@ export default function SincerityContent() {
         </div>
       </section>
 
+      <section className="bg-white py-14 md:py-20">
+        <div className="max-w-3xl mx-auto px-6">
+          <h2 className="text-2xl font-bold text-[#1B3B2F]">성범죄 피해자의 엄벌탄원서, 작성 후 무엇을 확인할까요?</h2>
+          <p className="mt-5 leading-8">초안을 읽으며 피해 이후 달라진 일상과 재판부에 전하고 싶은 의견이 본인의 말과 일치하는지 확인해 보세요. 상대방이 혐의를 부인하거나 합의를 제안했다면 기존 진술과 제출 자료도 함께 살펴볼 수 있습니다.</p>
+          <a className="mt-6 inline-block font-semibold underline underline-offset-4 text-[#1B3B2F]" href="https://rohandlee-protect.com/legal-information/victim-opinion-petition">성범죄 피해자 엄벌탄원서 작성과 변호사 검토 알아보기 ↗</a>
+        </div>
+      </section>
+
       {/* ─── Section 8: CTA ─── */}
       <section className="bg-[#1B3B2F] py-20 md:py-28">
         <div className="max-w-6xl mx-auto px-6 text-center">
