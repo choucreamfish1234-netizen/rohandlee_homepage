@@ -68,7 +68,7 @@ export default function BlogHighlights() {
           className="w-11 h-11 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:text-gray-900 transition">&rarr;</button>
       </div>
       <div className="text-center mt-5">
-        <a href="/blog" className="inline-flex items-center text-sm text-[#1B3B2F] hover:underline min-h-[44px]">블로그 더 보기 &rarr;</a>
+        <a href="/legal-information" className="inline-flex items-center text-sm text-[#1B3B2F] hover:underline min-h-[44px]">센터별 법률정보 보기 &rarr;</a>
       </div>
       </>
       )}

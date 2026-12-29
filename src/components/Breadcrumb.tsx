@@ -14,7 +14,7 @@ export default function Breadcrumb({ items }: { items: BreadcrumbItem[] }) {
       '@type': 'ListItem',
       position: i + 1,
       name: item.name,
-      ...(item.href ? { item: migratedDestination(item.href) || `https://lawfirmrohandlee.com${item.href}` } : {}),
+      ...(item.href ? { item: migratedDestination(item.href) || new URL(item.href, 'https://lawfirmrohandlee.com').href } : {}),
     })),
   }
 

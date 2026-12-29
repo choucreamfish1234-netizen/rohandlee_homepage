@@ -1,3 +1,4 @@
+import { legalDirectory } from '@/lib/legal-directory.mjs'
 import { firmEntity, lawyerReference } from '@/lib/lawyer-identity'
 import GuideConsultationButton from './GuideConsultationButton'
 import Link from '@/components/PublicLink'
@@ -25,7 +26,7 @@ export default function DetentionGuideArticle({ guide }: { guide: DetentionGuide
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
     {guide.faq.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:guide.faq.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))}).replace(/</g, '\\u003c') }} />}
     <div className="max-w-3xl mx-auto">
-      <nav aria-label="현재 위치" className="text-sm text-[#526559] mb-10"><Link href="/">홈</Link> / <Link href="/blog">법률상식</Link> / <Link href="/blog/detention-family-guides">구속 가족 안내</Link></nav>
+      <nav aria-label="현재 위치" className="text-sm text-[#526559] mb-10"><Link href="/">홈</Link> / <Link href={legalDirectory('/defense')}>법률정보</Link> / <Link href="/blog/detention-family-guides">구속 가족 안내</Link></nav>
       <p className="text-sm tracking-widest mb-4">{guide.city} · 가족을 위한 안내</p>
       <h1 className="text-[2rem] sm:text-5xl font-semibold leading-[1.35] tracking-tight break-keep">{guide.title}</h1>
       <p className="mt-6 text-lg leading-8 text-[#46594d]">{guide.excerpt}</p>

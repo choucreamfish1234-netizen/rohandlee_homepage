@@ -40,7 +40,7 @@ const navItems: NavItem[] = [
 ]
 
 const mobileExtras: NavChild[] = [
-  { href: '/blog', label: '법률상식' },
+  { href: '/legal-information', label: '법률정보' },
   { href: '/directions', label: '오시는 길' },
 ]
 

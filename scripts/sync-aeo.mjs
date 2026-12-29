@@ -1,3 +1,4 @@
+import { withLegalDirectory } from './legal-directory.mjs'
 import { archiveOnly, replaceOldLinks } from '../src/lib/retired-centers.mjs'
 import { withGeneralMobile } from './general-mobile.mjs'
 // AEO(답변 엔진) 보강 — 리뉴얼 정적 문서의 화면 디자인은 건드리지 않는다.
@@ -171,7 +172,7 @@ for (const { source, destination } of routes) {
   html=html.replaceAll('https://rohandlee-finance.com/#issues','https://rohandlee-finance.com/#bp-types')
   html = enrichLegalService(html)
   if(release){
-    html=replaceOldLinks(html)
+    html=withLegalDirectory(replaceOldLinks(html),source)
     if(archiveOnly.has(source)){
       html=html.replace(/<meta\b(?=[^>]*name=["'](?:robots|googlebot|yeti|bingbot)["'])[^>]*>/gi,'')
         .replace('</head>','<meta name="robots" content="noindex,follow"/></head>')

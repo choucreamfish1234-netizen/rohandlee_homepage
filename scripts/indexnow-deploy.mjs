@@ -36,7 +36,7 @@ if (!key || !urls.length) {
   console.log('IndexNow: nothing to submit')
   process.exit(0)
 }
-urls.push(`https://${HOST}/blog`)
+urls.push(`https://${HOST}/legal-information`)
 const body = JSON.stringify({ host: HOST, key, keyLocation: `https://${HOST}/${key}.txt`, urlList: [...new Set(urls)] })
 let finished = false
 for (const endpoint of ['https://searchadvisor.naver.com/indexnow', 'https://api.indexnow.org/indexnow']) {

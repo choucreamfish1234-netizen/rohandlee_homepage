@@ -1,9 +1,10 @@
+import { directoryPath, legalDirectory } from './lib/legal-directory.mjs'
 import { archiveOnly } from './lib/retired-centers.mjs'
 import archived from './data/renewal-routes.json'
 import caseRoutes from './data/legacy-case-routes.json'
 import { NextRequest, NextResponse } from 'next/server'
 import manifest from './data/multisite-release-routes.json'
-import { migratedDestination } from './lib/multisite-migrations'
+import { domains, migratedDestination } from './lib/multisite-migrations'
 type Site = keyof typeof manifest
 const hosts: Record<string,Site> = {
  'lawfirmrohandlee.com':'hub','www.lawfirmrohandlee.com':'hub',
@@ -21,8 +22,21 @@ for(const {destination,source} of archived) directories.set(destination.replace(
 for(const {source,destination} of caseRoutes.staticRoutes) directories.set(source.replace(/\/index\.html$/, ''),destination)
 function finish(res:NextResponse){if(!live){res.headers.set('X-Robots-Tag','noindex, nofollow');res.headers.set('Cache-Control','private, no-store')}return res}
 export function middleware(req:NextRequest){
- if(process.env.VERCEL_ENV==='production'&&!live)return NextResponse.next()
  const p=req.nextUrl.pathname.replace(/\/$/,'')||'/'
+ const host=(req.headers.get('host')||'').split(':')[0].toLowerCase()
+ // Retire only the mixed listing, including old bookmarks and pager URLs.
+ // Individual posts, cover assets, admin and the publication pipeline stay live.
+ if((req.method==='GET'||req.method==='HEAD') &&
+    (p==='/blog'||/^\/renewal\/pages\/blog(?:\/index(?:\.html)?)?$/.test(p))){
+  const site=hosts[host]||'hub'
+  const target=site==='hub'?legalDirectory('',req.nextUrl.searchParams.get('category')||''):directoryPath
+  const url=new URL(target,live?'https://'+domains[site]:req.url)
+  req.nextUrl.searchParams.forEach((value,key) => {
+   if(/^utm_[a-z_]+$/.test(key))url.searchParams.append(key,value)
+  })
+  return finish(NextResponse.redirect(url,301))
+ }
+ if(process.env.VERCEL_ENV==='production'&&!live)return NextResponse.next()
  // Never allow internal generated files to become separately indexable URLs.
  if(p.startsWith('/_rohandlee_release/'))return new NextResponse('Not found',{status:404,headers:{'X-Robots-Tag':'noindex'}})
  if(live && (req.method==='GET'||req.method==='HEAD')){
@@ -43,7 +57,6 @@ export function middleware(req:NextRequest){
  }
  if(p==='/consultation'&&(!live||req.method!=='GET'))return finish(NextResponse.next())
  if(p.startsWith('/api/')||p.startsWith('/admin')||p.startsWith('/_next/')||p.startsWith('/renewal/'))return finish(NextResponse.next())
- const host=(req.headers.get('host')||'').split(':')[0].toLowerCase()
  const selected=req.nextUrl.searchParams.get('_review')
  let site:Site=hosts[host]||'hub'
  if(!live&&valid(selected)){const u=req.nextUrl.clone();u.searchParams.delete('_review');const res=NextResponse.redirect(u,307);res.cookies.set('rohandlee_review',selected,{path:'/',httpOnly:true,sameSite:'lax',maxAge:3600});return finish(res)}

@@ -1,3 +1,4 @@
+import { legalDirectory } from '@/lib/legal-directory.mjs'
 import { MAIN_BLOG_CENTER_CATEGORIES, VICTIM_BLOG_CENTER_CATEGORIES, BLOG_TOPIC_SUBCATEGORIES } from '@/data/blog-center-categories'
 import { expandedPublicBlogCategories } from '@/lib/blog-category-filter'
 import caseLinks from '@/data/case-center-links.json'
@@ -44,7 +45,7 @@ export function authorProfile(author: string): ClusterLink | undefined {
   if (author.includes('이유림')) return { title: '이유림 변호사 프로필', href: '/lawyers/lee-yurim' }
   if (author.includes('김주은')) return { title: '변호사 소개', href: '/lawyers' }
 }
-export function topicBlogHref(topic: Topic) { return '/blog?category=' + encodeURIComponent(topic.category) }
+export function topicBlogHref(topic: Topic) { return legalDirectory(topic.path, topic.category) }
 export function topicCasesHref(topic: Topic) { return '/cases?center=' + encodeURIComponent(topic.path) }
 export function postLink(p: ClusterPost): ClusterLink { return { title: p.title, href: '/blog/' + encodeURIComponent(p.slug) } }
 export function caseLink(c: ClusterCase): ClusterLink { return { title: c.title, href: '/cases/' + encodeURIComponent(c.slug) } }

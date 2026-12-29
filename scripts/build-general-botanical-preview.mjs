@@ -131,9 +131,6 @@ function legacyCollection(slug){
   if(h===live+url)return 'href="'+url+'"';
   return full;
  });
- // Legacy app inserts /blog in the menu. Keep its visual behavior but send
- // users to the new legal-information index rather than an absent route.
- html=html.replace('</body>','<script>document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll(\'a[href="/blog"]\').forEach(a=>{if(a.closest("header"))a.remove();else{a.href="/legal-information";a.textContent="법률정보"}});});</script></body>');
  write(url,html);
 }
 for(const slug of collectionSlugs)legacyCollection(slug);

@@ -1,5 +1,8 @@
 'use client'
 
+import { legalDirectory } from '@/lib/legal-directory.mjs'
+import { usePathname } from 'next/navigation'
+
 import Link from '@/components/PublicLink'
 import { EditableText } from '@/components/Editable'
 import { defenseNav, victimNav, collectionNav, cryptoNav, businessNav } from '@/data/practice/nav'
@@ -7,6 +10,7 @@ import { defenseNav, victimNav, collectionNav, cryptoNav, businessNav } from '@/
 const linkColumns = [defenseNav, victimNav, collectionNav, cryptoNav, businessNav]
 
 export default function Footer() {
+  const pathname = usePathname()
   return (
     <footer id="location" className="bg-[#F6F2EA] border-t border-[#1C1C1A]/10">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
@@ -51,7 +55,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-2 text-xs text-[#1C1C1A]/60">
               <li><Link href="/cases" className="hover:text-black transition-colors">대응 사례</Link></li>
               <li><Link href="/lawyers" className="hover:text-black transition-colors">변호사 소개</Link></li>
-              <li><Link href="/blog" className="hover:text-black transition-colors">법률상식</Link></li>
+              <li><Link href={legalDirectory(pathname)} className="hover:text-black transition-colors">법률정보</Link></li>
             </ul>
           </div>
 

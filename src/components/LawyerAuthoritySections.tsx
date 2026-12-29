@@ -33,7 +33,7 @@ export default function LawyerAuthoritySections({ data }: { data:Authority }) {
         <h2 className="text-2xl font-semibold text-[#1B3B2F] mb-4">{l.name} 변호사 발행 법률정보</h2>
         {data.articles.length ? <Posts posts={data.articles}/> : <p className="text-sm text-gray-600">개인 발행자로 확인된 글이 공개되면 이곳에 표시됩니다.</p>}
         {data.guides.length>0&&<><h3 className="text-lg font-semibold text-[#1B3B2F] mt-8 mb-2">담당 분야의 로앤이 법률 안내</h3><Posts posts={data.guides}/></>}
-        <Link href="/blog" className="inline-block text-sm text-[#1B3B2F] underline underline-offset-4 mt-4">법률정보 전체 보기</Link>
+        <Link href="/legal-information" className="inline-block text-sm text-[#1B3B2F] underline underline-offset-4 mt-4">법률정보 전체 보기</Link>
       </section>
       <section>
         <h2 className="text-2xl font-semibold text-[#1B3B2F] mb-4">자격·저서 및 외부 확인 자료</h2>

@@ -9,6 +9,7 @@ const protect = 'https://rohandlee-protect.com'
 const routes = JSON.parse(readFileSync(new URL('./src/data/multisite-release-routes.json', import.meta.url), 'utf8'))
 const aliases = { '/home': '/', ...Object.fromEntries(centerMoves) }
 function canonical(path) {
+ if (path === '/blog') return '/legal-information'
  if (!released) return path
  if (aliases[path]) return aliases[path]
  if (path.startsWith('/centers/sexual-crime/') && !path.includes('/guide/') && routes.protect[path]) return protect + path

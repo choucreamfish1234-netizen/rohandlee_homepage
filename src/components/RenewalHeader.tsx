@@ -1,5 +1,7 @@
 'use client'
 
+import { legalDirectory } from '@/lib/legal-directory.mjs'
+
 import { currentHref } from '@/lib/retired-centers.mjs'
 import { naverRel } from '@/lib/naver-sublinks.mjs'
 import { useEffect, useRef, useState } from 'react'
@@ -55,7 +57,7 @@ export default function RenewalHeader() {
         <a href="/#bp-lawyers">변호사 소개</a>
         <a href="/#subcenters" rel="nosublink">피해자 전문센터 ↗</a>
         <a href="/cases" aria-current={pathname === '/cases' ? 'page' : undefined}>성공사례</a>
-        <a href="/blog" aria-current={pathname === '/blog' ? 'page' : undefined}>법률상식</a>
+        <a href={legalDirectory(pathname)}>법률정보</a>
         <button className="renewal-nav-cta" type="button" aria-haspopup="dialog" onClick={() => { close(); openConsultation() }}>상담 안내 ↗</button>
       </nav>
     </header>

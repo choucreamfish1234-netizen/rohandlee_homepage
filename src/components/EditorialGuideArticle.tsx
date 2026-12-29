@@ -1,3 +1,4 @@
+import { legalDirectory } from '@/lib/legal-directory.mjs'
 import { firmEntity, lawyerReference } from '@/lib/lawyer-identity'
 import GuideConsultationButton from './GuideConsultationButton'
 import Link from '@/components/PublicLink'
@@ -18,7 +19,7 @@ export default function EditorialGuideArticle({
 }) {
   const url = `${GUIDE_BASE}/blog/${guide.slug}`
   const faqs = guideFaqs(guide.body)
-  const listUrl = `/blog?category=${encodeURIComponent(series.category)}`
+  const listUrl = legalDirectory(series.centerHref)
   const published = guide.publishedAt
   const dateLabel = new Date(published).toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul' })
   const schema = [
@@ -36,8 +37,8 @@ export default function EditorialGuideArticle({
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: '홈', item: GUIDE_BASE },
-        { '@type': 'ListItem', position: 2, name: '법률상식', item: `${GUIDE_BASE}/blog` },
-        { '@type': 'ListItem', position: 3, name: series.category, item: `${GUIDE_BASE}${listUrl}` },
+        { '@type': 'ListItem', position: 2, name: '법률정보', item: listUrl },
+        { '@type': 'ListItem', position: 3, name: series.category, item: new URL(series.centerHref, listUrl).href },
         { '@type': 'ListItem', position: 4, name: guide.title, item: url },
       ],
     },
@@ -52,7 +53,7 @@ export default function EditorialGuideArticle({
   return <article className="bg-[#f7f7f2] text-[#263c30] px-5 py-12 sm:py-20">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
     <div className="max-w-3xl mx-auto">
-      <nav aria-label="현재 위치" className="text-sm text-[#526559] mb-10"><Link href="/">홈</Link> / <Link href="/blog">법률상식</Link> / <Link href={listUrl}>{series.category}</Link></nav>
+      <nav aria-label="현재 위치" className="text-sm text-[#526559] mb-10"><Link href="/">홈</Link> / <Link href={listUrl}>법률정보</Link> / <Link href={series.centerHref}>{series.category}</Link></nav>
       <p className="text-sm tracking-widest mb-4">{series.category} · {guide.keyword}</p>
       <h1 className="text-[2rem] sm:text-5xl font-semibold leading-[1.35] tracking-tight break-keep">{guide.title}</h1>
       <p className="mt-6 text-lg leading-8 text-[#46594d]">{guide.excerpt}</p>
@@ -78,7 +79,7 @@ export default function EditorialGuideArticle({
         <h2 className="text-2xl mb-5">{series.category} 관련 글</h2>
         <ul className="divide-y divide-[#d7ded3]">{related.map((g) => <li key={g.slug}><Link href={`/blog/${g.slug}`} className="block py-4 leading-7">{g.title} ↗</Link></li>)}</ul>
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-          <Link href={listUrl} className="underline underline-offset-4">{series.category} 글 모두 보기</Link>
+          <Link href={listUrl} className="underline underline-offset-4">센터별 법률정보 보기</Link>
           <Link href={guide.link || series.centerHref} className="underline underline-offset-4">{series.centerLabel}</Link>
         </div>
       </section>
