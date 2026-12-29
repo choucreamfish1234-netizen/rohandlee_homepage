@@ -72,18 +72,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     })),
     { url: `${baseUrl}/centers/foreign-victim`, lastModified: '2026-09-28', changeFrequency: 'monthly', priority: 0.9 },
-    ...['sexual-crime', 'stalking', 'fraud', 'violence', 'rental-fraud', 'wage-theft'].map(slug => ({
-      url: `${baseUrl}/centers/foreign-victim/${slug}`,
-      lastModified: '2026-09-28',
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    })),
-    ...['report', 'visa', 'process'].map(slug => ({
-      url: `${baseUrl}/centers/foreign-victim/guide/${slug}`,
-      lastModified: '2026-09-28',
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    })),
     { url: `${baseUrl}/lawyers/lee-yurim`, lastModified: '2026-12-20', changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/lawyers/roh-chaeeun`, lastModified: '2026-12-20', changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/lawyers`, lastModified: '2026-12-20', changeFrequency: 'monthly', priority: 0.8 },

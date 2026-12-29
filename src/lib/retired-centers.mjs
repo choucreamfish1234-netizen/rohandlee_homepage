@@ -32,7 +32,7 @@ export const centerMoves = new Map([
 
 // No matching replacement. Keep the underlying records readable from bookmarks.
 // New practice pages must be opted in explicitly rather than inheriting a broad exclusion.
-export const retiredForeignPaths = new Set(['en','zh','vi'].flatMap(lang =>
+export const retiredForeignPaths = new Set(['en','zh','vi','centers'].flatMap(lang =>
   ['sexual-crime','stalking','fraud','violence','rental-fraud','wage-theft',
    'guide/report','guide/visa','guide/process'].map(slug => '/' + lang + '/foreign-victim/' + slug)
 ))
