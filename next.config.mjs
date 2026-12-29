@@ -2,6 +2,22 @@ import { readFileSync } from 'node:fs'
 const renewalRoutes = JSON.parse(readFileSync(new URL('./src/data/renewal-routes.json', import.meta.url), 'utf8'))
 const legacyCases = JSON.parse(readFileSync(new URL('./src/data/legacy-case-routes.json', import.meta.url), 'utf8'))
 
+const released = process.env.VERCEL_ENV === 'production' && process.env.ROHANDLEE_MULTISITE_RELEASE === '1'
+const general = 'https://rohandlee-defense.com'
+const protect = 'https://rohandlee-protect.com'
+const routes = JSON.parse(readFileSync(new URL('./src/data/multisite-release-routes.json', import.meta.url), 'utf8'))
+const aliases = {
+ '/home': '/', '/centers/sexual-crime': protect+'/', '/centers/financial-fraud': 'https://rohandlee-finance.com/',
+ '/centers/general-crime':'https://rohandlee-justice.com/', '/centers/asset-recovery':general+'/collection/process'
+}
+function canonical(path) {
+ if (!released) return path
+ if (aliases[path]) return aliases[path]
+ if (path.startsWith('/centers/sexual-crime/') && !path.includes('/guide/') && routes.protect[path]) return protect + path
+ if (/^\/(?:defense|civil|family|collection|crypto)(?:\/|$)/.test(path) && routes.general[path]) return general + path
+ return path
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: false,
@@ -33,61 +49,61 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      ...renewalRoutes.map(({ source, destination }) => ({ source: destination, destination: source, permanent: true })),
+      ...renewalRoutes.filter(({source})=>source!=='/home').map(({source,destination})=>({source:destination,destination:canonical(source),statusCode:301})),
       // Keep the originally published case URLs; restore the full database-backed pages.
-      ...legacyCases.staticRoutes.map(route => ({ ...route, permanent: true })),
-      ...Object.entries(legacyCases.aliases).map(([alias, slug]) => ({ source: '/cases/' + alias, destination: '/cases/' + encodeURIComponent(slug), permanent: true })),
+      ...legacyCases.staticRoutes.map(route => ({ ...route, statusCode: 301 })),
+      ...Object.entries(legacyCases.aliases).map(([alias, slug]) => ({ source: '/cases/' + alias, destination: '/cases/' + encodeURIComponent(slug), statusCode: 301 })),
       {
         source: '/centers/property-crime',
-        destination: '/centers/financial-fraud',
-        permanent: true,
+        destination: canonical('/centers/financial-fraud'),
+        statusCode: 301,
       },
       {
         source: '/centers/lease-deposit',
         destination: '/centers/real-estate',
-        permanent: true,
+        statusCode: 301,
       },
       {
         source: '/centers/asset-recovery',
-        destination: '/collection/process',
-        permanent: true,
+        destination: canonical('/collection/process'),
+        statusCode: 301,
       },
       {
         source: '/centers/bankruptcy',
-        destination: '/collection/process',
-        permanent: true,
+        destination: '/blog/'+encodeURIComponent('개인파산-면책까지의-과정-쉽게-정리'),
+        statusCode: 301,
       },
       // Bankruptcy article aliases are resolved only when a public destination exists (blog/[slug]).
       {
         source: '/lawyers/noh-chaeeun',
         destination: '/lawyers/roh-chaeeun',
-        permanent: true,
+        statusCode: 301,
       },
       {
         source: '/centers/it-security',
         destination: '/centers/corporate',
-        permanent: true,
+        statusCode: 301,
       },
       // 중복 블로그 글 통합 리다이렉트
       {
         source: '/blog/:slug(.*중고거래.*사기.*환불.*|.*secondhand.*fraud.*refund.*)',
         destination: '/blog/secondhand-trade-fraud-prosecution',
-        permanent: true,
+        statusCode: 301,
       },
       {
         source: '/blog/:slug(.*국선변호사.*활용.*|.*public-defender-usage.*)',
         destination: '/blog/sexual-violence-victim-public-defender',
-        permanent: true,
+        statusCode: 301,
       },
       {
         source: '/blog/:slug(.*개인회생.*신청.*자격.*가능.*|.*personal-rehabilitation-eligibility.*)',
         destination: '/blog/personal-rehabilitation-procedure',
-        permanent: true,
+        statusCode: 301,
       },
       {
         source: '/blog/:slug(.*보이스피싱.*환급.*늦지.*|.*voice-phishing.*refund.*not-late.*)',
-        destination: '/blog/voice-phishing-cash-collector-punishment',
-        permanent: true,
+        destination: released ? 'https://rohandlee-finance.com/legal-information/voice-phishing' : '/blog/voice-phishing-cash-collector-punishment',
+        statusCode: 301,
       },
     ]
   },

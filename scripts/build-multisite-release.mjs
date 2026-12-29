@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {enhanceSeo} from './multisite-seo.mjs';
+import {readingGuide} from './multisite-entities.mjs';
+import {enhanceSeo,siteDetails} from './multisite-seo.mjs';
 const release=process.env.VERCEL_ENV==='production'&&process.env.ROHANDLEE_MULTISITE_RELEASE==='1';
 const sites={hub:'lawfirmrohandlee.com',protect:'rohandlee-protect.com',finance:'rohandlee-finance.com',justice:'rohandlee-justice.com',general:'rohandlee-defense.com'};
 const previous={hub:'rohandlee-homepage-3lnwi2dmb-yurimlees-projects-0690ba71.vercel.app',protect:'rohandlee-protect-qvxee4epj-yurimlees-projects-0690ba71.vercel.app',finance:'rohandlee-finance-nwyq68gsj-yurimlees-projects-0690ba71.vercel.app',justice:'rohandlee-justice-m6qgqdiu8-yurimlees-projects-0690ba71.vercel.app'};
@@ -13,7 +14,7 @@ function files(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e
 for(const [site,host] of Object.entries(sites)){
  execFileSync(process.execPath,['scripts/build-'+site+'-botanical-preview.mjs'],{stdio:'inherit'});
  const all=files('dist-botanical').filter(x=>x.endsWith('/index.html')&&!x.startsWith('dist-botanical/renewal/'));
- manifest[site]={};canonical[site]=[];
+ manifest[site]={};canonical[site]=[];const titles={};
  for(const f of all){
   const r=f.slice('dist-botanical'.length).replace(/\/index\.html$/,'')||'/';
   let html=fs.readFileSync(f,'utf8');
@@ -39,7 +40,13 @@ for(const [site,host] of Object.entries(sites)){
   if(site!=='hub' && /^\/lawyers\/(?:lee-yurim|roh-chaeeun)$/.test(r)){
    html=html.replace(/<link\b(?=[^>]*rel=["']canonical["'])[^>]*>/gi,'<link rel="canonical" href="https://'+sites.hub+r+'"/>');
   }
+  if(release&&r==='/'){
+   const google={hub:'y8B4tXoCgV9DVJRsVV5PJAj0PiSnD2oe6etWwNUriUg',protect:'HzmgJVyZGBWDr4agwGmsF8kpGBG5hTVK9RTzqstgDmM',finance:'kE_JwVRco43rzEMq1G-g-196P_M15jlbLqUmwWKAvsM'}[site];
+   if(google&&!html.includes(google))html=html.replace('</head>','<meta name="google-site-verification" content="'+google+'"/></head>');
+  }
+  if(release&&site!=='hub')html=html.replace(/href="(\/lawyers\/(?:lee-yurim|roh-chaeeun)|\/blog(?:[\/?][^"]*)?)"/g,'href="https://lawfirmrohandlee.com$1"');
   html=enhanceSeo(html,site,r,release);
+  if(unique)titles[own]=(html.match(/<title>([^<]+)<\/title>/i)?.[1]||r).split(' | ')[0].replaceAll('&amp;','&');
   if(release&&r==='/'&&(!unique||!html.includes('naver-site-verification')||!html.includes('msvalidate.01')))throw Error('Invalid root SEO for '+site);
   if(release&&unique&&(/vercel\.app/.test(html)||/<meta[^>]+name="robots"[^>]*noindex/i.test(html)))throw Error('Preview metadata leaked at '+own);
   const dest=path.join(root,site,r==='/'?'':r.slice(1),'index.html');
@@ -49,6 +56,7 @@ for(const [site,host] of Object.entries(sites)){
  }
  const sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+canonical[site].map(u=>'<url><loc>'+u+'</loc></url>').join('')+'</urlset>';
  fs.writeFileSync(path.join(root,site,'sitemap.xml'),sitemap);
+ fs.writeFileSync(path.join(root,site,'llms.txt'),release?readingGuide(site,siteDetails,canonical[site],titles):'# Preview\n');
  fs.writeFileSync(path.join(root,site,'robots.txt'),release?'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin/\nDisallow: /_rohandlee_release/\nSitemap: https://'+host+'/sitemap.xml\n'+(site==='hub'?'Sitemap: https://'+host+'/sitemap-centers.xml\n':''):'User-agent: *\nDisallow: /\n');
  console.log(site,Object.keys(manifest[site]).length,'routes;',canonical[site].length,'canonical sitemap entries');
 }

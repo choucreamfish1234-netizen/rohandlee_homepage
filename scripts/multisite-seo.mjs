@@ -1,3 +1,4 @@
+import {connectGraph} from './multisite-entities.mjs';
 const sites={
  hub:{host:'lawfirmrohandlee.com',label:'종합 피해자 전문로펌',image:'/og-image.png',description:'성범죄·관계폭력, 금융·재산범죄, 종합범죄 피해자 대리 및 피해자 절차 지원.'},
  protect:{host:'rohandlee-protect.com',label:'성범죄·관계폭력 피해자 전문센터',image:'/renewal/assets/center-cards/sexual-crime-center.jpg',description:'성폭력·불법촬영·스토킹·교제폭력 피해자 고소, 조사 동행 및 권리 회복.'},
@@ -12,6 +13,7 @@ const type=(x,t)=>[x?.['@type']].flat().includes(t);
 const forbidden=new Set(['aggregateRating','review','reviews','reviewRating']);
 function scrub(x){if(Array.isArray(x))return x.filter(y=>!type(y,'Review')&&!type(y,'AggregateRating')).map(scrub);if(x&&typeof x==='object'){return Object.fromEntries(Object.entries(x).filter(([k,v])=>!forbidden.has(k)&&!type(v,'Review')&&!type(v,'AggregateRating')).map(([k,v])=>[k,scrub(v)]))}return x;}
 export function enhanceSeo(html,site,route,release){
+ html=html.replace(/( \| 법률사무소 로앤이)\1(?=<\/title>|["'])/g,'$1');
  const s=sites[site],origin='https://'+s.host,hub='https://'+sites.hub.host,home=origin+'/',canon=html.match(/<link\b(?=[^>]*rel=["']canonical["'])[^>]*href=["']([^"']+)["']/i)?.[1]||origin+route;
  html=html.replace(/무료\s*비밀\s*상담\s*신청/g,'비밀 상담 신청').replace(/무료\s*상담\s*(신청|예약)/g,'상담 $1');
  if(site==='general'&&route==='/'&&!/<details[^>]*>\s*<summary[^>]*>[^<]+<\/summary>\s*<p/i.test(html)){
@@ -53,6 +55,7 @@ export function enhanceSeo(html,site,route,release){
   }
   crumbs.push([label,canon]);found.push({'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))});
  }
+ html=connectGraph(html,found,sites,site,route,canon,clean,esc);
  html=html.replace('</head>',script({'@context':'https://schema.org','@graph':found})+'</head>');
  if(route==='/'||!/<meta\b(?=[^>]*property=["']og:image["'])/i.test(html)){
   html=html.replace(/<meta\b(?=[^>]*(?:property=["']og:image(?::[^"']+)?["']|name=["']twitter:(?:image|card)["']))[^>]*>/gi,'');
@@ -67,3 +70,5 @@ export function enhanceSeo(html,site,route,release){
  }
  return html;
 }
+
+export {sites as siteDetails};

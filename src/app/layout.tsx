@@ -17,11 +17,11 @@ const baseUrl = 'https://lawfirmrohandlee.com'
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: '법률사무소 로앤이 | 형사 사건 대응 · 피해자 구제 · 채권추심 · 가상자산',
+    default: '법률사무소 로앤이 | 범죄피해자 대리 · 민형사 법률상담 · 채권추심 · 가상자산',
     template: '%s | 법률사무소 로앤이',
   },
   description:
-    '법률사무소 로앤이는 형사 사건 대응, 범죄 피해자 구제, 채권추심, 가상자산 법률자문, 기업 법률자문을 수행하는 종합 법률사무소입니다. 대표변호사가 직접 상담하고 사건을 수행합니다. 032-207-8788',
+    '법률사무소 로앤이는 범죄피해자 대리, 민형사 법률상담, 채권추심, 가상자산 법률자문, 기업 법률자문을 수행하는 종합 법률사무소입니다. 대표변호사가 직접 상담하고 사건을 수행합니다. 032-207-8788',
   keywords: [
     '변호사',
     '법률사무소',
@@ -65,13 +65,13 @@ export const metadata: Metadata = {
     url: baseUrl,
     siteName: '법률사무소 로앤이',
     title: '법률사무소 로앤이',
-    description: '형사 사건 대응 · 피해자 구제 · 채권추심 · 가상자산 · 기업 자문',
+    description: '범죄피해자 대리 · 민형사 법률상담 · 채권추심 · 가상자산 · 기업 자문',
     images: [{ url: `${baseUrl}/og-image.png`, width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: '법률사무소 로앤이',
-    description: '형사 사건 대응 · 피해자 구제 · 채권추심 · 가상자산 · 기업 자문. 대표변호사가 직접 상담하고 사건을 수행합니다.',
+    description: '범죄피해자 대리 · 민형사 법률상담 · 채권추심 · 가상자산 · 기업 자문. 대표변호사가 직접 상담하고 사건을 수행합니다.',
     images: [`${baseUrl}/og-image.png`],
   },
   robots: {
@@ -111,7 +111,7 @@ const jsonLd = {
   '@id': `${baseUrl}/#legalservice`,
   name: '법률사무소 로앤이',
   alternateName: ['ROH&LEE', 'Law Firm Roh & Lee'],
-  description: '형사 사건 대응, 범죄 피해자 구제, 채권추심, 가상자산 법률자문, 기업 법률자문을 수행하는 종합 법률사무소',
+  description: '범죄피해자 대리, 민형사 법률상담, 채권추심, 가상자산 법률자문, 기업 법률자문을 수행하는 종합 법률사무소',
   url: baseUrl,
   telephone: '+82-32-207-8788',
   email: 'rohetlee@naver.com',
@@ -149,29 +149,12 @@ const jsonLd = {
     { '@type': 'City', name: '광주' },
   ],
   founder: [lawyerReference('이유림'), lawyerReference('노채은')],
-  knowsAbout: ['형사 변호', '피의자 변호', '경찰조사 대응', '구속영장 대응', '성범죄 혐의 대응', '사기·횡령 혐의 대응', '보이스피싱 연루 혐의 대응', '음주운전·교통사고 형사', '범죄 피해자 대리', '채권추심', '가상자산 법률자문', '코인 상장 자문', '기업 법률자문', '스타트업 법률자문', '성범죄 피해자 변호', '금융사기 피해자 변호', '신체범죄 피해자 변호', '부동산 피해', '손해배상', '강제집행', '디지털성범죄', '스토킹', '학교폭력', '법률 전문가 자문', '언론 인터뷰'],
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: '법률사무소 로앤이 업무 분야',
-    itemListElement: [
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '형사 사건 대응', url: `${baseUrl}/defense` } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '채권추심센터', url: `${baseUrl}/collection` } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '가상자산·코인 법률자문', url: `${baseUrl}/crypto` } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '기업 법률자문', url: `${baseUrl}/business` } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '성범죄 피해자 전담센터' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '금융사기 피해자 전담센터' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '신체범죄 피해 전담센터' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '이혼·가사 전담센터' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '부동산 피해 전담센터' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '재산회복 전담센터' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '손해배상 전담센터' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '기업법무·개인정보보호센터' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '학교폭력 전문센터' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '외국인 범죄피해 지원센터' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '성소수자 범죄피해 지원센터' } },
-    ],
-  },
-  employee: [personEntity('이유림'), personEntity('노채은')],
+  knowsAbout: ['범죄피해자 대리','성범죄 피해자 보호','금융·재산범죄 피해 회복','민형사 법률상담','채권추심'],
+  department: [
+    ['성범죄·관계폭력 피해자 전문센터','protect'],['금융·재산범죄 피해자 전문센터','finance'],
+    ['종합범죄 피해자 전문센터','justice'],['민·형사 종합법률센터','defense']
+  ].map(([name,slug])=>({'@type':'Organization','@id':'https://rohandlee-'+slug+'.com/#legalservice',name:'로앤이 '+name,url:'https://rohandlee-'+slug+'.com/',parentOrganization:{'@id':baseUrl+'/#legalservice'}})),
+  employee: [personEntity('이유림'), personEntity('노채은'), {'@type':'Person','@id':baseUrl+'/#kim-jueun',name:'김주은',jobTitle:'파트너변호사',url:baseUrl+'/#bp-lawyers',worksFor:{'@id':baseUrl+'/#legalservice'}}],
   sameAs: [
     'https://pf.kakao.com/_YxgWxcn',
     'https://www.instagram.com/lawfirm_rohandlee/',

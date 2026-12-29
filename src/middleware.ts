@@ -37,8 +37,13 @@ export function middleware(req:NextRequest){
   }
  }
  if(live&&site==='hub'){
+  if(p==='/blog/'+encodeURIComponent('기존-게시물-URL을-발행-후-입력'))return NextResponse.redirect('https://rohandlee-protect.com/legal-information/sexual-assault-access-ban'+req.nextUrl.search,301)
   const destination=migratedDestination(p)
   if(destination)return NextResponse.redirect(new URL(destination+req.nextUrl.search),301)
+ }
+ if(p==='/llms.txt'){
+  const u=req.nextUrl.clone();u.pathname='/_rohandlee_release/'+site+'/llms.txt'
+  return finish(NextResponse.rewrite(u))
  }
  if(p==='/robots.txt'||p==='/sitemap-centers.xml'||(p==='/sitemap.xml'&&site!=='hub')){
   const u=req.nextUrl.clone();u.pathname='/_rohandlee_release/'+site+'/'+(p==='/robots.txt'?'robots.txt':'sitemap.xml');return finish(NextResponse.rewrite(u))

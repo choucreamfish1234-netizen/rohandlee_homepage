@@ -13,15 +13,24 @@ const check = process.argv.includes('--check')
 const routes = JSON.parse(readFileSync('src/data/renewal-routes.json', 'utf8'))
 const additions = JSON.parse(readFileSync('scripts/aeo/faq-additions.json', 'utf8'))
 
-const FIRM_DESCRIPTION =
-  '법률사무소 로앤이는 경기도 부천시의 법률사무소로, 경찰조사·압수수색·구속영장 대응 등 수사를 받는 분을 위한 형사사건 변호를 비롯해 민사·가사, 채권추심, 가상자산·코인, 보이스피싱, 기업법무와 범죄 피해자 지원을 수행합니다. 대표변호사 이유림·노채은이 상담부터 사건 수행까지 직접 함께합니다.'
-
-const FIRM_TOPICS = [
-  '형사 변호', '피의자 변호', '경찰조사 대응', '압수수색 대응', '구속영장 대응',
-  '성범죄 혐의 대응', '사기·횡령 혐의 대응', '보이스피싱 연루 혐의 대응', '음주운전·교통사고 형사', '마약 사건',
-  '민사·가사', '채권추심', '가상자산 법률자문', '기업법무', '범죄 피해자 대리',
-]
-
+const FIRM_DESCRIPTION = '법률사무소 로앤이는 부천에 위치하며 성범죄·관계폭력, 금융·재산범죄, 종합범죄 피해자 대리와 민형사 법률서비스를 분야별 센터에서 제공합니다.'
+const FIRM_TOPICS = ['범죄 피해자 대리','성범죄 피해자 지원','스토킹 피해자 보호','금융·재산범죄 피해 회복','민사·가사','채권추심']
+const related = {
+ '/centers/digital-crime':'https://rohandlee-protect.com/legal-information/digital-threat',
+ '/centers/stalking':'https://rohandlee-protect.com/centers/sexual-crime/stalking',
+ '/centers/sexual-crime':'https://rohandlee-protect.com/',
+ '/centers/general-crime':'https://rohandlee-justice.com/',
+ '/centers/financial-fraud':'https://rohandlee-finance.com/',
+ '/centers/asset-recovery':'https://rohandlee-defense.com/collection/process',
+ '/home':'/'
+}
+const release = process.env.ROHANDLEE_MULTISITE_RELEASE==='1' && process.env.VERCEL_ENV==='production'
+const manifest=JSON.parse(readFileSync('src/data/multisite-release-routes.json','utf8'))
+function direct(href) {
+ const key=href.split(/[?#]/)[0]
+ const url=related[key] || (key.startsWith('/centers/sexual-crime/')&&!key.includes('/guide/')&&manifest.protect[key]?'https://rohandlee-protect.com'+key:/^\/(?:defense|civil|family|collection|crypto)(?:\/|$)/.test(key)&&manifest.general[key]?'https://rohandlee-defense.com'+key:null)
+ return url?url+href.slice(key.length):href
+}
 const FOUNDERS = [
   {
     '@type': 'Person',
@@ -34,7 +43,7 @@ const FOUNDERS = [
       { '@type': 'CollegeOrUniversity', name: '한국외국어대학교' },
       { '@type': 'CollegeOrUniversity', name: '충북대학교 법학전문대학원' },
     ],
-    knowsAbout: ['형사 변호', '성범죄 혐의 대응', '경찰조사·수사 대응', '국선변호', '성범죄 피해자 대리', '스토킹', '디지털성범죄', '난민 사건'],
+    knowsAbout: ['국선변호', '성범죄 피해자 대리', '스토킹', '디지털성범죄', '난민 사건'],
     sameAs: ['https://www.lawtalk.co.kr/directory/profile/8292-%EC%9D%B4%EC%9C%A0%EB%A6%BC'],
   },
   {
@@ -125,6 +134,7 @@ function enrichLegalService(html) {
     const visit = (node) => {
       if (!node || typeof node !== 'object') return
       if (node['@type'] === 'LegalService') {
+        node['@id'] = LEGAL_ID
         node.description = FIRM_DESCRIPTION
         node.knowsAbout = FIRM_TOPICS
         node.founder = FOUNDERS
@@ -149,6 +159,8 @@ for (const { source, destination } of routes) {
   }
   html = html.replace(/<script type="application\/ld\+json" data-aeo="">[\s\S]*?<\/script>/g, '')
   html = enrichLegalService(html)
+  if(release) html=html.replace(/(<a\b[^>]*?\bhref=")(?:https:\/\/lawfirmrohandlee\.com)?(\/[^"]*)"/gi,(match,pre,path)=>direct(path)===path?match:pre+direct(path)+'"')
+  html=html.replace(/( \| 법률사무소 로앤이)\1(?=<\/title>|["'])/g,'$1')
 
   const canonical = html.match(/<link href="([^"]+)" rel="canonical"/)?.[1] || `${BASE}${source}`
   const nodes = []
@@ -163,8 +175,8 @@ for (const { source, destination } of routes) {
     })
   }
   const crumbs = breadcrumb(html, canonical)
-  if (crumbs) nodes.push(crumbs)
-  if (source !== '/') {
+  if (crumbs&&!/<script\b[^>]*application\/ld\+json[^>]*>[^<]*"BreadcrumbList"/.test(html)) nodes.push(crumbs)
+  if (source !== '/'&&!/^\/(?:blog|cases|lawyers|news)(?:\/|$)/.test(source)) {
     const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)
     const description = html.match(/<meta (?:name="description" content="([^"]*)"|content="([^"]*)" name="description")/)
     if (h1) {

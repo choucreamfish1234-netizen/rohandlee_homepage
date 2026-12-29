@@ -1,8 +1,9 @@
 // 프로덕션 배포 때 최근 7일 안에 공개된 기획 글을 IndexNow로 알린다(실패해도 빌드는 계속).
 import { readFileSync } from 'node:fs'
 
-if (process.env.VERCEL_ENV !== 'production') {
-  console.log('IndexNow: skipped (not production)')
+// Only the production project serving all five custom domains may notify IndexNow.
+if (process.env.VERCEL_ENV !== 'production' || (process.env.VERCEL_PROJECT_ID && process.env.VERCEL_PROJECT_ID !== 'prj_szQDWtta0CySE7jKEttk10PHI6H4')) {
+  console.log('IndexNow: skipped (not primary production)')
   process.exit(0)
 }
 const HOST = 'lawfirmrohandlee.com'
@@ -24,12 +25,16 @@ const changedRegions = JSON.parse(readFileSync('src/data/detention/regions.json'
 for (const r of changedRegions) urls.push(`https://${HOST}/defense/warrant/${r.slug}`)
 if (changedRegions.length) urls.push(`https://${HOST}/blog/detention-family-guides`)
 const changedCenters = JSON.parse(readFileSync('src/data/center-card-images.json','utf8')).filter(c=>recent(c.updatedAt))
-for (const c of changedCenters) urls.push(`https://${HOST}${c.path}`)
+const publicRoutes=JSON.parse(readFileSync('src/data/multisite-release-routes.json','utf8'))
+for (const c of changedCenters) {
+ if (process.env.ROHANDLEE_MULTISITE_RELEASE==='1'&&(/^\/centers\/(sexual-crime|financial-fraud|general-crime|asset-recovery)(?:\/|$)/.test(c.path)||publicRoutes.general[c.path]))continue
+ urls.push(`https://${HOST}${c.path}`)
+}
 if (!key || !urls.length) {
   console.log('IndexNow: nothing to submit')
   process.exit(0)
 }
-urls.push(`https://${HOST}/blog`, `https://${HOST}/llms.txt`)
+urls.push(`https://${HOST}/blog`)
 const body = JSON.stringify({ host: HOST, key, keyLocation: `https://${HOST}/${key}.txt`, urlList: [...new Set(urls)] })
 let accepted = false
 for (const endpoint of ['https://api.indexnow.org/indexnow', 'https://searchadvisor.naver.com/indexnow']) {

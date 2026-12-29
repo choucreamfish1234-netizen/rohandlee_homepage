@@ -282,7 +282,9 @@ export default async function Page({ params }: Props) {
         />
       )}
       <ViewCounter postId={post.id} />
-      <BlogPostContent slug={decodedSlug} initialPost={post as BlogPost} />
+      <BlogPostContent slug={decodedSlug} initialPost={decodedSlug==='stalking-report-protection-order'
+        ? {...post,content:post.content?.replace(/(?:https:\/\/lawfirmrohandlee\.com)?(?:\/blog\/)?기존-게시물-URL을-발행-후-입력/g,'https://rohandlee-protect.com/legal-information/sexual-assault-access-ban')} as BlogPost
+        : post as BlogPost} />
       {topic && <TopicClusterLinks topics={[topic]} excludeBlog={decodedSlug} author={resolveLawyer(post.author) || topic.author} />}
     </>
   )
