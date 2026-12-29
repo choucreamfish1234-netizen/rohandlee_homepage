@@ -35,6 +35,7 @@ for(const [site,host] of Object.entries(sites)){
   html=html.replace(/(\bhref=["'])(?:https:\/\/lawfirmrohandlee\.com)?\/consultation(?:\?[^"'#]*)?(?:#[^"']*)?(["'])/gi, (_,a,b)=>a+inquiry+b);
   // Preview URLs above are root links. Remove trailing slash from query values.
   html=html.replace(/(\?_review=(?:hub|protect|finance|justice|general))\//g,'$1');
+  if(release&&r==='/')html=html.replace('</head>','<meta name="msvalidate.01" content="A0ED0FC2A7C12594BB1D24ED91052900"/></head>');
   html=enhanceSeo(html,site,r,release);
   const dest=path.join(root,site,r==='/'?'':r.slice(1),'index.html');
   fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,html);
