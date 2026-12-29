@@ -1,3 +1,4 @@
+import { replaceOldLinks } from '../src/lib/retired-centers.mjs';
 import { markDefenseLinks } from '../src/lib/naver-sublinks.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -47,6 +48,7 @@ for(const [site,host] of Object.entries(sites)){
    if(google&&!html.includes(google))html=html.replace('</head>','<meta name="google-site-verification" content="'+google+'"/></head>');
   }
   if(release&&site!=='hub')html=html.replace(/href="(\/lawyers\/(?:lee-yurim|roh-chaeeun)|\/blog(?:[\/?][^"]*)?)"/g,'href="https://lawfirmrohandlee.com$1"');
+  if(release)html=replaceOldLinks(html);
   html=enhanceSeo(html,site,r,release);
   if(release && site!=='general')html=markDefenseLinks(html);
   if(release&&unique){

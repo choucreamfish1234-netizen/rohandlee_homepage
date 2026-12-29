@@ -1,5 +1,6 @@
 'use client'
 
+import { currentHref } from '@/lib/retired-centers.mjs'
 import { naverRel } from '@/lib/naver-sublinks.mjs'
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
@@ -227,11 +228,15 @@ export default function BlogPostContent({ slug, initialPost }: { slug: string; i
                   <span>{children}</span>
                 </li>
               ),
-              a: ({ href, children }) => (
-                <a href={href} className="text-[#1B3B2F] font-medium underline underline-offset-2 hover:text-[#2d5a47] transition-colors" target="_blank" rel={naverRel(href, "noopener noreferrer")}>
-                  {children}
-                </a>
-              ),
+              a: ({ href: original, children }) => {
+                const href = currentHref(original)
+                if (!href) return <>{children}</>
+                return (
+                  <a href={href} className="text-[#1B3B2F] font-medium underline underline-offset-2 hover:text-[#2d5a47] transition-colors" target="_blank" rel={naverRel(href, "noopener noreferrer")}>
+                    {children}
+                  </a>
+                )
+              },
               hr: () => (
                 <div className="my-10 flex items-center justify-center gap-2">
                   <div className="w-2 h-2 bg-[#1B3B2F]/20 rounded-full" />

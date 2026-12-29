@@ -1,3 +1,4 @@
+import { centerMoves } from './src/lib/retired-centers.mjs'
 import { readFileSync } from 'node:fs'
 const renewalRoutes = JSON.parse(readFileSync(new URL('./src/data/renewal-routes.json', import.meta.url), 'utf8'))
 const legacyCases = JSON.parse(readFileSync(new URL('./src/data/legacy-case-routes.json', import.meta.url), 'utf8'))
@@ -6,10 +7,7 @@ const released = process.env.VERCEL_ENV === 'production' && process.env.ROHANDLE
 const general = 'https://rohandlee-defense.com'
 const protect = 'https://rohandlee-protect.com'
 const routes = JSON.parse(readFileSync(new URL('./src/data/multisite-release-routes.json', import.meta.url), 'utf8'))
-const aliases = {
- '/home': '/', '/centers/sexual-crime': protect+'/', '/centers/financial-fraud': 'https://rohandlee-finance.com/',
- '/centers/general-crime':'https://rohandlee-justice.com/', '/centers/asset-recovery':general+'/collection/process'
-}
+const aliases = { '/home': '/', ...Object.fromEntries(centerMoves) }
 function canonical(path) {
  if (!released) return path
  if (aliases[path]) return aliases[path]
@@ -53,21 +51,16 @@ const nextConfig = {
       // Keep the originally published case URLs; restore the full database-backed pages.
       ...legacyCases.staticRoutes.map(route => ({ ...route, statusCode: 301 })),
       ...Object.entries(legacyCases.aliases).map(([alias, slug]) => ({ source: '/cases/' + alias, destination: '/cases/' + encodeURIComponent(slug), statusCode: 301 })),
-      {
-        source: '/centers/property-crime',
-        destination: canonical('/centers/financial-fraud'),
-        statusCode: 301,
-      },
-      {
-        source: '/centers/lease-deposit',
-        destination: '/centers/real-estate',
-        statusCode: 301,
-      },
-      {
-        source: '/centers/asset-recovery',
-        destination: canonical('/collection/process'),
-        statusCode: 301,
-      },
+      ...(released ? [
+        ...Array.from(centerMoves, ([source,destination]) => ({source,destination,statusCode:301})),
+        {source:'/renewal/sitemap.xml',destination:'https://lawfirmrohandlee.com/sitemap.xml',statusCode:301},
+        {source:'/renewal/robots.txt',destination:'https://lawfirmrohandlee.com/robots.txt',statusCode:301},
+      ] : [
+        {source:'/centers/property-crime',destination:'/centers/financial-fraud',statusCode:301},
+        {source:'/centers/lease-deposit',destination:'/centers/real-estate',statusCode:301},
+        {source:'/centers/asset-recovery',destination:'/collection/process',statusCode:301},
+        {source:'/centers/it-security',destination:'/centers/corporate',statusCode:301},
+      ]),
       {
         source: '/centers/bankruptcy',
         destination: '/blog/'+encodeURIComponent('개인파산-면책까지의-과정-쉽게-정리'),
@@ -77,11 +70,6 @@ const nextConfig = {
       {
         source: '/lawyers/noh-chaeeun',
         destination: '/lawyers/roh-chaeeun',
-        statusCode: 301,
-      },
-      {
-        source: '/centers/it-security',
-        destination: '/centers/corporate',
         statusCode: 301,
       },
       // Redirect only obsolete English aliases. Keep existing Korean articles on their own URLs.

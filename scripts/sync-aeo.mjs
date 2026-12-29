@@ -1,3 +1,4 @@
+import { archiveOnly, replaceOldLinks } from '../src/lib/retired-centers.mjs'
 // AEO(답변 엔진) 보강 — 리뉴얼 정적 문서의 화면 디자인은 건드리지 않는다.
 // 1) 기존 FAQ 아코디언(.rich-faq)에 scripts/aeo/faq-additions.json 항목을 같은 마크업으로 추가
 // 2) 화면에 보이는 FAQ·브레드크럼·제목으로 FAQPage·BreadcrumbList·Service JSON-LD 생성
@@ -17,12 +18,6 @@ const additions = JSON.parse(readFileSync('scripts/aeo/faq-additions.json', 'utf
 const FIRM_DESCRIPTION = '법률사무소 로앤이는 부천에 위치하며 성범죄·관계폭력, 금융·재산범죄, 종합범죄 피해자 대리와 민형사 법률서비스를 분야별 센터에서 제공합니다.'
 const FIRM_TOPICS = ['범죄 피해자 대리','성범죄 피해자 지원','스토킹 피해자 보호','금융·재산범죄 피해 회복','민사·가사','채권추심']
 const related = {
- '/centers/digital-crime':'https://rohandlee-protect.com/legal-information/digital-threat',
- '/centers/stalking':'https://rohandlee-protect.com/centers/sexual-crime/stalking',
- '/centers/sexual-crime':'https://rohandlee-protect.com/',
- '/centers/general-crime':'https://rohandlee-justice.com/',
- '/centers/financial-fraud':'https://rohandlee-finance.com/',
- '/centers/asset-recovery':'https://rohandlee-defense.com/collection/process',
  '/home':'/'
 }
 const release = process.env.ROHANDLEE_MULTISITE_RELEASE==='1' && process.env.VERCEL_ENV==='production'
@@ -173,6 +168,13 @@ for (const { source, destination } of routes) {
   if(source==='/privacy'||source==='/terms')html=html.replaceAll('href="#contact"','href="/#contact"')
   html=html.replaceAll('https://rohandlee-finance.com/#issues','https://rohandlee-finance.com/#bp-types')
   html = enrichLegalService(html)
+  if(release){
+    html=replaceOldLinks(html)
+    if(archiveOnly.has(source)){
+      html=html.replace(/<meta\b(?=[^>]*name=["'](?:robots|googlebot|yeti|bingbot)["'])[^>]*>/gi,'')
+        .replace('</head>','<meta name="robots" content="noindex,follow"/></head>')
+    }
+  }
   if(release) html=html.replace(/(<a\b[^>]*?\bhref=")(?:https:\/\/lawfirmrohandlee\.com)?(\/[^"]*)"/gi,(match,pre,path)=>direct(path)===path?match:pre+direct(path)+'"')
   html=html.replace(/( \| 법률사무소 로앤이)\1(?=<\/title>|["'])/g,'$1')
 

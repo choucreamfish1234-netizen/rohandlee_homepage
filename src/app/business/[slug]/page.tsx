@@ -1,3 +1,4 @@
+import { archiveOnly } from '@/lib/retired-centers.mjs'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getPageSeo } from '@/lib/seo'
@@ -20,13 +21,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const page = getAreaPage('business', slug)
   if (!page) return {}
-  return getPageSeo(`${area.base}/${slug}`, {
+  const metadata = await getPageSeo(`${area.base}/${slug}`, {
     title: page.metaTitle,
     description: page.metaDescription,
     keywords: page.keywords.join(', '),
     ogTitle: page.metaTitle,
     ogDescription: page.metaDescription,
   })
+  if(archiveOnly.has(area.base + '/' + slug)) metadata.robots={index:false,follow:true}
+  return metadata
 }
 
 export default async function Page({ params }: Props) {

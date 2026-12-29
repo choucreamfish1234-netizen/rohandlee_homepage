@@ -1,3 +1,6 @@
+import { archiveOnly } from './lib/retired-centers.mjs'
+import archived from './data/renewal-routes.json'
+import caseRoutes from './data/legacy-case-routes.json'
 import { NextRequest, NextResponse } from 'next/server'
 import manifest from './data/multisite-release-routes.json'
 import { migratedDestination } from './lib/multisite-migrations'
@@ -12,12 +15,32 @@ const hosts: Record<string,Site> = {
 const routes=manifest as Record<Site,Record<string,string>>
 const valid=(x:string|null|undefined):x is Site => !!x&&Object.prototype.hasOwnProperty.call(routes,x)
 const live=process.env.VERCEL_ENV==='production'&&process.env.ROHANDLEE_MULTISITE_RELEASE==='1'
+// Public archive directories can serve index.html even without its filename.
+const directories = new Map<string,string>()
+for(const {destination,source} of archived) directories.set(destination.replace(/\/index\.html$/, ''),source)
+for(const {source,destination} of caseRoutes.staticRoutes) directories.set(source.replace(/\/index\.html$/, ''),destination)
 function finish(res:NextResponse){if(!live){res.headers.set('X-Robots-Tag','noindex, nofollow');res.headers.set('Cache-Control','private, no-store')}return res}
 export function middleware(req:NextRequest){
  if(process.env.VERCEL_ENV==='production'&&!live)return NextResponse.next()
  const p=req.nextUrl.pathname.replace(/\/$/,'')||'/'
  // Never allow internal generated files to become separately indexable URLs.
  if(p.startsWith('/_rohandlee_release/'))return new NextResponse('Not found',{status:404,headers:{'X-Robots-Tag':'noindex'}})
+ if(live && (req.method==='GET'||req.method==='HEAD')){
+  if(p.startsWith('/renewal/pages/')){
+   const old=directories.get(p.replace(/\/index(?:\.html)?$/i,''))
+   if(old){
+    const current=migratedDestination(old) || 'https://lawfirmrohandlee.com'+old
+    return NextResponse.redirect(new URL(current+req.nextUrl.search),301)
+   }
+  }
+  // Keep bookmarked copies readable without advertising them in search.
+  if(archiveOnly.has(p) || p.startsWith('/renewal/pages/') || p.startsWith('/renewal/review-before/') ||
+    p.startsWith('/design-review/') || /^\/renewal\/[^/]+-draft-preview(?:\.html)?$/.test(p)){
+   const res=NextResponse.next()
+   res.headers.set('X-Robots-Tag','noindex, follow')
+   return res
+  }
+ }
  if(p==='/consultation'&&(!live||req.method!=='GET'))return finish(NextResponse.next())
  if(p.startsWith('/api/')||p.startsWith('/admin')||p.startsWith('/_next/')||p.startsWith('/renewal/'))return finish(NextResponse.next())
  const host=(req.headers.get('host')||'').split(':')[0].toLowerCase()

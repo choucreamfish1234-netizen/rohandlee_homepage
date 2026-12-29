@@ -1,3 +1,4 @@
+import { archiveOnly, centerMoves } from '../src/lib/retired-centers.mjs'
 // 프로덕션 배포 때 최근 7일 안에 공개된 기획 글을 IndexNow로 알린다(실패해도 빌드는 계속).
 import { readFileSync } from 'node:fs'
 
@@ -27,6 +28,7 @@ if (changedRegions.length) urls.push(`https://${HOST}/blog/detention-family-guid
 const changedCenters = JSON.parse(readFileSync('src/data/center-card-images.json','utf8')).filter(c=>recent(c.updatedAt))
 const publicRoutes=JSON.parse(readFileSync('src/data/multisite-release-routes.json','utf8'))
 for (const c of changedCenters) {
+ if (archiveOnly.has(c.path)||centerMoves.has(c.path)) continue
  if (process.env.ROHANDLEE_MULTISITE_RELEASE==='1'&&(/^\/centers\/(sexual-crime|financial-fraud|general-crime|asset-recovery)(?:\/|$)/.test(c.path)||publicRoutes.general[c.path]))continue
  urls.push(`https://${HOST}${c.path}`)
 }

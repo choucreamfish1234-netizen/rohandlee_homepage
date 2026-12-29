@@ -1,3 +1,4 @@
+import { archiveOnly } from '@/lib/retired-centers.mjs'
 import multisiteIndexable from '@/data/multisite-indexable.json'
 import multisiteRoutes from '@/data/multisite-release-routes.json'
 import { migratedDestination } from '@/lib/multisite-migrations'
@@ -181,7 +182,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if(process.env.VERCEL_ENV==='production'&&process.env.ROHANDLEE_MULTISITE_RELEASE==='1') {
     const normalize=(value:string)=>value.replace(/\/$/,'')
     const indexable=new Set(multisiteIndexable.hub.map(normalize))
-    const result=pages.filter(page=>{const p=new URL(page.url).pathname;return !migratedDestination(p)&&(!Object.prototype.hasOwnProperty.call(multisiteRoutes.hub,p)||indexable.has(normalize(page.url)))})
+    const result=pages.filter(page=>{const p=new URL(page.url).pathname;return !archiveOnly.has(p)&&!migratedDestination(p)&&(!Object.prototype.hasOwnProperty.call(multisiteRoutes.hub,p)||indexable.has(normalize(page.url)))})
     const combined:MetadataRoute.Sitemap=[...result,...multisiteIndexable.hub.map(url=>({url}))]
     return Array.from(new Map(combined.map(page=>[normalize(page.url),page])).values())
   }
