@@ -6,6 +6,7 @@ import {execFileSync} from 'node:child_process';
 import {readingGuide} from './multisite-entities.mjs';
 import {feedItem,buildFeed} from './center-feed.mjs';
 import {enhanceSeo,siteDetails,plainText} from './multisite-seo.mjs';
+import {withGeneralMobile} from './general-mobile.mjs';
 const release=process.env.VERCEL_ENV==='production'&&process.env.ROHANDLEE_MULTISITE_RELEASE==='1';
 const sites={hub:'lawfirmrohandlee.com',protect:'rohandlee-protect.com',finance:'rohandlee-finance.com',justice:'rohandlee-justice.com',general:'rohandlee-defense.com'};
 const previous={hub:'rohandlee-homepage-3lnwi2dmb-yurimlees-projects-0690ba71.vercel.app',protect:'rohandlee-protect-qvxee4epj-yurimlees-projects-0690ba71.vercel.app',finance:'rohandlee-finance-nwyq68gsj-yurimlees-projects-0690ba71.vercel.app',justice:'rohandlee-justice-m6qgqdiu8-yurimlees-projects-0690ba71.vercel.app'};
@@ -50,6 +51,7 @@ for(const [site,host] of Object.entries(sites)){
   if(release&&site!=='hub')html=html.replace(/href="(\/lawyers\/(?:lee-yurim|roh-chaeeun)|\/blog(?:[\/?][^"]*)?)"/g,'href="https://lawfirmrohandlee.com$1"');
   if(release)html=replaceOldLinks(html);
   html=enhanceSeo(html,site,r,release);
+  if(site==='general')html=withGeneralMobile(html);
   if(release && site!=='general')html=markDefenseLinks(html);
   if(release&&unique){
    html=html.replace('</head>','<link rel="alternate" type="application/rss+xml" title="로앤이 '+siteDetails[site].label+' 법률정보" href="https://'+host+'/rss.xml"/></head>');

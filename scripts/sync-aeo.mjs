@@ -1,4 +1,5 @@
 import { archiveOnly, replaceOldLinks } from '../src/lib/retired-centers.mjs'
+import { withGeneralMobile } from './general-mobile.mjs'
 // AEO(답변 엔진) 보강 — 리뉴얼 정적 문서의 화면 디자인은 건드리지 않는다.
 // 1) 기존 FAQ 아코디언(.rich-faq)에 scripts/aeo/faq-additions.json 항목을 같은 마크업으로 추가
 // 2) 화면에 보이는 FAQ·브레드크럼·제목으로 FAQPage·BreadcrumbList·Service JSON-LD 생성
@@ -152,6 +153,7 @@ for (const { source, destination } of routes) {
   const file = `public${destination}`
   const original = readFileSync(file, 'utf8')
   let html = addFaqItems(original, additions[source])
+  if (/^\/(defense|collection)\//.test(source) && html.includes('class="section-nav"')) html = withGeneralMobile(html)
   // Bing 웹마스터 도구 사이트 인증 (네이버 인증 태그가 있는 문서에 함께 둔다)
   if (!html.includes('name="msvalidate.01"')) {
     html = html.replace(/(<meta[^>]*name="naver-site-verification"[^>]*>)/, `$1<meta content="${BING_VERIFICATION}" name="msvalidate.01"/>`)

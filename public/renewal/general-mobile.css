@@ -1,0 +1,259 @@
+/* Only included on the general legal centre. The desktop layout stays intact. */
+@media (max-width: 800px) {
+  body {
+    --reading-edge: clamp(18px, 5.6vw, 38px);
+    --reading-inset: clamp(14px, 4.4vw, 28px);
+    --reading-bar: 64px;
+  }
+
+  /* Keep contact available without covering questions or the end of a line. */
+  body.botanical-preview header.bp-header,
+  body:not(.botanical-preview) > header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: var(--reading-bar);
+    padding-inline: var(--reading-edge);
+  }
+  body:not(.botanical-preview) > header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    color: #244b39;
+    background: #f6f5f0;
+    margin-bottom: calc(-1 * var(--reading-bar));
+  }
+  body:not(.botanical-preview) > header nav {
+    top: var(--reading-bar);
+    max-height: calc(100vh - var(--reading-bar));
+    max-height: calc(100dvh - var(--reading-bar));
+    overflow-y: auto;
+  }
+  body > header .brand, body.general-preview .bp-header .brand {
+    flex: 0 1 146px;
+    min-width: 0;
+    margin-right: auto;
+  }
+  body > header .brand img, body.general-preview .bp-header .brand img {
+    max-width: 100%;
+    height: auto;
+  }
+  body:not(.botanical-preview) > header .brand img {
+    filter: brightness(0) saturate(100%) invert(22%) sepia(21%) saturate(1026%) hue-rotate(93deg) brightness(93%) contrast(90%) !important;
+  }
+  body header .renewal-kakao, body.general-preview header .renewal-kakao {
+    position: static;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    box-shadow: none;
+    z-index: auto;
+  }
+  body header .renewal-kakao-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  body header button.menu, body.general-preview .bp-header .bp-menu-button {
+    flex: none;
+    min-height: 44px;
+    padding: 8px 13px;
+    gap: 7px;
+    white-space: nowrap;
+  }
+
+  /* The old global nav rule makes every navigation column-shaped on phones. */
+  body .section-nav, body.center-motion .section-nav {
+    display: flex;
+    position: sticky;
+    inset: var(--reading-bar) auto auto;
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    max-width: 100vw;
+    padding: 0 var(--reading-inset);
+    gap: clamp(13px, 3.3vw, 24px);
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+    scroll-padding-inline: var(--reading-edge);
+  }
+  .section-nav::-webkit-scrollbar { display: none; }
+  body.center-motion .section-nav::after { content: none; }
+  body .section-nav a {
+    display: flex;
+    align-items: center;
+    flex: none;
+    min-height: 50px;
+    border-bottom: 2px solid transparent;
+  }
+  body .section-nav a[aria-current] { border-bottom-color: #6b8e60; }
+  body .rich-section[id] { scroll-margin-top: calc(var(--reading-bar) + 54px); }
+  body .general-inner-hero nav.general-breadcrumb, body .general-reading nav.general-toc {
+    display: block;
+    position: static;
+    width: 100%;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .general-inner-hero nav.general-breadcrumb {
+    background: none;
+    padding: 0;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #4f6653;
+  }
+  .general-reading nav.general-toc {
+    color: #284a38;
+    padding: 0 16px;
+    margin-block: 22px 30px;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  .general-toc details { padding: 0; border: 0; }
+  .general-toc > strong { display: block; margin-top: 12px; }
+  .general-toc ol { margin: 0 0 10px; padding-left: 20px; }
+  .general-toc li + li { border-top: 1px solid #d4ddd0; }
+  .general-reading .general-toc a {
+    display: block;
+    text-decoration: none;
+    padding-block: 10px;
+    min-height: 44px;
+  }
+  .general-reading h3[id], .general-preview main section[id] { scroll-margin-top: 82px; }
+
+  /* Give Korean words room to wrap, including narrow phones and larger type. */
+  body main :is(h1,h2,h3,p,li,summary) {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  body.general-preview .general-inner-hero {
+    padding: 30px var(--reading-edge) 36px;
+  }
+  .general-preview .general-inner-hero .bp-wrap { width: 100%; }
+  body.general-preview .general-inner-hero h1,
+  body.general-preview .general-hero h1, body.center-motion .subhero h1 {
+    font-size: clamp(28px, 8vw, 40px);
+    line-height: 1.36;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+  body.general-preview .general-hero h1 { font-size: clamp(30px, 8.7vw, 40px); }
+  body.general-preview .general-inner-hero p, body.center-motion .subhero p,
+  .general-preview .general-section .bp-wrap h2, body.center-motion .rich-heading h2 {
+    letter-spacing: -.015em;
+  }
+  .general-preview .general-inner-hero p, body.center-motion .subhero p {
+    font-size: 16px;
+    line-height: 1.85;
+  }
+  .general-preview .general-section .bp-wrap h2, body.center-motion .rich-heading h2 {
+    font-size: clamp(23px, 6.3vw, 30px);
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+  .general-preview .general-reading {
+    padding: calc(var(--reading-inset) + 4px) var(--reading-inset);
+    border-radius: 18px;
+    font-size: 16px;
+    line-height: 1.85;
+    letter-spacing: 0;
+  }
+  .general-reading .general-note { line-height: 1.8; letter-spacing: 0; }
+  .general-reading .general-note:first-child { margin: 0 0 18px; }
+  .general-reading .general-note:last-child { margin-bottom: 0; }
+  .general-preview .general-reading h3, .general-preview .general-section article h3[id] {
+    font-size: clamp(20px, 5.4vw, 24px);
+    line-height: 1.5;
+    letter-spacing: -.015em;
+    margin: 32px 0 12px;
+    text-wrap: balance;
+  }
+  .general-preview .general-reading > h3:first-child { margin-top: 0; }
+  .general-reading > h3 + p { margin-top: 0; }
+  .general-reading > p + p { margin-top: 18px; }
+  .general-reading > ul, .general-reading > ol { padding-inline-start: 1.25em; }
+  .general-reading > :is(ul,ol) li + li { margin-top: 10px; }
+  .general-preview .bp-legal-answer p, body.center-motion .rich-section .rich-copy p,
+  body.center-motion .rich-section .situation-list li, body.center-motion .material-highlight :is(p,li), body.center-motion .rich-section .work-steps p,
+  body .case-guide-section p {
+    font-size: 16px;
+    letter-spacing: 0;
+    line-height: 1.85;
+  }
+  body .general-section :is(.general-topic-card,.general-news-card,.general-case-card) h3 {
+    font-size: 18px;
+    line-height: 1.55;
+    letter-spacing: -.01em;
+  }
+  body .general-section :is(.general-topic-card,.general-news-card) p {
+    letter-spacing: 0;
+    line-height: 1.8;
+  }
+
+  /* Entire question rows are tappable. Keep a separate column for + and −. */
+  body :is(.general-faq,.bp-faq-grid) { gap: 14px; grid-template-columns: minmax(0,1fr); }
+  body :is(.general-faq,.bp-faq-grid) details { padding: 0 var(--reading-inset); }
+  body.center-motion .rich-faq details { padding: 0; }
+  body main :is(.general-faq,.bp-faq-grid,.rich-faq,.general-toc) details summary,
+  body.center-motion .rich-faq details summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 54px;
+    gap: 14px;
+    padding: 16px 0;
+    font-size: 16px;
+    line-height: 1.65;
+    letter-spacing: 0;
+    cursor: pointer;
+    list-style: none;
+    text-wrap: pretty;
+    scroll-margin-top: 86px;
+  }
+  body.center-motion main .rich-faq details summary {
+    scroll-margin-top: 136px;
+    padding-block: 24px;
+    font-weight: 500;
+    line-height: 1.75;
+  }
+  body.center-motion main .rich-faq details[open] { padding: 0 14px 1px; }
+  .collection-fees-page .cf-faq details summary { font-size: 16px; line-height: 1.75; letter-spacing: 0; }
+  .collection-fees-page .cf-faq details p { line-height: 1.85; letter-spacing: 0; }
+  body main :is(.general-faq,.bp-faq-grid,.rich-faq,.general-toc) summary::-webkit-details-marker { display: none; }
+  body main :is(.general-faq,.bp-faq-grid,.rich-faq,.general-toc) details summary::after {
+    content: '+';
+    flex: 0 0 20px;
+    text-align: center;
+    line-height: 1;
+    font-size: 23px;
+    font-weight: 400;
+    color: #537451;
+  }
+  body main :is(.general-faq,.bp-faq-grid,.rich-faq,.general-toc) details[open] summary::after { content: '−'; }
+  body main :is(.general-faq,.bp-faq-grid,.rich-faq) details p,
+  body.center-motion .rich-faq details p {
+    margin: 0 0 20px;
+    font-size: 16px;
+    line-height: 1.85;
+    letter-spacing: 0;
+    color: #425d4a;
+  }
+}
+@media (max-width: 600px) {
+  body.general-preview .general-case-grid { grid-template-columns: minmax(0,1fr); }
+  body.general-preview .general-inner-hero .bp-hero-actions {
+    display: grid;
+    justify-items: start;
+    gap: 14px;
+  }
+  .general-preview .general-inner-hero .bp-booking-link { padding-block: 8px; }
+}
