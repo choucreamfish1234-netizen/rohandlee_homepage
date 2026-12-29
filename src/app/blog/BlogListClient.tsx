@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { naverRel } from '@/lib/naver-sublinks.mjs'
 import DetentionRegionLinks from '@/components/DetentionRegionLinks'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
@@ -147,7 +148,7 @@ export default function BlogListClient({
             {PUBLIC_BLOG_CATEGORIES.map((cat) => (
               <Link
                 key={cat}
-                href={buildHref(1, cat)}
+                href={buildHref(1, cat)} rel={naverRel(buildHref(1, cat))}
                 scroll={false}
                 aria-current={selection.main === cat ? 'page' : undefined}
                 aria-expanded={cat === VICTIM_BLOG_KEY ? isVictim && victimExpanded : undefined}
@@ -181,7 +182,7 @@ export default function BlogListClient({
                   return (
                     <Link
                       key={sub.key}
-                      href={buildHref(1, sub.key)}
+                      href={buildHref(1, sub.key)} rel={naverRel(buildHref(1, sub.key))}
                       scroll={false}
                       aria-current={active ? 'page' : undefined}
                       className={`flex justify-between items-center min-h-[44px] px-4 py-2.5 text-sm border-b border-gray-100 last:border-b-0 transition-colors ${active ? 'bg-[#edf2ed] text-[#1B3B2F] font-semibold' : 'text-gray-600 hover:bg-gray-50'}`}

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/PublicLink'
 import { notFound } from 'next/navigation'
 import { brandedTitle, SITE_URL } from '@/lib/page-metadata'
 import { detentionRegions, detentionRegionHref, DETENTION_UPDATED } from '@/lib/detention-regions'

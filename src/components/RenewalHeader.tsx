@@ -1,5 +1,6 @@
 'use client'
 
+import { naverRel } from '@/lib/naver-sublinks.mjs'
 import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { useConsultation } from './ConsultationProvider'
@@ -43,10 +44,10 @@ export default function RenewalHeader() {
       <a className="renewal-brand" href="/"><img src="/renewal/assets/logo.svg" alt="법률사무소 로앤이" width="453" height="95" /></a>
       <button ref={toggle} type="button" className="renewal-menu" aria-expanded={open} aria-controls="renewal-navigation" onClick={() => setOpen(!open)}>{open ? '닫기 −' : '메뉴 +'}</button>
       <nav id="renewal-navigation" aria-label="주 메뉴" className={open ? 'is-open' : ''}>
-        <a href={navTarget("/defense")}>형사 사건 대응</a>
-        <a href="/blog/detention-family-guides">구치소·유치장 대응</a>
+        <a href={navTarget("/defense")} rel={naverRel("/defense")}>형사 사건 대응</a>
+        <a href="/blog/detention-family-guides" rel={naverRel("/blog/detention-family-guides")}>구치소·유치장 대응</a>
         <details className="renewal-mega"><summary>업무 분야 <span>+</span></summary><div className="renewal-mega-content">
-          {columns.map((column, i) => <div className="renewal-mega-column" key={i}>{column.map((link, j) => <a className={j === 0 ? 'renewal-mega-title' : ''} href={navTarget(link.href)} key={link.href}>{link.label}</a>)}</div>)}
+          {columns.map((column, i) => <div className="renewal-mega-column" key={i}>{column.map((link, j) => <a className={j === 0 ? 'renewal-mega-title' : ''} href={navTarget(link.href)} rel={naverRel(link.href)} key={link.href}>{link.label}</a>)}</div>)}
         </div></details>
         <a href="/#bp-lawyers">변호사 소개</a>
         <a href="/centers">피해자 전문센터 ↗</a>

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/PublicLink'
 import { type getLawyerAuthority } from '@/lib/lawyer-authority-data'
 import { commonBook, codingBook, womanChosunInterview } from '@/lib/lawyer-identity'
 import { caseResult, casePath } from '@/lib/case-aeo'

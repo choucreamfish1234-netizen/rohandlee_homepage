@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/PublicLink'
 import { notFound } from 'next/navigation'
 import Breadcrumb from '@/components/Breadcrumb'
 import { CASE_GUIDE_DATE, SITE, caseGuides, centerLabel, guideLabel, guideHref, guideDisclosure } from '@/lib/case-guides'

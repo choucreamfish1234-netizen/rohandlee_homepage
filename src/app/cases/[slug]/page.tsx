@@ -12,7 +12,7 @@ import type { Metadata } from 'next'
 import CaseDetailContent from './CaseDetailContent'
 import { findPracticeCase, practiceCases } from '@/data/practice/cases'
 import { caseAreaLink } from '@/data/practice/cases'
-import Link from 'next/link'
+import Link from '@/components/PublicLink'
 
 const baseUrl = 'https://lawfirmrohandlee.com'
 

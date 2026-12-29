@@ -56,6 +56,24 @@ export function connectGraph(html,nodes,sites,site,route,canon,clean,esc){
  page['@id']=types(page,'ProfilePage')?pageUrl+'#profilepage':pageUrl+'#webpage';
  Object.assign(page,{url:pageUrl,name:title,isPartOf:ref(home+'#website'),inLanguage:'ko-KR'});
  if(root||!page.about)page.about=ref(id);
+ // Describe only destinations actually linked by the main navigation.
+ if(site==='hub' && root && html.includes('href="https://'+sites.protect.host+'/"')){
+  const menu=html.match(/<nav\b[^>]*id="bp-navigation"[^>]*>([\s\S]*?)<\/nav>/i)?.[1]||'';
+  const targets=new Map([
+   ['https://'+sites.protect.host+'/','성범죄피해센터'],
+   ['https://'+sites.finance.host+'/','재산범죄피해센터'],
+   ['https://'+sites.justice.host+'/','기타범죄피해센터'],
+   ['/centers/cases','성공사례']
+  ]);
+  const links=[];
+  for(const [,href,labelHtml] of menu.matchAll(/<a\b[^>]*\shref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)){
+   if(!targets.has(href))continue;
+   const name=clean(labelHtml).replace(/\s*↗$/, '').trim();
+   links.push({'@type':'SiteNavigationElement',name,alternateName:targets.get(href),url:new URL(href,home).href,position:links.length+1});
+  }
+  if(new Set(links.map(link=>link.url)).size!==targets.size)throw new Error('Missing primary victim navigation destination');
+  page.hasPart=links;
+ }
  const crumbs=find('BreadcrumbList');
  if(crumbs){
   for(let i=nodes.length-1;i>=0;i--)if(types(nodes[i],'BreadcrumbList')&&nodes[i]!==crumbs)nodes.splice(i,1);

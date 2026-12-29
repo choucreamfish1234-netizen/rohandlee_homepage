@@ -4,6 +4,7 @@
 // 3) LegalService 구조화 데이터에 사무소 설명과 대표변호사 정보(사이트에 공개된 약력) 보강
 // 여러 번 실행해도 결과가 같다(data-aeo 표시로 이전 결과를 지우고 다시 만든다).
 // 사용: node scripts/sync-aeo.mjs [--check]
+import { markDefenseLinks } from '../src/lib/naver-sublinks.mjs';
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const BASE = 'https://lawfirmrohandlee.com'
@@ -175,6 +176,7 @@ for (const { source, destination } of routes) {
   if(release) html=html.replace(/(<a\b[^>]*?\bhref=")(?:https:\/\/lawfirmrohandlee\.com)?(\/[^"]*)"/gi,(match,pre,path)=>direct(path)===path?match:pre+direct(path)+'"')
   html=html.replace(/( \| 법률사무소 로앤이)\1(?=<\/title>|["'])/g,'$1')
 
+  if (release) html = markDefenseLinks(html)
   const canonical = html.match(/<link href="([^"]+)" rel="canonical"/)?.[1] || `${BASE}${source}`
   const nodes = []
   const faqs = visibleFaqs(html)
