@@ -6,11 +6,12 @@ const HOST = 'lawfirmrohandlee.com'
 export async function submitIndexNow(urls: string[]) {
   const urlList = Array.from(new Set(urls)).filter((u) => u.startsWith(`https://${HOST}/`)).slice(0, 10000)
   if (!urlList.length) return { submitted: 0, status: 0 }
-  const res = await fetch('https://api.indexnow.org/indexnow', {
+  // Use the participating endpoint that accepted the verified site's submissions.
+  const res = await fetch('https://searchadvisor.naver.com/indexnow', {
     method: 'POST',
     signal: AbortSignal.timeout(5000),
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
     body: JSON.stringify({ host: HOST, key: INDEXNOW_KEY, keyLocation: `https://${HOST}/${INDEXNOW_KEY}.txt`, urlList }),
   })
-  return { submitted: urlList.length, status: res.status }
+  return { submitted: res.ok ? urlList.length : 0, status: res.status }
 }

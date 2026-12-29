@@ -36,9 +36,9 @@ if (!key || !urls.length) {
 }
 urls.push(`https://${HOST}/blog`)
 const body = JSON.stringify({ host: HOST, key, keyLocation: `https://${HOST}/${key}.txt`, urlList: [...new Set(urls)] })
-let accepted = false
-for (const endpoint of ['https://api.indexnow.org/indexnow', 'https://searchadvisor.naver.com/indexnow']) {
-  if (accepted) break
+let finished = false
+for (const endpoint of ['https://searchadvisor.naver.com/indexnow', 'https://api.indexnow.org/indexnow']) {
+  if (finished) break
   try {
     const res = await fetch(endpoint, {
     method: 'POST',
@@ -46,8 +46,9 @@ for (const endpoint of ['https://api.indexnow.org/indexnow', 'https://searchadvi
     signal: AbortSignal.timeout(10000),
     body,
     })
-    accepted = res.ok
-    console.log(`IndexNow: ${endpoint} ${accepted ? 'accepted' : 'rejected'} ${urls.length} urls, status ${res.status}`)
+    // Do not rotate endpoints in response to throttling or client errors.
+    finished = res.ok || (res.status >= 400 && res.status < 500)
+    console.log(`IndexNow: ${endpoint} ${res.ok ? 'accepted' : 'rejected'} ${urls.length} urls, status ${res.status}`)
   } catch (err) {
     console.log('IndexNow: failed', endpoint, err instanceof Error ? err.message : err)
   }

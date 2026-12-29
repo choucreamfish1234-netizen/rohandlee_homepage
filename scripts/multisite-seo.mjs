@@ -71,4 +71,4 @@ export function enhanceSeo(html,site,route,release){
  return html;
 }
 
-export {sites as siteDetails};
+export {sites as siteDetails, clean as plainText};

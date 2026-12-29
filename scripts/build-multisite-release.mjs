@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {readingGuide} from './multisite-entities.mjs';
-import {enhanceSeo,siteDetails} from './multisite-seo.mjs';
+import {feedItem,buildFeed} from './center-feed.mjs';
+import {enhanceSeo,siteDetails,plainText} from './multisite-seo.mjs';
 const release=process.env.VERCEL_ENV==='production'&&process.env.ROHANDLEE_MULTISITE_RELEASE==='1';
 const sites={hub:'lawfirmrohandlee.com',protect:'rohandlee-protect.com',finance:'rohandlee-finance.com',justice:'rohandlee-justice.com',general:'rohandlee-defense.com'};
 const previous={hub:'rohandlee-homepage-3lnwi2dmb-yurimlees-projects-0690ba71.vercel.app',protect:'rohandlee-protect-qvxee4epj-yurimlees-projects-0690ba71.vercel.app',finance:'rohandlee-finance-nwyq68gsj-yurimlees-projects-0690ba71.vercel.app',justice:'rohandlee-justice-m6qgqdiu8-yurimlees-projects-0690ba71.vercel.app'};
@@ -14,7 +15,7 @@ function files(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e
 for(const [site,host] of Object.entries(sites)){
  execFileSync(process.execPath,['scripts/build-'+site+'-botanical-preview.mjs'],{stdio:'inherit'});
  const all=files('dist-botanical').filter(x=>x.endsWith('/index.html')&&!x.startsWith('dist-botanical/renewal/'));
- manifest[site]={};canonical[site]=[];const titles={};
+ manifest[site]={};canonical[site]=[];const titles={}, feed=[];
  for(const f of all){
   const r=f.slice('dist-botanical'.length).replace(/\/index\.html$/,'')||'/';
   let html=fs.readFileSync(f,'utf8');
@@ -46,6 +47,13 @@ for(const [site,host] of Object.entries(sites)){
   }
   if(release&&site!=='hub')html=html.replace(/href="(\/lawyers\/(?:lee-yurim|roh-chaeeun)|\/blog(?:[\/?][^"]*)?)"/g,'href="https://lawfirmrohandlee.com$1"');
   html=enhanceSeo(html,site,r,release);
+  if(release&&unique){
+   html=html.replace('</head>','<link rel="alternate" type="application/rss+xml" title="로앤이 '+siteDetails[site].label+' 법률정보" href="https://'+host+'/rss.xml"/></head>');
+   if(site!=='hub'){
+    const item=feedItem(html,own,plainText);
+    if(item)feed.push(item);
+   }
+  }
   if(unique)titles[own]=(html.match(/<title>([^<]+)<\/title>/i)?.[1]||r).split(' | ')[0].replaceAll('&amp;','&');
   if(release&&r==='/'&&(!unique||!html.includes('naver-site-verification')||!html.includes('msvalidate.01')))throw Error('Invalid root SEO for '+site);
   if(release&&unique&&(/vercel\.app/.test(html)||/<meta[^>]+name="robots"[^>]*noindex/i.test(html)))throw Error('Preview metadata leaked at '+own);
@@ -54,6 +62,7 @@ for(const [site,host] of Object.entries(sites)){
   manifest[site][r]='/'+dest.slice('public/'.length);
   if(unique)canonical[site].push(own);
  }
+ if(release&&site!=='hub')fs.writeFileSync(path.join(root,site,'rss.xml'),buildFeed(siteDetails[site],feed));
  const sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+canonical[site].map(u=>'<url><loc>'+u+'</loc></url>').join('')+'</urlset>';
  fs.writeFileSync(path.join(root,site,'sitemap.xml'),sitemap);
  fs.writeFileSync(path.join(root,site,'llms.txt'),release?readingGuide(site,siteDetails,canonical[site],titles):'# Preview\n');

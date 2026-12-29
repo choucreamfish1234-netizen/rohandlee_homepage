@@ -41,6 +41,14 @@ export function middleware(req:NextRequest){
   const destination=migratedDestination(p)
   if(destination)return NextResponse.redirect(new URL(destination+req.nextUrl.search),301)
  }
+ if(p==='/rss.xml'&&site!=='hub'){
+  if(!live)return finish(new NextResponse('Not found',{status:404}))
+  const u=req.nextUrl.clone()
+  u.pathname='/_rohandlee_release/'+site+'/rss.xml'
+  const response=NextResponse.rewrite(u)
+  response.headers.set('Content-Type','application/rss+xml; charset=utf-8')
+  return response
+ }
  if(p==='/llms.txt'){
   const u=req.nextUrl.clone();u.pathname='/_rohandlee_release/'+site+'/llms.txt'
   return finish(NextResponse.rewrite(u))
