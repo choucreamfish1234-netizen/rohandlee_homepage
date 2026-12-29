@@ -18,13 +18,24 @@ export function middleware(req:NextRequest){
  const p=req.nextUrl.pathname.replace(/\/$/,'')||'/'
  // Never allow internal generated files to become separately indexable URLs.
  if(p.startsWith('/_rohandlee_release/'))return new NextResponse('Not found',{status:404,headers:{'X-Robots-Tag':'noindex'}})
- if(p==='/consultation')return finish(NextResponse.next())
+ if(p==='/consultation'&&(!live||req.method!=='GET'))return finish(NextResponse.next())
  if(p.startsWith('/api/')||p.startsWith('/admin')||p.startsWith('/_next/')||p.startsWith('/renewal/'))return finish(NextResponse.next())
  const host=(req.headers.get('host')||'').split(':')[0].toLowerCase()
  const selected=req.nextUrl.searchParams.get('_review')
  let site:Site=hosts[host]||'hub'
  if(!live&&valid(selected)){const u=req.nextUrl.clone();u.searchParams.delete('_review');const res=NextResponse.redirect(u,307);res.cookies.set('rohandlee_review',selected,{path:'/',httpOnly:true,sameSite:'lax',maxAge:3600});return finish(res)}
  if(!live&&valid(req.cookies.get('rohandlee_review')?.value))site=req.cookies.get('rohandlee_review')!.value as Site
+ // Keep dynamic pages on the application with DB/booking credentials.
+ if(live && site!=='hub' && (req.method==='GET'||req.method==='HEAD')){
+  if(p==='/sitemap-centers.xml')return NextResponse.redirect(new URL('/sitemap.xml',req.url),301)
+  if(!Object.prototype.hasOwnProperty.call(routes[site],p) && /^\/(?:blog|cases|consultation|directions|privacy|terms|lawyers|apps|centers|defense|collection|civil|family|crypto)(?:\/|$)/.test(p)){
+   const original=new URL('https://lawfirmrohandlee.com')
+   original.pathname=p
+   original.search=req.nextUrl.search
+   const moved=migratedDestination(p)
+   return NextResponse.redirect(moved ? moved+original.search : original,301)
+  }
+ }
  if(live&&site==='hub'){
   const destination=migratedDestination(p)
   if(destination)return NextResponse.redirect(new URL(destination+req.nextUrl.search),301)
@@ -34,8 +45,13 @@ export function middleware(req:NextRequest){
  }
  // Retain the existing full, data-backed cases on their original canonical URLs on the hub.
  if(site==='hub'&&/^\/cases(?:\/|$)/.test(p))return finish(NextResponse.next())
- const target=routes[site][p]
+ const target=Object.prototype.hasOwnProperty.call(routes[site],p)?routes[site][p]:null
  if(target){const u=req.nextUrl.clone();u.pathname=target;return finish(NextResponse.rewrite(u))}
+ if(live&&site!=='hub'&&!p.includes('.')){
+  const res=NextResponse.next()
+  res.headers.set('X-Robots-Tag','noindex, follow')
+  return res
+ }
  // Central dynamic blog, consultations, payments, and all existing pages remain available.
  return finish(NextResponse.next())
 }

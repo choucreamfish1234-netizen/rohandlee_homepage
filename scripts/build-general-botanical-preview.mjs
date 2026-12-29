@@ -10,6 +10,7 @@ const centers=[
 ['/civil/damages','손해배상·부당이득','손해가 발생한 경위, 입증할 자료와 청구 범위를 함께 정리해요.'],
 ['/civil/real-estate','부동산·임대차','임대차계약서, 보증금, 계약 종료와 관련한 자료부터 살펴봐요.'],
 ['/civil/loan-deposit','대여금·보증금 반환','돈이 오간 경위와 반환 약정, 연락 기록을 확인해요.'],
+['/civil/eviction','건물인도·명도소송','임대차 종료와 실제 점유자, 점유이전금지가처분을 검토해요.'],
 ['/civil/construction','공사·하자 분쟁','계약 범위와 공사 대금, 하자 관련 자료를 정리해요.']]},
 {key:'family',url:'/family',name:'이혼·가사·상속',tag:'관계의 변화와 새로운 시작',desc:'이혼, 재산분할, 자녀와 상속에 관한 복잡한 문제를 차분히 정리하고 앞으로의 일상을 준비해요.',color:'#f1e7dc',photo:'consultation',topics:[
 ['/civil/divorce','협의·재판이혼','혼인 경과, 현재 갈등과 앞으로 원하는 해결 방향을 상담해요.'],
@@ -75,6 +76,7 @@ const home=hero()+directory()+lawyers()+communication()+technology()+office()+se
 write('/',page('/','로앤이 민·형사 종합법률센터 | 민사·가사·채권추심·가상자산·형사 구속대응','법률사무소 로앤이 민·형사 종합법률센터. 민사·부동산, 이혼·가사·상속, 채권추심·강제집행, 가상자산, 형사·구속대응. 대표변호사 직접 상담과 사건 수행.',home,[{'@type':'ItemList',itemListElement:centers.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name+' 전문센터',url:domain+c.url}))}]));
 for(const c of centers){let f=faq(c);let body=innerHero(c.name+' 전문센터',c.desc,breadcrumb(c),c.photo)+section('topics','업무 분야','지금 겪고 있는 문제에 맞는 안내를 찾아보세요.',topicCards(allTopics.filter(t=>t.c===c)))+section('faq','자주 묻는 질문','',f.html)+caseSection(cases.filter(x=>x.keys.includes(c.key)))+contact;write(c.url,page(c.url,c.name+' 전문센터 | 로앤이 민·형사 종합법률센터',c.desc,body,[{'@type':'Service',name:c.name+' 법률서비스',serviceType:c.name,provider:{'@id':org['@id']},url:domain+c.url},f.schema]));}
 const generalLibrary=JSON.parse(fs.readFileSync('src/data/general-legal-library.json','utf8'));
+generalLibrary['/civil/eviction']=JSON.parse(fs.readFileSync('scripts/release-articles.json','utf8')).general;
 const relevantMatch={
  '/civil/contract':/상가 동종영업금지/,
  '/civil/real-estate':/전세사기 보증금|상가 동종영업금지/,
@@ -91,7 +93,7 @@ for(const t of allTopics){
  const a=generalLibrary[t.url];if(!a)throw Error('Missing article '+t.url);
  const matched=relevantMatch[t.url]?cases.filter(c=>relevantMatch[t.url].test(c.title)):[];
  const headings=a.sections.map(([h],i)=>'<li><a href="#topic-'+i+'">'+esc(h)+'</a></li>').join('');
- const articles='<article class="general-reading"><p class="general-note">로앤이 '+esc(t.c.name)+'센터 · 담당 변호사 검토 예정</p><div class="bp-legal-answer"><strong>핵심 답변</strong><p>'+esc(a.answer)+'</p></div><nav aria-label="글 목차" class="general-toc"><strong>이 글의 목차</strong><ol>'+headings+'</ol></nav>'+a.sections.map(([h,p],i)=>'<h3 id="topic-'+i+'">'+esc(h)+'</h3><p>'+esc(p)+'</p>').join('')+'<h3>관련 법령 원문</h3><ul>'+a.sources.map(([n,u])=>'<li><a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(n)+' ↗</a></li>').join('')+'</ul><h3>자주 묻는 질문</h3><div class="general-faq">'+a.faq.map(([q,v])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(v)+'</p></details>').join('')+'</div><p class="general-note">일반적인 법률정보이며 개별 사건의 판단과 결과는 구체적인 사실관계에 따라 달라져요. 공개 전 담당 변호사 검토가 필요해요.</p></article>';
+ const articles='<article class="general-reading"><p class="general-note">로앤이 '+esc(t.c.name)+'센터 · '+(t.url==='/civil/eviction'?'노채은 대표변호사':'담당 변호사 검토 예정')+'</p><div class="bp-legal-answer"><strong>핵심 답변</strong><p>'+esc(a.answer)+'</p></div><nav aria-label="글 목차" class="general-toc"><strong>이 글의 목차</strong><ol>'+headings+'</ol></nav>'+a.sections.map(([h,p],i)=>'<h3 id="topic-'+i+'">'+esc(h)+'</h3><p>'+esc(p)+'</p>').join('')+'<h3>관련 법령 원문</h3><ul>'+a.sources.map(([n,u])=>'<li><a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(n)+' ↗</a></li>').join('')+'</ul><h3>자주 묻는 질문</h3><div class="general-faq">'+a.faq.map(([q,v])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(v)+'</p></details>').join('')+'</div><p class="general-note">일반적인 법률정보이며 개별 사건의 판단과 결과는 구체적인 사실관계에 따라 달라져요.</p></article>';
  const body=innerHero(a.title,a.answer,breadcrumb(t.c,t),t.c.photo)+section('guide','절차와 주요 쟁점','',articles)+(matched.length?section('related-cases','관련 실제 수행 사례','기존 공개 사례의 사건 개요와 결과를 확인해요.',caseCards(matched)+'<p class="general-note">다른 사건의 결과를 보장하지 않아요.</p>'):'')+section('related','함께 읽으면 좋은 법률정보','',topicCards(allTopics.filter(x=>x.c===t.c&&x!==t)))+contact;
  const schema=[{'@type':'Article',headline:a.title,description:a.answer,url:domain+t.url,publisher:{'@id':org['@id']},inLanguage:'ko-KR',citation:a.sources.map(([name,url])=>({'@type':'CreativeWork',name,url}))},{'@type':'FAQPage',mainEntity:a.faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))},{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'로앤이 민·형사 종합법률센터',item:domain+'/'},{'@type':'ListItem',position:2,name:t.c.name,item:domain+t.c.url},{'@type':'ListItem',position:3,name:a.title,item:domain+t.url}]}];
  write(t.url,page(t.url,a.title+' | 로앤이',a.answer,body,schema));

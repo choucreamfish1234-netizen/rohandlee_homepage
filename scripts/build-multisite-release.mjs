@@ -21,7 +21,7 @@ for(const [site,host] of Object.entries(sites)){
   // Only genuinely distinct pages are eligible. Keep full original cases
   // on their established URLs, and keep replicated profile/news pages out of satellite indexes.
   const own='https://'+host+(r==='/'?'/':r);
-  const unique=(canonicalUrl===own||canonicalUrl===own.replace(/\/$/,'')) && (!/^\/(?:centers\/cases|cases)(?:\/|$)/.test(r)||(site==='protect'&&nativeProtectCases.has(r))) && (site==='hub'||!/^\/(?:lawyers|centers\/news)(?:\/|$)/.test(r)) && !/\/guide\//.test(r);
+  const unique=(canonicalUrl===own||canonicalUrl===own.replace(/\/$/,'')) && (!/^\/(?:centers\/cases|cases)(?:\/|$)/.test(r)||(site==='protect'&&nativeProtectCases.has(r))) && (site==='hub'||!/^\/(?:lawyers|centers\/news|news)(?:\/|$)/.test(r)) && !/\/guide\//.test(r);
   html=html.replace(/<meta\b(?=[^>]*name=["']robots["'])[^>]*>/gi,'').replace('</head>','<meta name="robots" content="'+(release&&unique?'index,follow':'noindex,follow')+'"/></head>');
   if(release&&r==='/')html=html.replace('</head>',({"hub":["00322665746129a32390e46d1d7395cf3c0deca6","5995d5d81d20805936e25878f764b2917885455a"],"protect":["541977777719de3ef55a97027f70baa3882e9df4"],"finance":["03d01c272741b1512a67a0169db3fd78ecffaf7c"],"justice":["1cd5ea67c8b3630bad738fdc47733963a8b67b92"],"general":["2fa561422fb4c4e0feb1f9114d897d5b72db384e"]})[site].map(token=>'<meta name="naver-site-verification" content="'+token+'"/>').join('')+'</head>');
   // Keep the existing source content; review approval was provided by the representative attorney.
@@ -36,7 +36,12 @@ for(const [site,host] of Object.entries(sites)){
   // Preview URLs above are root links. Remove trailing slash from query values.
   html=html.replace(/(\?_review=(?:hub|protect|finance|justice|general))\//g,'$1');
   if(release&&r==='/')html=html.replace('</head>','<meta name="msvalidate.01" content="A0ED0FC2A7C12594BB1D24ED91052900"/></head>');
+  if(site!=='hub' && /^\/lawyers\/(?:lee-yurim|roh-chaeeun)$/.test(r)){
+   html=html.replace(/<link\b(?=[^>]*rel=["']canonical["'])[^>]*>/gi,'<link rel="canonical" href="https://'+sites.hub+r+'"/>');
+  }
   html=enhanceSeo(html,site,r,release);
+  if(release&&r==='/'&&(!unique||!html.includes('naver-site-verification')||!html.includes('msvalidate.01')))throw Error('Invalid root SEO for '+site);
+  if(release&&unique&&(/vercel\.app/.test(html)||/<meta[^>]+name="robots"[^>]*noindex/i.test(html)))throw Error('Preview metadata leaked at '+own);
   const dest=path.join(root,site,r==='/'?'':r.slice(1),'index.html');
   fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,html);
   manifest[site][r]='/'+dest.slice('public/'.length);

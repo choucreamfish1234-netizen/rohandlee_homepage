@@ -10,6 +10,7 @@ const matchRoute=r=>r.source==='/centers/sexual-crime'||r.source.startsWith('/ce
 const chosen=routes.filter(matchRoute), allowed=new Set(chosen.map(r=>r.source));
 allowed.add('/');
 const legalRoot='/legal-information',legalArticles=JSON.parse(fs.readFileSync('src/data/protect-legal-library.json','utf8')),publishedCases=JSON.parse(fs.readFileSync('src/data/protect-published-cases.json','utf8'));
+legalArticles.push(JSON.parse(fs.readFileSync('scripts/release-articles.json','utf8')).protect);
 allowed.add(legalRoot);for(const a of legalArticles){a.path=legalRoot+'/'+a.slug;allowed.add(a.path);}
 const legacyGuides={'evidence':'evidence-without-recording','investigation':'first-investigation','appeal':'police-objection','trial':'victim-trial','settlement':'settlement-and-damages','damages':'settlement-and-damages','cost-recovery':'legal-cost-recovery','false-accusation':'false-report-response','statute-of-limitations':'delayed-report'};
 const guideTarget=p=>p.startsWith(roots[1]+'/guide/')&&legacyGuides[p.split('/').at(-1)]?legalRoot+'/'+legacyGuides[p.split('/').at(-1)]:null;
