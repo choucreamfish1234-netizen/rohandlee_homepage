@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/PublicLink'
 import { centersForCase, guidesForCase, guideHref, guideLabel } from '@/lib/case-guides'
 
 export default function CaseContextLinks({slug}:{slug:string}) {

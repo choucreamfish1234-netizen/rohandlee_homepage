@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { practiceCaseImage } from '@/lib/practice-case-image'
-import Link from 'next/link'
+import Link from '@/components/PublicLink'
 import type { PracticeFaq, PracticeStep, RelatedArea } from '@/data/practice'
 import { CASE_DISCLAIMER, type PracticeCase } from '@/data/practice/cases'
 

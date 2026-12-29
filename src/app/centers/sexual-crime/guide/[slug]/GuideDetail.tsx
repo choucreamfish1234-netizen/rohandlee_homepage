@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
+import Link from '@/components/PublicLink'
 import { motion } from 'framer-motion'
 import ScrollReveal from '@/components/ScrollReveal'
 import Breadcrumb from '@/components/Breadcrumb'

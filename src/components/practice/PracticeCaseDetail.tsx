@@ -1,7 +1,7 @@
 import { absoluteCaseImage } from '@/lib/case-image'
 import Image from 'next/image'
 import { practiceCaseImage } from '@/lib/practice-case-image'
-import Link from 'next/link'
+import Link from '@/components/PublicLink'
 import Breadcrumb from '@/components/Breadcrumb'
 import { AREA_LABEL, caseAreaLink, practiceCases, type PracticeCase } from '@/data/practice/cases'
 import { JsonLd, CaseDisclaimer, RelatedCases, ConsultationCTA } from './shared'

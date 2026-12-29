@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/PublicLink'
 import Breadcrumb from '@/components/Breadcrumb'
 import type { PracticeArea } from '@/data/practice'
 import { practiceCases } from '@/data/practice/cases'
