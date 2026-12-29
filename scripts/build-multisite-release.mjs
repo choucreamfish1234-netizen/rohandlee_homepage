@@ -64,6 +64,9 @@ for(const [site,host] of Object.entries(sites)){
     if(item)feed.push(item);
    }
   }
+  // Normalize only Justice metadata, after all head tags and JSON-LD have been generated.
+  // Leave visible page content and every other center untouched.
+  if(site==='justice')html=html.replace(/<head\b[^>]*>[\s\S]*?<\/head>/i,head=>head.replace(/기타\s*범죄\s*피해자?\s*(?:전담|전문)?\s*센터|종합\s*범죄\s*피해자\s*(?:전담|전문)\s*센터/g,'종합범죄피해자 전문센터'));
   if(unique)titles[own]=(html.match(/<title>([^<]+)<\/title>/i)?.[1]||r).split(' | ')[0].replaceAll('&amp;','&');
   if(release&&r==='/'&&(!unique||!html.includes('naver-site-verification')||!html.includes('msvalidate.01')))throw Error('Invalid root SEO for '+site);
   if(release&&unique&&(/vercel\.app/.test(html)||/<meta[^>]+name="robots"[^>]*noindex/i.test(html)))throw Error('Preview metadata leaked at '+own);
