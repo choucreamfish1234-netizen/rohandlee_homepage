@@ -6,6 +6,7 @@ const release=process.env.VERCEL_ENV==='production'&&process.env.ROHANDLEE_MULTI
 const sites={hub:'lawfirmrohandlee.com',protect:'rohandlee-protect.com',finance:'rohandlee-finance.com',justice:'rohandlee-justice.com',general:'rohandlee-defense.com'};
 const previous={hub:'rohandlee-homepage-3lnwi2dmb-yurimlees-projects-0690ba71.vercel.app',protect:'rohandlee-protect-qvxee4epj-yurimlees-projects-0690ba71.vercel.app',finance:'rohandlee-finance-nwyq68gsj-yurimlees-projects-0690ba71.vercel.app',justice:'rohandlee-justice-m6qgqdiu8-yurimlees-projects-0690ba71.vercel.app'};
 const latest={protect:'rohandlee-protect-bhts1vxzk-yurimlees-projects-0690ba71.vercel.app',finance:'rohandlee-finance-hzapfuq60-yurimlees-projects-0690ba71.vercel.app',justice:'rohandlee-justice-gx5ritq2c-yurimlees-projects-0690ba71.vercel.app',general:'rohandlee-homepage-eh6rosjud-yurimlees-projects-0690ba71.vercel.app'};
+const nativeProtectCases=new Set(Object.entries(JSON.parse(fs.readFileSync('src/data/protect-published-cases.json','utf8'))).filter(([,c])=>c.native).map(([slug])=>'/cases/'+slug));
 const root='public/_rohandlee_release',manifest={},canonical={};
 fs.rmSync(root,{recursive:true,force:true});fs.mkdirSync(root,{recursive:true});
 function files(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):[path.join(dir,e.name)])}
@@ -20,7 +21,7 @@ for(const [site,host] of Object.entries(sites)){
   // Only genuinely distinct pages are eligible. Keep full original cases
   // on their established URLs, and keep replicated profile/news pages out of satellite indexes.
   const own='https://'+host+(r==='/'?'/':r);
-  const unique=(canonicalUrl===own||canonicalUrl===own.replace(/\/$/,'')) && !/^\/(?:centers\/cases|cases)(?:\/|$)/.test(r) && (site==='hub'||!/^\/(?:lawyers|centers\/news)(?:\/|$)/.test(r)) && !/\/guide\//.test(r);
+  const unique=(canonicalUrl===own||canonicalUrl===own.replace(/\/$/,'')) && (!/^\/(?:centers\/cases|cases)(?:\/|$)/.test(r)||(site==='protect'&&nativeProtectCases.has(r))) && (site==='hub'||!/^\/(?:lawyers|centers\/news)(?:\/|$)/.test(r)) && !/\/guide\//.test(r);
   html=html.replace(/<meta\b(?=[^>]*name=["']robots["'])[^>]*>/gi,'').replace('</head>','<meta name="robots" content="'+(release&&unique?'index,follow':'noindex,follow')+'"/></head>');
   if(release&&r==='/')html=html.replace('</head>',({"hub":["00322665746129a32390e46d1d7395cf3c0deca6","5995d5d81d20805936e25878f764b2917885455a"],"protect":["541977777719de3ef55a97027f70baa3882e9df4"],"finance":["03d01c272741b1512a67a0169db3fd78ecffaf7c"],"justice":["1cd5ea67c8b3630bad738fdc47733963a8b67b92"],"general":["2fa561422fb4c4e0feb1f9114d897d5b72db384e"]})[site].map(token=>'<meta name="naver-site-verification" content="'+token+'"/>').join('')+'</head>');
   // Keep the existing source content; review approval was provided by the representative attorney.
