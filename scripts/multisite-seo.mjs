@@ -1,5 +1,6 @@
 import {connectGraph} from './multisite-entities.mjs';
 import {withCenterHomeContent} from './center-home-seo.mjs';
+import {withNationwideMap} from './nationwide-coverage.mjs';
 const sites={
  hub:{host:'lawfirmrohandlee.com',label:'종합 피해자 전문로펌',image:'/og-image.png',description:'성범죄·관계폭력, 금융·재산범죄, 종합범죄 피해자 대리 및 피해자 절차 지원.'},
  protect:{host:'rohandlee-protect.com',label:'성범죄·관계폭력 피해자 전문센터',image:'/renewal/assets/center-cards/sexual-crime-center.jpg',description:'성폭력·불법촬영·스토킹·교제폭력 피해자 고소, 조사 동행 및 권리 회복.'},
@@ -22,6 +23,7 @@ export function enhanceSeo(html,site,route,release){
   html=html.replace('</main>','<section class="bp-section bp-faq" id="faq"><div class="bp-wrap"><h2>상담 전에 궁금한 이야기.</h2><div class="general-faq">'+faq.map(([q,a])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p></details>').join('')+'</div></div></section></main>');
  }
  if(route==='/')html=withCenterHomeContent(html,site,esc);
+ if(route==='/'&&site==='hub')html=withNationwideMap(html);
  const faq=[];
  html=html.replace(/<details\b([^>]*)>([\s\S]*?)<\/details>/gi,(all,attrs,inner)=>{
   const qa=inner.match(/^\s*<summary\b[^>]*>([\s\S]*?)<\/summary>\s*<p\b[^>]*>([\s\S]*?)<\/p>/i);
