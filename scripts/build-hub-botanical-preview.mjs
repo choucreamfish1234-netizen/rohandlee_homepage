@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {historyPath,historyTitle,historyDesc,historyBody,historySchema,historyTeaser} from './hub-history.mjs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {warmPage,warmText} from './warm-botanical-copy.mjs';
@@ -9,6 +10,7 @@ const routes=JSON.parse(fs.readFileSync('src/data/renewal-routes.json','utf8'));
 const matchRoute=r=>['/centers','/lawyers/lee-yurim','/lawyers/roh-chaeeun','/centers/news'].includes(r.source);
 const chosen=routes.filter(matchRoute), allowed=new Set(chosen.map(r=>r.source));
 allowed.add('/');
+allowed.add(historyPath);
 const legalRoot='/legal-information',legalArticles=[],publishedCases={};
 allowed.add(legalRoot);for(const a of legalArticles){a.path=legalRoot+'/'+a.slug;allowed.add(a.path);}
 const guideTarget=p=>null;
@@ -77,7 +79,7 @@ function hubHero(){return '<section class="bp-hero hub-hero" id="bp-about"><div 
 function hubCenters(){return '<section class="bp-section hub-centers-section" id="subcenters"><div class="bp-wrap"><div class="bp-heading"><div><h2>지금 겪고 있는 피해에 맞는<br/>전문센터를 찾아보세요.</h2><p>세 전문센터에서 사건을 직접 상담하고, 필요한 대응을 함께 준비해요.</p></div></div><div class="hub-center-grid">'+centerInfo.map(c=>'<article class="hub-center-card" data-center="'+esc(c.key)+'" style="--center-photo:url(/renewal/assets/office/'+c.photo+')"><a class="hub-center-main" href="'+centerHref(c)+'/"><p class="hub-center-lead">'+esc(c.lead)+'</p><h3>'+esc(c.name)+'<span>피해자 전문센터</span></h3><p class="hub-center-description">'+esc(c.description)+'</p><ul>'+c.topics.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul><span class="hub-center-cta">전문센터 바로 가기 <span aria-hidden="true">↗</span></span></a><a class="hub-center-legal" href="'+centerHref(c)+'/legal-information">이 분야 법률정보 보기 ↗</a></article>').join('')+'</div></div></section>'}
 function hubProcedures(home=false){return '<section class="bp-section hub-procedures" id="bp-guides"><div class="bp-wrap"><div class="hub-procedure-box"><div><h2>무엇부터 해야 할지 막막하신가요?</h2><p>'+ (home?'법률사무소 로앤이는 피해 직후 증거 보존부터 고소, 피해자 조사 동행, 보호조치 및 권리 회복까지 함께해요. 피해 유형에 맞는 구체적인 법률 대응은 각 전문센터에서 확인해 주세요.':'고소·증거 보존·피해자 조사 동행부터 불송치 대응, 보호조치와 손해배상까지 필요한 절차를 함께 살펴봐요.') +'</p><a class="bp-cta" href="'+freeInquiry+'">무료 비밀 상담 신청 ↗</a></div><div class="hub-procedure-links">'+centerInfo.map(c=>anchor(centerHref(c)+(home?'/legal-information':'/#bp-guides'),c.name+' 절차 안내')).join('')+'</div></div></div></section>'}
 function hubOffice(){return '<section class="bp-section hub-office" id="our-space"><div class="bp-wrap"><article class="bp-feature"><figure><img src="/renewal/assets/office/lounge.webp" alt="로앤이의 실제 보타닉 사무실 라운지" loading="lazy"/></figure><div class="bp-feature-copy"><h2>조금은 마음을 내려놓을 수 있는 곳.</h2><p>편안한 공간에서 당신의 이야기를 충분히 듣고, 함께 다음 선택을 생각해요.</p><a class="bp-gentle" href="'+booking+'">전화 및 방문상담 예약하기 ↗</a></div></article></div></section>'}
-function home(html){const main=hubHero()+hubCenters()+protectInterview()+proof()+protectLawyers()+protectCommunication()+protectEditorial()+hubOffice()+protectNews()+hubProcedures(true)+faqSection(faqItems.slice(0,3))+contact;return html.replace(/<main>[\s\S]*?<\/main>/,'<main>'+main+'</main>')}
+function home(html){const main=hubHero()+hubCenters()+protectInterview()+proof()+protectLawyers()+historyTeaser+protectCommunication()+protectEditorial()+hubOffice()+protectNews()+hubProcedures(true)+faqSection(faqItems.slice(0,3))+contact;return html.replace(/<main>[\s\S]*?<\/main>/,'<main>'+main+'</main>')}
 
 function welcome(key){
  const message={protect:'지금 당장 모든 것을 설명하지 않으셔도 괜찮아요. 증거와 고소 절차, 피해자 보호부터 차근차근 함께 살펴볼게요.',finance:'피해 사실을 알게 된 뒤의 불안과 막막함을 혼자 감당하지 마세요. 지금 확보할 수 있는 자료와 회수에 필요한 절차부터 함께 살펴봐요.',justice:'당신이 겪은 일과 마음을 함부로 판단하지 않을게요. 어떤 절차가 필요한지, 어디서부터 시작할지 함께 고민해요.'}[key];
@@ -329,6 +331,8 @@ fs.mkdirSync(path.join(out,legalRoot.slice(1)),{recursive:true});fs.writeFileSyn
 for(const r of relationship){const dest=path.join(out,r.localPath.slice(1),'index.html');fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,caseDetail(r));}
 fs.mkdirSync(path.join(out,'centers/cases'),{recursive:true});fs.writeFileSync(path.join(out,'centers/cases/index.html'),caseArchive());
 fs.writeFileSync(path.join(out,'index.html'),transform(read('/centers'),'/centers'));
+fs.mkdirSync(path.join(out,historyPath.slice(1)),{recursive:true});
+fs.writeFileSync(path.join(out,historyPath.slice(1),'index.html'),contentPage(historyPath,historyTitle,historyDesc,historyBody,historySchema));
 const canonicalPaths=[...allowed].filter(x=>x!==roots[0]&&x!==legalRoot&&!guideTarget(x)&&!x.startsWith(legalRoot+'/')&&!relationship.some(r=>r.localPath===x)); // summaries stay outside production sitemap until full migration
 fs.writeFileSync(path.join(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+canonicalPaths.map(x=>'<url><loc>'+esc(localCanonical(x))+'</loc></url>').join('')+'</urlset>');
 fs.writeFileSync(path.join(out,'robots.txt'),release?'User-agent: *\nAllow: /\nSitemap: '+publicOrigin+'/sitemap.xml\n':'User-agent: *\nDisallow: /\n');console.log('Victim hub review built:',chosen.length+1,'pages;',records.size,'unique public cases.');
