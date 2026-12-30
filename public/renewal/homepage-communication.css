@@ -1,0 +1,62 @@
+#bp-communication .bp-contact-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#bp-communication .bp-kakao-badge {
+  background: #fee500;
+  color: #191919;
+}
+
+/* Only actual chat excerpts in the message rail, separate from Lawtalk reviews. */
+#bp-chat-rail .bp-real-conversation {
+  background: #b2c7d9;
+  border-color: #a6bdcf;
+}
+#bp-chat-rail .bp-real-conversation h3 { color: #253f50 }
+#bp-chat-rail .voice-messages { gap: 13px }
+#bp-chat-rail .voice-message {
+  position: relative;
+  margin: 0;
+  gap: 4px;
+  justify-items: start;
+}
+#bp-chat-rail .voice-message > span {
+  margin: 0 1px 3px 2px;
+  line-height: 1.6;
+  color: #364f61;
+}
+#bp-chat-rail .voice-message blockquote {
+  max-width: 92%;
+  width: fit-content;
+  position: relative;
+  background: #fff;
+  color: #202529;
+  border-radius: 13px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  margin: 0 1px;
+  padding: 9px 12px;
+  text-align: left;
+  line-height: 1.55;
+}
+#bp-chat-rail .voice-message.from-lawyer { justify-items: end }
+#bp-chat-rail .from-lawyer blockquote { background: #fee500; color: #211e11 }
+#bp-chat-rail .voice-message blockquote::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: -6px;
+  width: 12px;
+  height: 13px;
+  background: inherit;
+  clip-path: polygon(0% 0%,100% 5%,100% 100%,45% 64%,18% 32%);
+}
+#bp-chat-rail .from-lawyer blockquote::before {
+  left: auto;
+  right: -6px;
+  transform: scaleX(-1);
+}
+#bp-chat-rail .voice-source { padding-top: 16px; color: #364f61 }
+#bp-chat-rail { scrollbar-width: none }
+#bp-chat-rail::-webkit-scrollbar { display: none }

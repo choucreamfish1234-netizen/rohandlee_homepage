@@ -106,6 +106,12 @@ export function withFeaturedPress(html, site) {
   if (!existing || !reports[site] || existing.includes('<section', 1)) {
     throw new Error('Unexpected homepage press markup for ' + site)
   }
-  return html.replace(section, () => pressSection(site))
-    .replace('</head>', '<link rel="stylesheet" href="/renewal/press-feature.css?v=1"></head>')
+  // Keep a single feature, immediately after the magazine interview where present.
+  const interview = /<section\b[^>]*\bid=["']bp-interview["'][^>]*>[\s\S]*?<\/section>/i
+  const feature = pressSection(site)
+  const next = interview.test(html)
+    ? html.replace(section, '').replace(interview, block => block + feature)
+    : html.replace(section, () => feature)
+  if (next.includes('/renewal/press-feature.css')) return next
+  return next.replace('</head>', '<link rel="stylesheet" href="/renewal/press-feature.css?v=1"></head>')
 }
