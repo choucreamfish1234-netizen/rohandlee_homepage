@@ -1,6 +1,6 @@
 import {connectGraph} from './multisite-entities.mjs';
 import {withCenterHomeContent} from './center-home-seo.mjs';
-import {withNationwideMap} from './nationwide-coverage.mjs';
+import {withNationwideMap,nationwideMapImageObject} from './nationwide-coverage.mjs';
 const sites={
  hub:{host:'lawfirmrohandlee.com',label:'종합 피해자 전문로펌',image:'/og-image.png',description:'성범죄·관계폭력, 금융·재산범죄, 종합범죄 피해자 대리 및 피해자 절차 지원.'},
  protect:{host:'rohandlee-protect.com',label:'성범죄·관계폭력 피해자 전문센터',image:'/renewal/assets/center-cards/sexual-crime-center.jpg',description:'성폭력·불법촬영·스토킹·교제폭력 피해자 고소, 조사 동행 및 권리 회복.'},
@@ -60,6 +60,13 @@ export function enhanceSeo(html,site,route,release){
   crumbs.push([label,canon]);found.push({'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))});
  }
  html=connectGraph(html,found,sites,site,route,canon,clean,esc);
+ if(site==='hub'&&route==='/'){
+  const image=nationwideMapImageObject();
+  const page=found.find(n=>type(n,'WebPage'));
+  if(!page)throw Error('Missing hub WebPage for map image');
+  page.image=[...(page.image?[page.image].flat():[]),{'@id':image['@id']}];
+  found.push(image);
+ }
  html=html.replace('</head>',script({'@context':'https://schema.org','@graph':found})+'</head>');
  if(route==='/'||!/<meta\b(?=[^>]*property=["']og:image["'])/i.test(html)){
   html=html.replace(/<meta\b(?=[^>]*(?:property=["']og:image(?::[^"']+)?["']|name=["']twitter:(?:image|card)["']))[^>]*>/gi,'');

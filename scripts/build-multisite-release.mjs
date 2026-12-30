@@ -14,6 +14,7 @@ import {feedItem,buildFeed} from './center-feed.mjs';
 import {enhanceSeo,siteDetails,plainText} from './multisite-seo.mjs';
 import {withGeneralMobile} from './general-mobile.mjs';
 import {assertCenterHomeSeo} from './center-home-seo.mjs';
+import {nationwideMapUrl} from './nationwide-coverage.mjs';
 const release=process.env.VERCEL_ENV==='production'&&process.env.ROHANDLEE_MULTISITE_RELEASE==='1';
 const sites={hub:'lawfirmrohandlee.com',protect:'rohandlee-protect.com',finance:'rohandlee-finance.com',justice:'rohandlee-justice.com',general:'rohandlee-defense.com'};
 const previous={hub:'rohandlee-homepage-3lnwi2dmb-yurimlees-projects-0690ba71.vercel.app',protect:'rohandlee-protect-qvxee4epj-yurimlees-projects-0690ba71.vercel.app',finance:'rohandlee-finance-nwyq68gsj-yurimlees-projects-0690ba71.vercel.app',justice:'rohandlee-justice-m6qgqdiu8-yurimlees-projects-0690ba71.vercel.app'};
@@ -89,7 +90,8 @@ for(const [site,host] of Object.entries(sites)){
   if(unique)canonical[site].push(own);
  }
  if(release&&site!=='hub')fs.writeFileSync(path.join(root,site,'rss.xml'),buildFeed(siteDetails[site],feed));
- const sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+canonical[site].map(u=>'<url><loc>'+u+'</loc></url>').join('')+'</urlset>';
+ const mapSitemap=site==='hub';
+ const sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'+(mapSitemap?' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"':'')+'>'+canonical[site].map(u=>'<url><loc>'+u+'</loc>'+(mapSitemap&&u==='https://'+host+'/'?'<image:image><image:loc>'+nationwideMapUrl+'</image:loc></image:image>':'')+'</url>').join('')+'</urlset>';
  fs.writeFileSync(path.join(root,site,'sitemap.xml'),sitemap);
  fs.writeFileSync(path.join(root,site,'llms.txt'),release?readingGuide(site,siteDetails,canonical[site],titles):'# Preview\n');
  fs.writeFileSync(path.join(root,site,'robots.txt'),release?'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin/\nDisallow: /_rohandlee_release/\nSitemap: https://'+host+'/sitemap.xml\n'+(site==='hub'?'Sitemap: https://'+host+'/sitemap-centers.xml\n':''):'User-agent: *\nDisallow: /\n');
