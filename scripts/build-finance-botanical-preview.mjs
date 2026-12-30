@@ -262,7 +262,7 @@ function protectEditorial(){
 }
 
 function center(html,key){
- const recovery='<section class="bp-section bp-tinted"><div class="bp-wrap"><div class="bp-heading"><div><h2>가해자 처벌과 피해금 회복을 함께 생각해요.</h2><p>고소만으로 피해금이 자동 반환되지는 않아요. 사건에 맞춰 형사 대응과 재산 회복 방안을 함께 살펴봐요.</p></div></div><div class="bp-types">'+[['1. 사건과 자금 흐름 확인','송금 내역, 계약서, 대화와 거래 기록을 정리해요.'],['2. 형사고소와 수사 대응','기망이나 횡령·배임의 정황을 확인하고 수사 절차를 도와요.'],['3. 재산 보전과 민사 절차','가압류, 반환 청구, 손해배상과 집행 가능성을 검토해요.']].map(([h,b])=>'<div class="bp-type-group"><h3>'+h+'</h3><p>'+b+'</p></div>').join('')+'</div></div></section>';
+ const recovery='<section class="bp-section bp-tinted bp-recovery-steps"><div class="bp-wrap"><div class="bp-heading"><div><h2>가해자 처벌과 피해금 회복을 함께 생각해요.</h2><p>고소만으로 피해금이 자동 반환되지는 않아요. 사건에 맞춰 형사 대응과 재산 회복 방안을 함께 살펴봐요.</p></div></div><div class="bp-types">'+[['1. 사건과 자금 흐름 확인','송금 내역, 계약서, 대화와 거래 기록을 정리해요.'],['2. 형사고소와 수사 대응','기망이나 횡령·배임의 정황을 확인하고 수사 절차를 도와요.'],['3. 재산 보전과 민사 절차','가압류, 반환 청구, 손해배상과 집행 가능성을 검토해요.']].map(([h,b])=>'<div class="bp-type-group"><h3>'+h+'</h3><p>'+b+'</p></div>').join('')+'</div></div></section>';
  const main=hero('finance')+shortcuts+protectInterview()+proof()+typeSection(financeGroups)+recovery+guideSection(guideItems)+legalHome()+protectLawyers()+protectCommunication()+protectEditorial()+protectNews()+faqSection()+cases('금융')+contact;
  return html.replace(/<main>[\s\S]*?<\/main>/,'<main>'+main+'</main>');
 }

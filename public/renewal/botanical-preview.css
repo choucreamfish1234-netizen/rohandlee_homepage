@@ -298,3 +298,14 @@ body.botanical-preview header.bp-header{background:#faf7f0f7!important;color:#24
 @media(max-width:600px){.bp-legal-grid,.bp-legal-related .bp-proof-grid{grid-template-columns:1fr;gap:8px}.bp-legal-card>a{padding:14px;gap:6px}.bp-legal-card h3{font-size:18px}.bp-legal-card p{font-size:14px}.bp-legal-toolbar{grid-template-columns:1fr}.bp-prose{font-size:16px;line-height:1.8}.bp-prose h2{font-size:21px}.bp-legal-answer{padding:14px}.bp-legal-byline{font-size:12px}.bp-case-controls select[data-case-month]{flex:1 1 45%}}
 
 .bp-legal-toc{border:1px solid #cbd7c6;background:#edf2e8;border-radius:16px;padding:17px 20px;margin:12px 0 28px;font-size:15px;line-height:1.7}.bp-legal-toc ol{margin:8px 0;padding-left:21px}.bp-legal-toc a{text-decoration:underline;text-underline-offset:3px}.bp-prose h2[id]{scroll-margin-top:100px}
+
+/* Compact only the three non-interactive financial recovery steps on phones. */
+@media (max-width: 600px) {
+  .botanical-preview .bp-section.bp-recovery-steps {padding-block:20px}
+  .botanical-preview .bp-recovery-steps .bp-heading {margin-bottom:12px}
+  .botanical-preview .bp-recovery-steps .bp-heading h2 {font-size:24px;line-height:1.28;text-wrap:pretty}
+  .bp-recovery-steps .bp-types {gap:7px}
+  .botanical-preview .bp-recovery-steps .bp-type-group {padding:11px 15px;border-radius:16px;box-shadow:none}
+  .botanical-preview .bp-recovery-steps .bp-type-group h3 {font-size:18px;font-weight:650;line-height:1.35;margin:0 0 3px;letter-spacing:-.035em}
+  .bp-recovery-steps .bp-type-group p {font-size:15px;line-height:1.48;letter-spacing:-.025em;margin:0;text-wrap:balance}
+}
