@@ -155,7 +155,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const indexable=new Set(multisiteIndexable.hub.map(normalize))
     const result=pages.filter(page=>{const p=new URL(page.url).pathname;return !archiveOnly.has(p)&&!migratedDestination(p)&&(!Object.prototype.hasOwnProperty.call(multisiteRoutes.hub,p)||indexable.has(normalize(page.url)))})
     const combined:MetadataRoute.Sitemap=[...result,...multisiteIndexable.hub.map(url=>({url}))]
-    return Array.from(new Map(combined.filter(page=>!retiredForeignPaths.has(normalize(new URL(page.url).pathname))).map(page=>[normalize(page.url),page])).values()).map(page=>normalize(page.url)===normalize(baseUrl)?{...page,images:[...new Set([...(page.images||[]),'https://lawfirmrohandlee.com/renewal/assets/seo/rohandlee-nationwide-victim-case-map.svg'])]}:page)
+    return Array.from(new Map(combined.filter(page=>!retiredForeignPaths.has(normalize(new URL(page.url).pathname))).map(page=>[normalize(page.url),page])).values()).map(page=>normalize(page.url)===normalize(baseUrl)?{...page,images:['https://lawfirmrohandlee.com/renewal/assets/seo/rohandlee-nationwide-victim-case-map.svg']}:page)
   }
   return pages
 }

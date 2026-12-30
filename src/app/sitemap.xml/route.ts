@@ -18,7 +18,7 @@ ${entries
       ? new Date(e.lastModified).toISOString().split('T')[0]
       : new Date().toISOString().split('T')[0]
     const images = centerCardImages.find(c => SITE + c.path === e.url)?.cards || []
-    const imageUrls = [...new Set([...images.map(c => `${SITE}/renewal/assets/center-cards/${c.file}`), ...(e.images || [])])]
+    const imageUrls = Array.from(new Set([...images.map(c => `${SITE}/renewal/assets/center-cards/${c.file}`), ...(e.images || [])]))
     const imageXml = imageUrls.map(url => `\n    <image:image><image:loc>${url}</image:loc></image:image>`).join('')
     return `  <url>
     <loc>${e.url}</loc>
