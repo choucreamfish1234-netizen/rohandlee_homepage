@@ -1,3 +1,4 @@
+import {withFeaturedPress} from './featured-press.mjs';
 import {enhancePractice} from './center-updates.mjs';
 import {withLegalDirectory} from './legal-directory.mjs';
 import { replaceOldLinks } from '../src/lib/retired-centers.mjs';
@@ -56,6 +57,7 @@ for(const [site,host] of Object.entries(sites)){
   html=enhancePractice(html,site,r);
   html=enhanceSeo(html,site,r,release);
   if(site==='general')html=withGeneralMobile(html);
+  if(r==='/')html=withFeaturedPress(html,site);
   if(release && site!=='general')html=markDefenseLinks(html);
   if(release&&unique){
    html=html.replace('</head>','<link rel="alternate" type="application/rss+xml" title="로앤이 '+siteDetails[site].label+' 법률정보" href="https://'+host+'/rss.xml"/></head>');
