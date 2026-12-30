@@ -14,6 +14,12 @@ import {feedItem,buildFeed} from './center-feed.mjs';
 import {enhanceSeo,siteDetails,plainText} from './multisite-seo.mjs';
 import {withGeneralMobile} from './general-mobile.mjs';
 const release=process.env.VERCEL_ENV==='production'&&process.env.ROHANDLEE_MULTISITE_RELEASE==='1';
+const centerHomeTitles = {
+  "protect": "성범죄 피해자 전문로펌 · 성폭력·스토킹 전담 | 국내최초 종합 피해자 전문로펌 로앤이",
+  "finance": "금융·재산범죄 피해자 전문로펌 · 보이스피싱·투자·전세사기 | 국내최초 종합 피해자 전문로펌 로앤이",
+  "justice": "종합범죄 피해자 전문센터 · 폭행·학교폭력·가정폭력 | 국내최초 종합 피해자 전문로펌 로앤이",
+  "general": "인천·부천 여성변호사 · 민사·형사·가사 | 법률사무소 로앤이"
+};
 const sites={hub:'lawfirmrohandlee.com',protect:'rohandlee-protect.com',finance:'rohandlee-finance.com',justice:'rohandlee-justice.com',general:'rohandlee-defense.com'};
 const previous={hub:'rohandlee-homepage-3lnwi2dmb-yurimlees-projects-0690ba71.vercel.app',protect:'rohandlee-protect-qvxee4epj-yurimlees-projects-0690ba71.vercel.app',finance:'rohandlee-finance-nwyq68gsj-yurimlees-projects-0690ba71.vercel.app',justice:'rohandlee-justice-m6qgqdiu8-yurimlees-projects-0690ba71.vercel.app'};
 const latest={protect:'rohandlee-protect-bhts1vxzk-yurimlees-projects-0690ba71.vercel.app',finance:'rohandlee-finance-hzapfuq60-yurimlees-projects-0690ba71.vercel.app',justice:'rohandlee-justice-gx5ritq2c-yurimlees-projects-0690ba71.vercel.app',general:'rohandlee-homepage-eh6rosjud-yurimlees-projects-0690ba71.vercel.app'};
@@ -78,6 +84,9 @@ for(const [site,host] of Object.entries(sites)){
   // Normalize only Justice metadata, after all head tags and JSON-LD have been generated.
   // Leave visible page content and every other center untouched.
   if(site==='justice')html=html.replace(/<head\b[^>]*>[\s\S]*?<\/head>/i,head=>head.replace(/기타\s*범죄\s*피해자?\s*(?:전담|전문)?\s*센터|종합\s*범죄\s*피해자\s*(?:전담|전문)\s*센터/g,'종합범죄피해자 전문센터'));
+  if(r==='/' && centerHomeTitles[site]) {
+   html=html.replace(/<title>[^<]*<\/title>/i,'<title>'+centerHomeTitles[site]+'</title>');
+  }
   if(unique)titles[own]=(html.match(/<title>([^<]+)<\/title>/i)?.[1]||r).split(' | ')[0].replaceAll('&amp;','&');
   if(release&&r==='/'&&(!unique||!html.includes('naver-site-verification')||!html.includes('msvalidate.01')))throw Error('Invalid root SEO for '+site);
   if(release&&unique&&(/vercel\.app/.test(html)||/<meta[^>]+name="robots"[^>]*noindex/i.test(html)))throw Error('Preview metadata leaked at '+own);
