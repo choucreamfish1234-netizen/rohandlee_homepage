@@ -4,7 +4,7 @@ const sites={
  protect:{host:'rohandlee-protect.com',label:'성범죄·관계폭력 피해자 전문센터',image:'/renewal/assets/center-cards/sexual-crime-center.jpg',description:'성폭력·불법촬영·스토킹·교제폭력 피해자 고소, 조사 동행 및 권리 회복.'},
  finance:{host:'rohandlee-finance.com',label:'금융·재산범죄 피해자 전문센터',image:'/renewal/assets/green-centers/fraud.webp',description:'투자사기·보이스피싱·전세사기·횡령·배임 피해 대응과 피해금 회복.'},
  justice:{host:'rohandlee-justice.com',label:'종합범죄 피해자 전문센터',image:'/renewal/assets/office/consultation.webp',description:'폭행·상해·협박·학교폭력·사이버범죄 및 가정폭력 피해 대응.'},
- general:{host:'rohandlee-defense.com',label:'민·형사 종합법률센터',image:'/renewal/assets/office/lounge.webp',description:'민사·부동산, 이혼·가사·상속, 채권추심, 가상자산, 형사·구속 대응.'}
+ general:{host:'rohandlee-defense.com',label:'민·형사 종합법률센터',image:'/renewal/assets/office/lounge.webp',description:'민사·부동산, 이혼·가사·상속, 채권추심, 가상자산, 일반형사(음주운전·마약·도박·관세·외국환범죄).'}
 };
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const clean=s=>String(s).replace(/<[^>]*>/g,' ').replace(/&(?:amp|lt|gt|quot|#39|nbsp|apos);/g,v=>({'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'",'&apos;':"'",'&nbsp;':' '})[v]).replace(/\s+/g,' ').trim();
@@ -17,7 +17,7 @@ export function enhanceSeo(html,site,route,release){
  const s=sites[site],origin='https://'+s.host,hub='https://'+sites.hub.host,home=origin+'/',canon=html.match(/<link\b(?=[^>]*rel=["']canonical["'])[^>]*href=["']([^"']+)["']/i)?.[1]||origin+route;
  html=html.replace(/무료\s*비밀\s*상담\s*신청/g,'비밀 상담 신청').replace(/무료\s*상담\s*(신청|예약)/g,'상담 $1');
  if(site==='general'&&route==='/'&&!/<details[^>]*>\s*<summary[^>]*>[^<]+<\/summary>\s*<p/i.test(html)){
-  const faq=[['어떤 법률 문제를 상담할 수 있나요?','민사·부동산, 이혼·가사·상속, 채권추심, 가상자산, 형사·구속 대응을 안내해요.'],['대표변호사 상담 후 사건은 누가 맡나요?','로앤이의 대표변호사와 파트너변호사가 직접 사건을 진행해요.'],['상담을 어떻게 신청하나요?','비밀 상담 신청 또는 전화·방문 상담 예약을 이용해 주세요.']];
+  const faq=[['어떤 법률 문제를 상담할 수 있나요?','민사·부동산, 이혼·가사·상속, 채권추심, 가상자산과 일반형사 사건을 상담해요. 일반형사센터에서는 음주운전, 마약, 도박, 관세·외국환범죄를 다뤄요.'],['대표변호사 상담 후 사건은 누가 맡나요?','로앤이의 대표변호사와 파트너변호사가 직접 사건을 진행해요.'],['상담을 어떻게 신청하나요?','비밀 상담 신청 또는 전화·방문 상담 예약을 이용해 주세요.']];
   html=html.replace('</main>','<section class="bp-section bp-faq" id="faq"><div class="bp-wrap"><h2>상담 전에 궁금한 이야기.</h2><div class="general-faq">'+faq.map(([q,a])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p></details>').join('')+'</div></div></section></main>');
  }
  const faq=[];
@@ -36,7 +36,7 @@ export function enhanceSeo(html,site,route,release){
    if(!node||typeof node!=='object'||type(node,'Review')||type(node,'AggregateRating'))continue;
    if(type(node,'FAQPage')){if(!faq.length)found.push(scrub(node));continue;}
    if(type(node,'LegalService')){existingFirm={...existingFirm,...scrub(node)};continue;}
-   if(type(node,'Article') && !(site==='general' && route.startsWith('/legal-information/d') && node.author) && (site==='protect'||site==='finance'||site==='general') && (/^\/legal-information\//.test(route)||/^\/(?:civil|defense|crypto)\//.test(route))){
+   if(type(node,'Article') && !(site==='general' && node.author && (route.startsWith('/legal-information/d') || (route.startsWith('/defense/') && node.author['@type']==='Organization'))) && (site==='protect'||site==='finance'||site==='general') && (/^\/legal-information\//.test(route)||/^\/(?:civil|defense|crypto)\//.test(route))){
     const person=site==='protect'?['이유림','lee-yurim']:['노채은','roh-chaeeun'];
     node.author={'@type':'Person',name:person[0],jobTitle:'대표변호사',url:hub+'/lawyers/'+person[1]};
    }
@@ -50,7 +50,7 @@ export function enhanceSeo(html,site,route,release){
  if(route!=='/'&&!found.some(x=>type(x,'BreadcrumbList'))){
   const parts=route.split('/').filter(Boolean),label=clean(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]||html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]||s.label);
   const crumbs=[['홈',home]];
-  if(parts.length>1){const prefix=parts.slice(0,-1).join('/');const known={'legal-information':'법률정보','centers/cases':'실제 수행 사례','centers/news':'뉴스·칼럼','cases':'실제 수행 사례','lawyers':'변호사 소개','centers/sexual-crime':'성범죄·관계폭력 피해자 전문센터','centers/financial-fraud':'금융·재산범죄 피해자 전문센터','centers/general-crime':'종합범죄 피해자 전문센터',civil:'민사·부동산센터',family:'이혼·가사·상속센터',collection:'채권추심센터',crypto:'가상자산센터',defense:'형사·구속대응센터'};
+  if(parts.length>1){const prefix=parts.slice(0,-1).join('/');const known={'legal-information':'법률정보','centers/cases':'실제 수행 사례','centers/news':'뉴스·칼럼','cases':'실제 수행 사례','lawyers':'변호사 소개','centers/sexual-crime':'성범죄·관계폭력 피해자 전문센터','centers/financial-fraud':'금융·재산범죄 피해자 전문센터','centers/general-crime':'종합범죄 피해자 전문센터',civil:'민사·부동산센터',family:'이혼·가사·상속센터',collection:'채권추심센터',crypto:'가상자산센터',defense:'일반형사센터'};
    if(known[prefix])crumbs.push([known[prefix],prefix==='lawyers'?hub+'/lawyers':origin+'/'+prefix]);
   }
   crumbs.push([label,canon]);found.push({'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))});
