@@ -94,7 +94,7 @@ for(const [site,host] of Object.entries(sites)){
  const sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'+(mapSitemap?' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"':'')+'>'+canonical[site].map(u=>'<url><loc>'+u+'</loc>'+(mapSitemap&&u==='https://'+host+'/'?'<image:image><image:loc>'+nationwideMapUrl+'</image:loc></image:image>':'')+'</url>').join('')+'</urlset>';
  fs.writeFileSync(path.join(root,site,'sitemap.xml'),sitemap);
  fs.writeFileSync(path.join(root,site,'llms.txt'),release?readingGuide(site,siteDetails,canonical[site],titles):'# Preview\n');
- fs.writeFileSync(path.join(root,site,'robots.txt'),release?'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin/\nDisallow: /_rohandlee_release/\nSitemap: https://'+host+'/sitemap.xml\n'+(site==='hub'?'Sitemap: https://'+host+'/sitemap-centers.xml\n':''):'User-agent: *\nDisallow: /\n');
+ fs.writeFileSync(path.join(root,site,'robots.txt'),release?'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin/\nDisallow: /_rohandlee_release/\nSitemap: https://'+host+'/sitemap.xml\n'+(site==='hub'?'Sitemap: https://'+host+'/sitemap-centers.xml\nSitemap: https://'+host+'/sitemap-images.xml\n':''):'User-agent: *\nDisallow: /\n');
  console.log(site,Object.keys(manifest[site]).length,'routes;',canonical[site].length,'canonical sitemap entries');
 }
 fs.writeFileSync('src/data/multisite-release-routes.json',JSON.stringify(manifest,null,2));
