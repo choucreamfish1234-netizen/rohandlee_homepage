@@ -1,0 +1,84 @@
+/* The only image files referenced here are flattened, privacy-redacted excerpts. */
+#bp-communication .rl-screens {
+  box-sizing: border-box; min-width: 0; max-width: 470px; margin: 22px auto 0;
+  padding-top: 18px; border-top: 1px solid #dce4d9; text-align: left;
+  color: #244a37; letter-spacing: -.028em; word-break: keep-all;
+}
+.rl-screen-picker { display:grid; grid-template-columns: 1fr 1fr; position:relative; border-radius: 14px; background: #ebf0e7; padding:4px; gap: 3px }
+.rl-screen-picker .rl-screen-choice { position:absolute; width:1px; height:1px; margin:0; padding:0; clip-path:inset(50%) }
+.rl-screen-picker label {
+  display:flex; align-items:center; justify-content:center; gap:6px; min-height:44px;
+  padding:0 3px; border-radius:11px; font-size:15px; font-weight:650; line-height:1.3;
+  letter-spacing:-.045em; cursor:pointer; color:#40604b; white-space:nowrap;
+}
+.rl-screen-picker label svg {flex-shrink:0}
+.rl-screen-picker input:checked + label { background:#254d39; color:#fffef7; box-shadow:0 2px 4px #133d2721 }
+.rl-screen-picker input:checked + label svg {color:#ffe784}
+.rl-screen-picker input:focus-visible + label, .rl-screen-open:focus-visible { outline:3px solid #aa7428; outline-offset:2px }
+.rl-screen-panel { padding:0; margin:0; display:block }
+@supports selector(:has(*)) {
+  .rl-screens:has(#rl-choice-0:checked) #rl-panel-1,
+  .rl-screens:has(#rl-choice-1:checked) #rl-panel-0 { display:none }
+}
+@supports not selector(:has(*)) { .rl-screen-picker {display:none} }
+#bp-communication .rl-screen-panel figcaption {
+  color:#234533; font-size:clamp(18px,1.7vw,23px); font-weight:700;
+  line-height:1.43; letter-spacing:-.05em; margin:18px 0 14px; text-align:center;
+}
+.rl-screen-panel figcaption em { font-style:normal; color:#215840; background:linear-gradient(0deg,transparent 4%,#fbedab 4%,#fbedab 34%,transparent 34%) }
+#bp-communication .rl-screen-open {
+  display:block; width:100%; border-radius:18px; overflow:hidden; position:relative;
+  color:#1e3748; padding:0; margin:0; border:0; background:#acbfd2;
+  text-decoration:none; cursor:zoom-in; touch-action: pan-y pinch-zoom;
+}
+.rl-screen-open::after {content:''; position:absolute; inset:0; border:1px solid #344b630f; border-radius:inherit; pointer-events:none}
+.rl-screen-bar {display:flex; align-items:center; justify-content:space-between; padding:10px 12px 2px 14.2%; font-size:14px; line-height:1.4; font-weight:600}
+.rl-screen-zoom {display:inline-flex; gap:3px; align-items:center; padding:4px 8px; background:#ffffffba; color:#203e51; border-radius:7px; font-size:12px}
+.rl-screen-zoom svg {width:14px; height:14px}
+#bp-communication .rl-screen-open img {display:block; width:100%; height:auto; margin:0; border-radius:0}
+.rl-screen-panel#rl-panel-0 .rl-screen-open { padding-block:2.468% }
+#bp-communication .rl-contact-guide p {
+  line-height:1.68; letter-spacing:-.026em; word-break:keep-all; overflow-wrap:anywhere;
+  text-wrap:pretty; margin:0; color:#405a49;
+}
+#bp-communication .rl-contact-guide strong {color:#264b37;font-weight:700}
+#bp-communication .rl-progress-guide {
+  border-top:1px solid #dce4d9; margin-top:19px; padding-top:17px;
+}
+#bp-communication .rl-progress-guide h4 {
+  font-size:clamp(17px,1.55vw,21px); line-height:1.45; font-weight:700; letter-spacing:-.05em;
+  color:#214934; margin:0 0 8px; word-break:keep-all; text-wrap:balance;
+}
+#bp-communication .rl-progress-guide p+p {margin-top:9px}
+#bp-communication .rl-screen-note {margin:13px 1px 0; font-size:13px; color:#536957; line-height:1.6; letter-spacing:-.025em}
+.rl-screen-dialog {width:min(96vw,709px); max-width:none; padding:0; max-height:94vh; max-height:94dvh; margin:auto; color:#1c3f33; background:#fffdf8; border:none; border-radius:18px; overflow:auto}
+.rl-screen-dialog::backdrop {background:rgba(10,27,22,.73)}
+.rl-screen-dialog>div {position:sticky; top:0; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 9px 7px 16px; background:#fffdf8; font-size:15px}
+.rl-screen-dialog form {display:block;margin:0;padding:0}
+.rl-screen-dialog button {display:grid;place-items:center;background:#edf1e8;color:#244b35;border:0;border-radius:50%;width:44px;height:44px;cursor:pointer;padding:0}
+.rl-screen-dialog img {display:block; width:100%; height:auto}
+html:has(.rl-screen-dialog[open]) {overflow:hidden}
+@media(max-width:899px) {
+  #bp-communication .bp-communication-grid {grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:900px) {
+  #bp-communication .bp-communication-grid {grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);grid-template-rows:auto 1fr;align-items:stretch;max-width:1180px;margin-inline:auto}
+  #bp-communication .rl-contact { display:contents }
+  #bp-communication .rl-contact-text, #bp-communication .rl-screens {
+    background:#fffdf7; padding:28px; border-radius:28px; box-shadow:0 8px 20px #35583c0a; border:1px solid #d4dece;
+  }
+  #bp-communication .rl-contact-text {grid-column:1;grid-row:2}
+  #bp-communication .rl-screens {grid-column:2; grid-row:1 / 3; width:100%; max-width:none; margin:0; align-content:center}
+  #bp-communication .rl-screens>*:not(dialog) {max-width:432px;margin-inline:auto}
+}
+@media(max-width:540px) {
+  #bp-communication .rl-screens {margin-inline:-10px}
+  .rl-screen-picker label {font-size:14px;gap:5px}
+  .rl-screen-note {padding-inline:6px}
+  .rl-screen-bar {font-size:13px}
+}
+@media(max-width:360px) {
+  .rl-screen-picker label {font-size:13px;gap:4px}
+  .rl-screen-picker label svg {width:15px}
+  #bp-communication .rl-screen-panel figcaption {font-size:17px}
+}

@@ -60,7 +60,7 @@
       }
      }catch{}
     }
-    for(const [tag,cls,value] of [['span','eyebrow','실제 수행 사례 · '+(c.tag||'피해자 대리')],['h3','',c.title],['p','',c.summary],['strong','',c.badge],['span','case-read','사례 자세히 보기 ↗']]){
+    for(const [tag,cls,value] of [['span','eyebrow','성공사례 · '+(c.tag||'피해자 대리')],['h3','',c.title],['p','',c.summary],['strong','',c.badge],['span','case-read','사례 자세히 보기 ↗']]){
       const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=String(value||'');a.append(el);
     }
     cards.push(a);

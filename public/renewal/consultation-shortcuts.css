@@ -1,0 +1,54 @@
+/* One fixed column keeps the booking and chat targets in the same order on all centers. */
+body .rl-shortcuts {
+  --chat-size: 54px;
+  position: fixed;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  right: max(18px, env(safe-area-inset-right, 0px));
+  z-index: 45;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: calc(100vw - 28px);
+  font-family: inherit;
+  line-height: 1.25;
+  pointer-events: none;
+}
+body .rl-shortcuts > a {
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  box-sizing: border-box; pointer-events: auto; touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+body .rl-shortcuts > .rl-quick-booking {
+  min-height: 48px; padding: 0 17px; border: 1px solid #ffffff2b;
+  border-radius: 999px; gap: 7px; color: #fffef8; background: #28553e;
+  font-size: 16px; font-weight: 700; letter-spacing: -.04em;
+  box-shadow: 0 4px 16px #133b292b,0 1px 3px #133b2914;
+}
+body .rl-shortcuts > .rl-quick-booking:hover {background:#183e2c;color:#fff}
+body .rl-shortcuts > a:focus-visible {outline:3px solid #fff;outline-offset:1px;box-shadow:0 0 0 6px #245039}
+body .rl-shortcuts > .renewal-kakao {
+  position: static; width: auto; height: var(--chat-size); inset: auto;
+  background: none; border-radius: 999px; gap: 8px; box-shadow: none;
+  justify-content: flex-end; padding: 0; color: #191919;
+}
+body .rl-shortcuts .renewal-kakao-label {
+  position:static; inset:auto; display:inline-flex; align-items:center; justify-content:center;
+  flex:1; padding: 0 12px; min-height: 36px; font-size: 13px; font-weight:500;
+  letter-spacing:-.025em; background:#faf9f3; border:1px solid #d4dccd;
+  border-radius:999px; color: #243b2d; box-shadow:0 2px 9px #193d2310;
+}
+body .rl-shortcuts .renewal-kakao svg {
+  display:block; width:var(--chat-size); height:var(--chat-size); flex:none;
+  padding:calc((var(--chat-size) - 28px)/2); box-sizing:border-box;
+  background:#fee500; color:#191919; border-radius:50%; box-shadow:0 4px 15px #0b18141f;
+}
+body:has(.bp-nav.open, header nav.open, dialog[open]) .rl-shortcuts {visibility:hidden}
+@media (max-width: 640px) {
+  body .rl-shortcuts {--chat-size:50px;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));gap:8px}
+  body .rl-shortcuts > .rl-quick-booking {font-size:15px; min-height:44px; padding:0 14px; gap:6px}
+  body .rl-shortcuts .renewal-kakao-label {font-size:12px; padding-inline:11px;min-height:34px}
+}
+@media (max-height: 480px) {
+  body .rl-shortcuts {--chat-size:44px;gap:6px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+}

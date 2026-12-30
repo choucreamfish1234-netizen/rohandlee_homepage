@@ -1,6 +1,7 @@
 import {withFeaturedPress} from './featured-press.mjs';
 import {withHomepageCommunication} from './homepage-communication.mjs';
-import {withHomepageLayout} from './homepage-layout.mjs';
+import {withHomepageLayout,withSuccessCaseLabels} from './homepage-layout.mjs';
+import {withConsultationShortcuts} from './consultation-shortcuts.mjs';
 import {enhancePractice} from './center-updates.mjs';
 import {withLegalDirectory} from './legal-directory.mjs';
 import { replaceOldLinks } from '../src/lib/retired-centers.mjs';
@@ -64,6 +65,8 @@ for(const [site,host] of Object.entries(sites)){
    html=withHomepageCommunication(html);
    html=withHomepageLayout(html,site);
   }
+  html=withSuccessCaseLabels(html);
+  html=withConsultationShortcuts(html);
   if(release && site!=='general')html=markDefenseLinks(html);
   if(release&&unique){
    html=html.replace('</head>','<link rel="alternate" type="application/rss+xml" title="로앤이 '+siteDetails[site].label+' 법률정보" href="https://'+host+'/rss.xml"/></head>');

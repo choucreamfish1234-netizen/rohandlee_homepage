@@ -2,7 +2,8 @@
 (() => {
   const mobile = matchMedia('(max-width: 800px)');
   const menu = document.querySelector('header .bp-menu-button, header button.menu');
-  const chat = document.querySelector('.renewal-kakao');
+  // Keep the new pair of shortcuts together at the bottom of the viewport.
+  const chat = document.querySelector('.rl-shortcuts') ? null : document.querySelector('.renewal-kakao');
   const position = document.createComment('Kakao shortcut');
   const toc = document.querySelector('.general-toc');
   const heading = toc?.querySelector('strong');
