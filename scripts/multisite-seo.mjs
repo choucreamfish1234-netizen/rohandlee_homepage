@@ -1,4 +1,5 @@
 import {connectGraph} from './multisite-entities.mjs';
+import {withCenterHomeContent} from './center-home-seo.mjs';
 const sites={
  hub:{host:'lawfirmrohandlee.com',label:'종합 피해자 전문로펌',image:'/og-image.png',description:'성범죄·관계폭력, 금융·재산범죄, 종합범죄 피해자 대리 및 피해자 절차 지원.'},
  protect:{host:'rohandlee-protect.com',label:'성범죄·관계폭력 피해자 전문센터',image:'/renewal/assets/center-cards/sexual-crime-center.jpg',description:'성폭력·불법촬영·스토킹·교제폭력 피해자 고소, 조사 동행 및 권리 회복.'},
@@ -20,6 +21,7 @@ export function enhanceSeo(html,site,route,release){
   const faq=[['어떤 법률 문제를 상담할 수 있나요?','민사·부동산, 이혼·가사·상속, 채권추심, 가상자산과 일반형사 사건을 상담해요. 일반형사센터에서는 음주운전, 마약, 도박, 관세·외국환범죄를 다뤄요.'],['대표변호사 상담 후 사건은 누가 맡나요?','로앤이의 대표변호사와 파트너변호사가 직접 사건을 진행해요.'],['상담을 어떻게 신청하나요?','비밀 상담 신청 또는 전화·방문 상담 예약을 이용해 주세요.']];
   html=html.replace('</main>','<section class="bp-section bp-faq" id="faq"><div class="bp-wrap"><h2>상담 전에 궁금한 이야기.</h2><div class="general-faq">'+faq.map(([q,a])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p></details>').join('')+'</div></div></section></main>');
  }
+ if(route==='/')html=withCenterHomeContent(html,site,esc);
  const faq=[];
  html=html.replace(/<details\b([^>]*)>([\s\S]*?)<\/details>/gi,(all,attrs,inner)=>{
   const qa=inner.match(/^\s*<summary\b[^>]*>([\s\S]*?)<\/summary>\s*<p\b[^>]*>([\s\S]*?)<\/p>/i);

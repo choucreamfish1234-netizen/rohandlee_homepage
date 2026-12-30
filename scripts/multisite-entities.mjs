@@ -9,13 +9,7 @@ const person=(name,slug,lawtalk)=>({
 });
 const team=[person('이유림','lee-yurim','8292'),person('노채은','roh-chaeeun','7587'),person('김주은')];
 const byName=Object.fromEntries(team.map(p=>[p.name,p]));
-const victimTitle = center => '국내 최초의 피해자 종합 전문로펌 로앤이 ㅣ ' + center;
-const meta={
- protect:['성범죄 피해자 전문로펌 · 성폭력·스토킹 전담 | 로앤이','이유림 대표변호사가 성범죄·관계폭력 피해자의 고소와 조사 동행, 보호조치를 안내합니다. 강간·준강간, 강제추행, 스토킹, 불법촬영 피해별 법률정보와 수행 사례를 살펴보세요.'],
- finance:[victimTitle('재산범죄피해자전담센터'),'노채은 대표변호사가 투자사기·전세사기·코인사기와 횡령·배임 등 재산범죄 피해자의 고소, 가압류, 민사소송과 보이스피싱 피해금 회복 절차를 안내합니다.'],
- justice:['종합범죄피해자 전문센터 | 폭행·학교폭력·가정폭력 · 법률사무소 로앤이','로앤이 종합범죄피해자 전문센터에서 폭행·상해, 협박, 학교폭력, 가정폭력 피해자와 범죄피해 유족을 위한 법률정보와 수행 사례를 살펴보세요. 신고 이후의 보호조치, 형사절차와 손해배상을 안내합니다.'],
- general:['인천·부천 여성 형사변호사 | 음주운전·마약·도박 •관세•외국환범죄대응 | 로앤이','인천·부천 여성 형사변호사가 음주운전·무면허운전, 마약, 도박, 관세·외국환범죄의 조사와 재판에 함께합니다. 로앤이 민·형사 종합법률센터에서 민사·부동산, 이혼·상속, 채권추심과 가상자산 상담도 안내합니다.']
-};
+import {centerHomes,centerGraph} from './center-home-seo.mjs';
 const types=(n,t)=>[n?.['@type']].flat().includes(t);
 const firstPublished=new Set(['/legal-information/impersonation-after-breakup','/legal-information/extortion-after-transfer','/civil/eviction']);
 const identity=x=>{
@@ -47,10 +41,15 @@ export function connectGraph(html,nodes,sites,site,route,canon,clean,esc){
  const listing=find('CollectionPage');
  const page=find('ProfilePage')||find('WebPage')||listing||ensure('WebPage');
  if(listing&&page===listing)page['@type']=['WebPage','CollectionPage'];
- const title=meta[site]&&root?meta[site][0]:clean(html.match(/<title>(.*?)<\/title>/is)?.[1]||label);
- if(root&&meta[site]){
-  const desc=meta[site][1];
-  html=html.replace(/<title>.*?<\/title>/is,'<title>'+esc(title)+'</title>').replace(/<meta\b(?=[^>]*(?:property|name)=["'](?:description|(?:og|twitter):(?:title|description))["'])[^>]*>/gi,m=>m.replace(/content=["'][^"']*["']/i,'content="'+esc(/:title/i.test(m)?title:desc)+'"'));
+ const rootData=root?centerHomes[site]:null;
+ const title=rootData?rootData.title:clean(html.match(/<title>(.*?)<\/title>/is)?.[1]||label);
+ if(rootData){
+  const desc=rootData.description;
+  html=html.replace(/<title>.*?<\/title>/is,'<title>'+esc(title)+'</title>');
+  // Remove the old tags, even when attributes are reordered or missing on one template.
+  html=html.replace(/<meta\b(?=[^>]*(?:property|name)=["'](?:description|og:(?:title|description|url|site_name|type)|twitter:(?:title|description))["'])[^>]*>/gi,'');
+  const tags=[['name','description',desc],['property','og:title',title],['property','og:description',desc],['property','og:url',home],['property','og:site_name','로앤이 '+label],['property','og:type','website'],['name','twitter:title',title],['name','twitter:description',desc]];
+  html=html.replace('</head>',tags.map(([attr,key,value])=>'<meta '+attr+'="'+key+'" content="'+esc(value)+'"/>').join('')+'</head>');
   page.description=desc;
  }
  const pageUrl=canon.replace(/^https:\/\/([^/]+)$/,'https://$1/');
@@ -125,6 +124,7 @@ export function connectGraph(html,nodes,sites,site,route,canon,clean,esc){
    html=html.replace(/(<(?:div class="bp-legal-byline"|p class="general-note")>.*?)(<\/(?:div|p)>)/s,'$1 · 게시 및 최종 수정 <time datetime="2026-12-29">2026.12.29</time>$2');
   }
  }
+ if(rootData&&service)centerGraph(rootData,site,firm,service,page,nodes);
  for(const n of nodes)identity(n);
  return html;
 }
@@ -133,5 +133,5 @@ export function readingGuide(site,sites,urls,titles){
  const home='https://'+sites[site].host+'/';
  const docs=urls.filter(url=>url!==home&&!url.includes('/lawyers/'));
  const link=(name,url)=>'- ['+name.replace(/[\[\]\r\n]/g,' ')+']('+url+')';
- return ['# 법률사무소 로앤이 · '+sites[site].label,'','> '+sites[site].description+' 법률사무소 로앤이의 공식 안내입니다.','','## 주요 페이지',link(sites[site].label,home),link('이유림 대표변호사',hub+'/lawyers/lee-yurim'),link('노채은 대표변호사',hub+'/lawyers/roh-chaeeun'),link('김주은 파트너변호사 및 변호사 소개',hub+'/#bp-lawyers'),...(site==='hub'?[]:[link('법률사무소 로앤이',hub+'/')]),...(site==='hub'?[link('진심의무게',hub+'/apps/sincerity'),...Object.entries(sites).filter(([k])=>k!=='hub').map(([,s])=>link(s.label,'https://'+s.host+'/'))]:[]),'','## 분야별 안내와 원문',...docs.sort().map(u=>link(titles[u]||u,u)),''].join('\n');
+ return ['# 법률사무소 로앤이 · '+sites[site].label,'','> '+(centerHomes[site]?.description||sites[site].description)+' 법률사무소 로앤이의 공식 안내입니다.','','## 주요 페이지',link(sites[site].label,home),link('이유림 대표변호사',hub+'/lawyers/lee-yurim'),link('노채은 대표변호사',hub+'/lawyers/roh-chaeeun'),link('김주은 파트너변호사 및 변호사 소개',hub+'/#bp-lawyers'),...(site==='hub'?[]:[link('법률사무소 로앤이',hub+'/')]),...(site==='hub'?[link('진심의무게',hub+'/apps/sincerity'),...Object.entries(sites).filter(([k])=>k!=='hub').map(([,s])=>link(s.label,'https://'+s.host+'/'))]:[]),'','## 분야별 안내와 원문',...docs.sort().map(u=>link(titles[u]||u,u)),''].join('\n');
 }
