@@ -1,10 +1,50 @@
-import {criminalPractices} from './general-criminal-practices.mjs';
+import {criminalPractices as basePractices} from './general-criminal-practices.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 const out='dist-botanical', brand='법률사무소 로앤이', live='https://lawfirmrohandlee.com', domain='https://rohandlee-defense.com', booking='https://www.latpeed.com/products/vy4Pu', inquiry=live+'/consultation#inquiry', kakao='https://pf.kakao.com/_YxgWxcn/chat', victim='https://rohandlee-homepage-3lnwi2dmb-yurimlees-projects-0690ba71.vercel.app/';
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const strip=s=>s.replace(/<[^>]+>/g,'').replaceAll('&amp;','&').trim();
+
+const voiceGuide = {
+ path:'/defense/voice-phishing', name:'보이스피싱 수거책·전달책',
+ summary:'피의자·경찰조사 대응｜현금을 받거나 인출해 전달한 경위와 당시 주고받은 지시를 살펴봐요.',
+ title:'보이스피싱 수거책·전달책 변호사 | 인천·부천 형사 대응 · 법률사무소 로앤이',
+ description:'보이스피싱 현금수거책·인출책·전달책 혐의로 경찰조사·구공판·영장실질심사를 앞둔 분들을 위한 형사 대응 안내. 인천·부천 여성 형사변호사 직접 상담.',
+ lead:'현금수거책·인출책·전달책으로 조사받게 됐다면, 처음 제안받은 업무와 현장에서 실제로 한 일을 날짜별로 나눠 보세요.',
+ heading:'첫 연락부터 마지막 전달까지, 언제 무엇을 알았나요?',
+ answer:'구인 공고에는 서류 배송이라고 쓰여 있었는데 현장에서 현금을 받으라고 했다면, 그 지시가 바뀐 시점이 중요해요. 이유를 물은 대화, 상대의 설명, 그 뒤에 한 행동을 순서대로 보존하세요.',
+ sections:[
+ ['아르바이트로 알았다는 설명과 미필적 고의','사기에 가담할 가능성을 인식하고도 이를 받아들였는지가 쟁점이에요. 나중에 돌아보면 이상했다는 사정만으로 당시 인식과 용인을 단정할 수는 없어요. 보수와 업무 난이도, 다른 회사 직원을 사칭하라는 지시, 은행의 경고를 들은 시점, 그 뒤에도 전달을 계속했는지 등을 거래별로 살펴봐요.'],
+ ['대출이나 취업을 미끼로 속았다면','대출 실행을 위해 거래 실적이 필요하다는 설명을 들었다면 본인이 먼저 송금한 돈부터 확인하세요. 취업 제안이었다면 구인 공고 원본과 면접 기록, 근로계약서, 업무 지시가 이어지는 대화를 함께 보관해요. 수수료를 받지 않았다면 약정한 지급일 전후의 거래 내역과 지급을 문의한 메시지도 남겨 두세요.'],
+ ['경찰 첫 조사와 디지털포렌식','출석 요청을 한 부서와 혐의, 조사 대상 날짜를 확인해요. 현금을 받은 사람, 인출한 계좌, 전달한 장소를 구분하고 기억이 흐린 부분은 추측하지 마세요. 휴대전화를 초기화하거나 대화를 지우지 말고 원본을 보존하세요. 임의제출 요청인지 영장 집행인지 확인한 뒤 전자정보 선별 범위와 참여 절차를 변호사와 검토해요.'],
+ ['구속영장실질심사를 앞둔 가족이 할 일','영장 청구 사유와 심문 일정을 먼저 확인하세요. 실제 거주 자료, 재직·부양 자료, 조사에 응한 기록을 준비하고 압수된 기기와 남아 있는 자료를 구분해요. 관계자에게 연락해 진술을 맞추려 하지 마세요.'],
+ ['구공판 통지 이후와 보석 청구','구공판은 정식 재판을 청구했다는 뜻이에요. 공소장에 적힌 일시별로 참여 여부, 금액, 지시 내용을 대조합니다. 기소 후 구속된 피고인은 보석 청구를 검토할 수 있어요. 주거와 출석 계획, 접촉 제한 등 실제 지킬 수 있는 조건을 준비해요.'],
+ ['항소심에서는 무엇이 달라지나요?','선고 직후 항소 기한부터 확인하세요. 판결문에서 고의를 인정한 근거와 형을 정한 사정을 나누고, 대화의 앞뒤 맥락이 누락됐는지와 선고 후 새로 이루어진 피해 회복을 각각 정리해요.'],
+ ['피해 회복·합의와 형사공탁','여러 거래가 있다면 각 피해액과 이미 반환된 금액을 구분하세요. 상대방의 연락 의사를 존중하고 반복해서 직접 연락하지 마세요. 합의서에는 지급액과 지급일, 민사상 정산 범위를 확인해요. 형사공탁은 적용 요건과 절차를 따로 확인해야 하며 상대방의 합의나 처벌불원 의사를 대신하지 않아요.']
+ ],
+ checklist:['공고 주소와 캡처, 면접·대출 상담 메시지 전체','날짜별 수령·인출·전달 금액, 영수증, 이동 기록','본인의 선행 송금 내역, 보수 약정과 실제 입금 기록, 출석 통지'],
+ faq:[['초범도 실형을 선고받을 수 있나요?','네. 초범이라는 사정만으로 실형 가능성이 사라지지는 않아요. 유죄가 인정되는 경우 역할과 가담 기간, 피해 규모와 회복 정도 등을 함께 살펴봐요.'],['첫 경찰조사 전 무엇을 가져가야 하나요?','출석 안내와 구인 공고, 처음부터 이어지는 대화 원본, 거래 내역을 챙기세요. 각 전달 건 옆에 그때 받은 설명을 한 줄씩 적으면 상담에 도움이 돼요.'],['상담한 변호사가 직접 진행하나요?','로앤이는 대표변호사가 직접 상담하고 담당 변호사가 사건을 진행해요. 선임 전 조사 동석과 재판 출석을 포함한 담당 범위를 확인하실 수 있어요.']],
+ guides:[['경찰 출석요구서와 첫 조사','d01-police-summons-first-steps'],['조사 전 변호사 상담 준비','d01-lawyer-before-police-interview']],
+ sources:[['대법원 판례 · 미필적 고의의 의미','https://www.law.go.kr/LSW/precInfoP.do?precSeq=102733'],['형사소송법 제94조 · 보석의 청구','https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029126593'],['공탁법 제5조의2 · 형사공탁의 특례','https://www.law.go.kr/법령/공탁법/제5조의2']]
+};
+const criminalPractices=basePractices.map(p=>p.path!=='/defense/customs-foreign-exchange'?p:{
+ ...p,
+ title:'인천·부천 관세·외국환범죄 변호사 | 세관조사·외화 미신고 대응 · 법률사무소 로앤이',
+ description:'인천공항·인천항 세관조사, 외화 미신고, 외국환거래법 위반, 관세법 위반·환치기 사건 초기 대응 안내. 인천·부천 법률사무소 로앤이 직접 상담.',
+ heading:'인천공항·인천항 세관조사와 외화 미신고 대응',
+ sections:[
+ ['출국·입국 때 외화 미신고로 적발됐다면','인천공항이나 인천항에서 확인받은 통화별 금액과 수표 등 지급수단의 종류를 적어 두세요. 입국인지 출국인지, 거주자 구분과 휴대 목적에 따라 신고·확인 절차가 달라질 수 있어요. 환전 영수증과 출금 기록, 항공권이나 승선권으로 자금 출처와 이동 일정을 연결해요.'],
+ ['돈을 세관에 두고 왔다면','먼저 받은 서류에서 일시 보관인지 형사절차상 압수인지 확인하세요. 압수라면 압수목록에 적힌 통화·수량과 실제 금액을 대조하고 차이가 있으면 즉시 기록하세요. 담당 부서와 사건번호를 확인한 뒤 소유관계 자료를 바탕으로 환부·가환부 신청 가능성을 검토해요.'],
+ ['세관 범칙조사 전 경위서 작성','참고인으로 연락받았더라도 본인의 거래에 관한 질문이 이어지면 현재 조사 신분과 혐의부터 확인하세요. 직접 본 사실과 거래처에서 들은 설명을 나누고, 기억나지 않는 환율이나 거래일은 원자료를 확인한 뒤 기재하세요. 피의자 조사에서는 진술거부권과 변호인 참여 안내를 확인하고 서명 전 조서의 잘못된 부분은 정정을 요청하세요.'],
+ ['해외송금·차명계좌와 미신고 자본거래','계약 당사자와 계좌 명의인, 실제 돈을 받는 사람이 다르면 그 이유를 계약서와 송금증에 표시하세요. 해외 대여금이나 지분 투자라면 자본거래 신고 대상과 예외를 먼저 확인하고, 제3자 지급 등 결제 방식에 관한 신고 문제는 별도로 살펴봐요.'],
+ ...p.sections,
+ ['인천·부천에서 관세·외국환 사건을 상담할 때','인천공항세관 등 통지서에 표시된 기관명과 사건번호를 알려 주세요. 로앤이는 부천에 있는 인천지방변호사회 소속 법률사무소입니다. 인천지방법원 본원 또는 부천지원 등 실제 담당 법원은 사건별로 확인해요. 부천지원·인천지방검찰청 부천지청 관할 지역에 거주하더라도 조사 기관과 재판 장소가 같다고 단정할 수 없어요.']],
+ faq:[['외화 미신고 세관조사에는 어떤 서류가 필요한가요?','세관이 교부한 서류, 출입국 일정, 환전증과 출금 내역을 준비하세요. 다른 사람의 돈이라면 맡긴 이유와 반환 약정을 확인할 대화도 필요해요.'],['경위서를 이미 제출했다면 어떻게 하나요?','제출한 내용과 거래 기록을 대조하세요. 차이가 있다면 어느 문장이 왜 다른지, 이를 확인할 자료가 무엇인지 정리해 보충 설명 방법을 검토해요.'],...p.faq],
+ sources:[...p.sources,['관세청 · 불법외환거래 유형','https://www.customs.go.kr/kcs/ad/cntnts/cntntsView.do?cntntsId=868&mi=3110'],['외국환거래법 제18조 · 자본거래 신고','https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031738085']]
+});
+criminalPractices.splice(4,0,voiceGuide);
+
 const centers=[
 {key:'civil',url:'/civil',name:'민사·부동산',tag:'계약과 일상의 분쟁',desc:'계약서부터 손해배상, 부동산·임대차 문제까지 분쟁의 쟁점을 정리하고 해결 방법을 함께 찾아요.',color:'#e7eee3',photo:'lounge',topics:[
 ['/civil/contract','계약분쟁·계약서 검토','계약서, 합의 내용, 이행 경과와 거래 내역을 함께 검토해요.'],
@@ -34,7 +74,7 @@ const centers=[
 ['/collection/crypto-recovery','가상자산 반환·회수','거래 기록과 상대방 정보, 회수에 필요한 자료를 검토해요.']]},
 {
  key:'defense', url:'/defense', name:'일반형사', tag:'경찰·세관에서 연락을 받았다면',
- desc:'음주운전, 마약, 도박, 관세·외국환 사건을 상담해요. 인천·부천 여성 형사변호사와 함께 첫 조사에 필요한 자료를 준비해요.',
+ desc:'음주운전, 마약, 도박, 관세·외국환, 보이스피싱 수거책·전달책 사건을 상담해요. 인천·부천 여성 형사변호사와 함께 첫 조사에 필요한 자료를 준비해요.',
  color:'#dce7dd', photo:'consultation',
  topics:criminalPractices.map(p=>[p.path,p.name,p.summary]),
  // Preserve existing guide URLs without presenting them as primary services.
@@ -54,13 +94,13 @@ const centerHeading=c=>c.key==='defense'?'일반형사센터':c.name+' 전문센
 const contactButtons='<div class="bp-hero-actions"><a class="bp-cta" href="'+inquiry+'">무료 비밀 상담 신청 ↗</a><a class="bp-booking-link" href="'+booking+'" target="_blank" rel="noopener noreferrer">전화 및 방문상담 예약하기 ↗</a></div>';
 const section=(id,heading,desc,inside,action='')=>'<section class="bp-section general-section" id="'+id+'"><div class="bp-wrap"><div class="bp-heading"><div><h2>'+heading+'</h2>'+(desc?'<p>'+desc+'</p>':'')+'</div>'+action+'</div>'+inside+'</div></section>';
 const link=(url,label)=>'<a href="'+esc(url)+'">'+esc(label)+' ↗</a>';
-const nav='<header class="bp-header"><a class="brand" href="/"><img alt="법률사무소 로앤이" width="453" height="95" src="/renewal/assets/logo.svg"/></a><button class="bp-menu-button" aria-controls="bp-navigation" aria-expanded="false" type="button">메뉴 <span aria-hidden="true">☷</span></button><button type="button" class="bp-overlay" aria-label="메뉴 닫기" tabindex="-1"></button><nav id="bp-navigation" class="bp-nav" aria-label="주 메뉴"><button type="button" class="bp-menu-close">로앤이 민·형사 종합법률센터 <span aria-hidden="true">✕</span></button><a href="/#bp-about">로앤이 소개</a><details><summary>전문센터</summary><div class="bp-submenu">'+centers.map(c=>link(c.url,c.name+'센터')).join('')+'</div></details><a href="/#bp-lawyers">변호사 소개</a><a href="/legal-information">법률정보</a><a href="/cases">실제 수행 사례</a><a href="/news">뉴스·칼럼</a><a class="bp-nav-cta" href="'+inquiry+'">무료 비밀 상담 신청 ↗</a><a class="bp-nav-phone" href="tel:0322078788">032-207-8788</a></nav></header>';
-const footer='<footer class="general-footer"><a class="brand" href="/"><img alt="법률사무소 로앤이" height="95" width="453" src="/renewal/assets/logo.svg"/></a><p>대표변호사 이유림 · 노채은<br/>사업자등록번호 164-53-00955<br/>경기도 부천시 부일로205번길 54, 205호<br/><a href="tel:0322078788">032-207-8788</a> · © ROH &amp; LEE.</p><p>'+link('/#bp-lawyers','변호사 소개')+' · '+link(live+'/directions','오시는 길')+' · '+link(live+'/privacy','개인정보처리방침')+' · '+link(live+'/terms','이용약관')+'</p><p>'+link(victim,'로앤이 피해자 전문 홈페이지')+'</p></footer>';
+const nav='<header class="bp-header"><a class="brand" href="/"><img alt="법률사무소 로앤이" width="453" height="95" src="/renewal/assets/logo.svg"/></a><button class="bp-menu-button" aria-controls="bp-navigation" aria-expanded="false" type="button">메뉴 <span aria-hidden="true">☷</span></button><button type="button" class="bp-overlay" aria-label="메뉴 닫기" tabindex="-1"></button><nav id="bp-navigation" class="bp-nav" aria-label="주 메뉴"><button type="button" class="bp-menu-close">로앤이 민·형사 종합법률센터 <span aria-hidden="true">✕</span></button><a href="/#bp-about">로앤이 소개</a><details><summary>전문센터</summary><div class="bp-submenu">'+centers.map(c=>link(c.url,c.name+'센터')+(c===defense?link(voiceGuide.path,voiceGuide.name):'')).join('')+'</div></details><a href="/#bp-lawyers">변호사 소개</a><a href="/legal-information">법률정보</a><a href="/cases">실제 수행 사례</a><a href="/news">뉴스·칼럼</a><a class="bp-nav-cta" href="'+inquiry+'">무료 비밀 상담 신청 ↗</a><a class="bp-nav-phone" href="tel:0322078788">032-207-8788</a></nav></header>';
+const footer='<footer class="general-footer"><a class="brand" href="/"><img alt="법률사무소 로앤이" height="95" width="453" src="/renewal/assets/logo.svg"/></a><p>대표변호사 이유림 · 노채은<br/>사업자등록번호 164-53-00955<br/>경기도 부천시 부일로205번길 54, 205호<br/><a href="tel:0322078788">032-207-8788</a> · © ROH &amp; LEE.</p><p>'+link('/#bp-lawyers','변호사 소개')+' · '+link(live+'/directions','오시는 길')+' · '+link(live+'/privacy','개인정보처리방침')+' · '+link(live+'/terms','이용약관')+'</p><p>'+link(victim,'법률사무소 로앤이 홈페이지')+'</p></footer>';
 const org={'@type':'LegalService','@id':domain+'/#legalservice',name:brand,url:domain,telephone:'032-207-8788',address:{'@type':'PostalAddress',streetAddress:'부일로205번길 54, 205호',addressLocality:'부천시',addressRegion:'경기도',addressCountry:'KR'},areaServed:{'@type':'Country',name:'대한민국'}};
 function page(url,title,desc,main,extra=[]){let canonical=domain+(url==='/'?'/':url);let schema={'@context':'https://schema.org','@graph':[org,{'@type':'WebSite','@id':domain+'/#website',name:'로앤이 민·형사 종합법률센터',url:domain+'/',publisher:{'@id':org['@id']}},{'@type':'WebPage','@id':canonical+'#webpage',name:title,description:desc,url:canonical,isPartOf:{'@id':domain+'/#website'},inLanguage:'ko-KR'},...extra]};return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>'+esc(title)+'</title><meta name="description" content="'+esc(desc)+'"/><meta name="robots" content="noindex,nofollow"/><link rel="canonical" href="'+canonical+'"/><meta property="og:type" content="website"/><meta property="og:site_name" content="로앤이 민·형사 종합법률센터"/><meta property="og:title" content="'+esc(title)+'"/><meta property="og:description" content="'+esc(desc)+'"/><meta property="og:url" content="'+canonical+'"/><meta property="og:image" content="'+domain+'/renewal/assets/office/lounge.webp"/><meta name="twitter:card" content="summary_large_image"/><link rel="stylesheet" href="/renewal/style.css"/><link rel="stylesheet" href="/renewal/victim-second-home.css"/><link rel="stylesheet" href="/renewal/client-voices.css"/><link rel="stylesheet" href="/renewal/botanical-preview.css"/><link rel="stylesheet" href="/renewal/botanical-hub.css"/><link rel="stylesheet" href="/renewal/botanical-general.css"/><script type="application/ld+json">'+JSON.stringify(schema).replaceAll('<','\\u003c')+'</script></head><body class="botanical-preview hub-preview general-preview">'+nav+'<main>'+main+'</main>'+footer+'<a class="renewal-kakao" href="'+kakao+'" target="_blank" rel="noopener noreferrer" aria-label="기타 문의 카카오톡"><span class="renewal-kakao-label">기타 문의</span><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" d="M14 4C8.477 4 4 7.477 4 11.667c0 2.7 1.737 5.067 4.36 6.433-.14.507-.9 3.267-.933 3.5 0 0-.02.167.087.233 0 0 .107.067.233.033.307-.043 3.56-2.327 4.12-2.733.7.1 1.413.2 2.133.2 5.523 0 10-3.477 10-7.667S19.523 4 14 4z"/></svg></a><script defer src="/renewal/botanical-hub.js"></script><script defer src="/renewal/botanical-general.js"></script></body></html>'}
 const contact='<section class="contact general-contact" id="contact"><h2>지금 필요한 해결 방법을 함께 찾아요.</h2><p>대표변호사와 직접 상담하고, 사건의 시작부터 마무리까지 함께해요.</p>'+contactButtons+'</section>';
 function hero(){return '<section class="bp-hero hub-hero general-hero" id="bp-about"><div class="bp-hero-copy"><p class="bp-hero-kicker">법률사무소 로앤이 · 민·형사 종합법률센터</p><h1>로앤이 민·형사<span>종합법률센터</span></h1><p class="bp-hero-lead">당신의 권리와 재산, 끝까지 함께 지켜요.</p><p>민사·부동산, 이혼·가사·상속, 채권추심, 가상자산, 일반형사까지. 지금 필요한 법률 대응을 로앤이와 함께 준비해요.</p><div class="bp-hero-promise"><strong>대표변호사 상담 후 담당자가 바뀌지 않아요.</strong><span>대표·파트너변호사가 직접 사건을 진행해요.</span></div>'+contactButtons+'</div><figure class="bp-duo"><img src="/renewal/assets/partners-cutout.png" alt="로앤이 이유림·노채은 대표변호사" fetchpriority="high"/><figcaption>대표변호사<strong>이유림 · 노채은</strong>'+link('/#bp-lawyers','변호사 소개')+'</figcaption></figure></section>'}
-function directory(){return section('subcenters','지금 필요한 법률 대응을 찾아보세요.','다섯 개의 전문센터에서 사건의 성격에 맞는 해결 방법을 함께 검토해요.','<div class="general-center-grid">'+centers.map(c=>'<article class="hub-center-card general-center-card" style="--center-photo:url(/renewal/assets/office/'+c.photo+'.webp);--center-color:'+c.color+'"><a class="hub-center-main" href="'+c.url+'"><p class="hub-center-lead">'+c.tag+'</p><h3>'+(c.key==='defense'?centerHeading(c):c.name+'<span>전문센터</span>')+'</h3><p class="hub-center-description">'+c.desc+'</p><ul>'+c.topics.slice(0,4).map(t=>'<li>'+t[1]+'</li>').join('')+'</ul><span class="hub-center-cta">센터 자세히 보기 <span aria-hidden="true">↗</span></span></a></article>').join('')+'</div><aside class="general-victim-link"><div><strong>범죄 피해로 도움을 찾고 계신가요?</strong><p>성범죄·관계폭력, 금융·재산범죄, 종합범죄 피해자 전문센터에서 별도로 안내해요.</p></div>'+link(victim,'피해자 전문 홈페이지')+'</aside>')}
+function directory(){return section('subcenters','지금 필요한 법률 대응을 찾아보세요.','다섯 개의 전문센터에서 사건의 성격에 맞는 해결 방법을 함께 검토해요.','<div class="general-center-grid">'+centers.map(c=>'<article class="hub-center-card general-center-card" style="--center-photo:url(/renewal/assets/office/'+c.photo+'.webp);--center-color:'+c.color+'"><a class="hub-center-main" href="'+c.url+'"><p class="hub-center-lead">'+c.tag+'</p><h3>'+(c.key==='defense'?centerHeading(c):c.name+'<span>전문센터</span>')+'</h3><p class="hub-center-description">'+c.desc+'</p><ul>'+c.topics.slice(0,4).map(t=>'<li>'+t[1]+'</li>').join('')+'</ul><span class="hub-center-cta">센터 자세히 보기 <span aria-hidden="true">↗</span></span></a>'+(c===defense?'<a href="'+voiceGuide.path+'" style="display:block;position:relative;z-index:2;padding:14px 20px;line-height:1.6;word-break:keep-all;color:#21472e;background:#edf3e9">보이스피싱 수거책·전달책 ↗<br><small>피의자·경찰조사 대응</small></a>':'')+'</article>').join('')+'</div><aside class="general-victim-link"><div><strong>범죄 피해로 도움을 찾고 계신가요?</strong><p>성범죄·관계폭력, 금융·재산범죄, 종합범죄 피해자 전문센터에서 별도로 안내해요.</p></div>'+link(victim,'피해자 전문 홈페이지')+'</aside>')}
 const people=[['lee-yurim','이유림','대표변호사',['서울지방변호사회 국선변호사','부천오정경찰서 집시자문위원회 위원','인천가정법원 양성평등심의위원회 위원','충북대학교 법학전문대학원 전문석사']],['roh-chaeeun','노채은','대표변호사',['부천도시공사 인사위원','인천지방법원 부천지원 마을변호사','한국소비자원 소송지원 변호사','경북대학교 법학전문대학원 전문석사']],['kim-jueun','김주은','파트너변호사',['법률사무소 로앤이 파트너변호사']]];
 function lawyers(){return section('bp-lawyers','로앤이의 변호사를 소개해요.','','<aside class="bp-counsel-promise"><div><p class="bp-counsel-lead">대표변호사 상담 후</p><h3>담당자가 바뀌지 않아요.</h3></div><p class="bp-counsel-detail">로앤이의 모든 사건은 <strong>대표변호사·파트너변호사가 직접 진행해요.</strong></p></aside><div class="bp-people">'+people.map(([id,n,role,career])=>'<article class="bp-person">'+(fs.existsSync('public/renewal/assets/portraits/'+id+'.webp')?'<div class="bp-person-photo"><img src="/renewal/assets/portraits/'+id+'.webp" alt="'+n+' 변호사" loading="lazy"/></div>':'')+'<div class="bp-person-body"><p class="bp-person-role">'+role+'</p><h3>'+n+'</h3><ul>'+career.map(x=>'<li>'+x+'</li>').join('')+'</ul>'+link('/lawyers/'+id,'전체 이력 보기')+'</div></article>').join('')+'</div>')}
 const old=fs.readFileSync('public/renewal/pages/centers/index.html','utf8');
@@ -102,6 +142,8 @@ const relevantMatch={
  '/defense/assault':/정당방위 인정/
 };
 function writePractice(t,p){
+ const current=p===voiceGuide||p.path==='/defense/customs-foreign-exchange';
+ const modified=current?'2026-12-31':'2026-12-30';
  const related=p.guides.map(([label,slug])=>{
   if(!transferred.some(([id])=>id===slug))throw Error('Missing criminal guide '+slug);
   return '<li>'+link('/legal-information/'+slug,label)+'</li>';
@@ -119,7 +161,7 @@ function writePractice(t,p){
   ['관련 법령과 자료','<ul>'+sources+'</ul>']);
  const toc=blocks.map(([title],i)=>'<li><a href="#issue-'+i+'">'+esc(title)+'</a></li>').join('');
  const articleBody=blocks.map(([title,content],i)=>'<h3 id="issue-'+i+'">'+esc(title)+'</h3>'+content).join('');
- const reading='<article class="general-reading"><p class="general-note">법률사무소 로앤이 · 일반형사센터 · <time datetime="2026-12-30">2026. 12. 30.</time></p>'
+ const reading='<article class="general-reading"><p class="general-note">법률사무소 로앤이 · 일반형사센터 · <time datetime="'+modified+'">'+modified.replaceAll('-', '. ')+'.</time></p>'
   +'<div class="bp-legal-answer"><strong>먼저 확인할 점</strong><p>'+esc(p.answer)+'</p></div>'
   +'<nav class="general-toc" aria-label="안내 목차"><strong>이 글의 목차</strong><ol>'+toc+'</ol></nav>'+articleBody
   +'<p class="general-note">이 글은 일반적인 법률 안내예요. 사건 당시의 법령과 구체적인 사실관계에 따라 판단이 달라질 수 있어요.</p></article>';
@@ -128,11 +170,11 @@ function writePractice(t,p){
  const url=domain+t.url;
  const service={'@type':'Service',name:p.name+' 상담',serviceType:p.name,description:p.summary,provider:{'@id':org['@id']},url};
  const article={'@type':'Article',headline:p.heading,description:p.description,url,
-  inLanguage:'ko-KR',datePublished:'2026-12-30',dateModified:'2026-12-30',
+  inLanguage:'ko-KR',datePublished:p===voiceGuide?modified:'2026-12-30',dateModified:modified,
   author:{'@type':'Organization','@id':live+'/#legalservice',name:brand,url:live+'/'},
   publisher:{'@id':org['@id']},about:{'@id':url+'#service'},
   citation:p.sources.map(([name,url])=>({'@type':'CreativeWork',name,url}))};
- write(t.url,page(t.url,p.title+' | 로앤이',p.description,body,[service,article]));
+ write(t.url,page(t.url,current?p.title:p.title+' | 로앤이',p.description,body,[service,article]));
 }
 for(const t of [...allTopics,...existingGuides]){
  const practice=practiceByPath.get(t.url);
