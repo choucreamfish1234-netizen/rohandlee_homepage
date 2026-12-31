@@ -1,5 +1,5 @@
 import { directoryPath, legalDirectory } from './lib/legal-directory.mjs'
-import { archiveOnly } from './lib/retired-centers.mjs'
+import { archiveOnly, restoredDefensePaths } from './lib/retired-centers.mjs'
 import archived from './data/renewal-routes.json'
 import caseRoutes from './data/legacy-case-routes.json'
 import { NextRequest, NextResponse } from 'next/server'
@@ -33,7 +33,9 @@ export function middleware(req:NextRequest){
  if(blogAlias.startsWith('/blog/')&&archiveOnly.has(blogAlias)){
   return new NextResponse(null,{status:410,headers:{'X-Robots-Tag':'noindex, nofollow','Cache-Control':'private, no-store'}})
  }
- if(live && (archiveOnly.has(p) || archiveOnly.has(source) || oldPreview)){
+ // Restore only an explicitly published defense landing page on its own host.
+ const restoredDefense=hosts[host]==='general'&&restoredDefensePaths.has(p)&&Object.prototype.hasOwnProperty.call(routes.general,p)
+ if(live && ((!restoredDefense && (archiveOnly.has(p) || archiveOnly.has(source))) || oldPreview)){
   return new NextResponse(null,{status:410,headers:{'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store'}})
  }
  // Retire only the mixed listing, including old bookmarks and pager URLs.

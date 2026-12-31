@@ -58,14 +58,17 @@ export const archiveOnly = new Set([
 // Scope the link transformation to our own hosts. Keep query strings and preserve
 // fragments only on pages where the target anchor is still present.
 const origins = new Set([hub, protect, finance, justice, general])
-/** @param {string | undefined} href */
-export function currentHref(href) {
+// Only this canonical landing page is restored, and only on the defense domain.
+export const restoredDefensePaths = new Set(['/defense/voice-phishing'])
+/** @param {string | undefined} href @param {string} [siteOrigin] */
+export function currentHref(href, siteOrigin = hub) {
   if (!href || !/^(?:\/(?!\/)|https?:\/\/)/i.test(href)) return href
   const internal = href.replace(/^https?:\/\/(?:www\.)?/i,'https://')
   const path = internal.replace(/^https:\/\/[^/?#]+/i,'')
   if (!origins.has(internal.slice(0,internal.length-path.length) || hub)) return href
   const key = path.split(/[?#]/,1)[0].replace(/\/$/,'')
-  if (archiveOnly.has(key)) return undefined
+  const linkOrigin = internal.slice(0,internal.length-path.length) || siteOrigin
+  if (archiveOnly.has(key) && !(siteOrigin === general && linkOrigin === general && restoredDefensePaths.has(key))) return undefined
   const dest = centerMoves.get(key)
   if (!dest) return href
   const query = path.match(/\?[^#]*/)?.[0] || ''
@@ -75,11 +78,11 @@ export function currentHref(href) {
   return dest + query + (anchor ? '#' + anchor : '')
 }
 
-export function replaceOldLinks(html) {
+export function replaceOldLinks(html, siteOrigin = hub) {
   return html.replace(/<!--[\s\S]*?-->|<script\b[^>]*>[\s\S]*?<\/script>|<a\s(?:[^"'>]|"[^"]*"|'[^']*')*>/gi, tag => {
     if (!/^<a\s/i.test(tag)) return tag
     return tag.replace(/(\shref\s*=\s*)(["'])(.*?)\2/i, (match, attr, quote, href) => {
-      const dest = currentHref(href)
+      const dest = currentHref(href, siteOrigin)
       if (dest === href) return match
       return dest ? attr + quote + dest + quote : ' aria-disabled="true"'
     })
