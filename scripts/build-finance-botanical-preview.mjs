@@ -9,6 +9,384 @@ const routes=JSON.parse(fs.readFileSync('src/data/renewal-routes.json','utf8'));
 const matchRoute=r=>['/centers/financial-fraud','/lawyers/lee-yurim','/lawyers/roh-chaeeun','/centers/news'].includes(r.source);
 const chosen=routes.filter(matchRoute), allowed=new Set(chosen.map(r=>r.source));
 allowed.add('/');
+// Region-specific victim guidance: no satellite offices; only verified jurisdiction and service coverage.
+const financeAreas=[
+  {
+    "slug": "bundang",
+    "region": "분당·성남",
+    "regionLabel": "성남시(분당구·수정구·중원구), 판교 및 인접 하남시·광주시",
+    "served": [
+      "성남시",
+      "하남시",
+      "광주시"
+    ],
+    "title": "분당·성남 사기 피해자 변호사 · 보이스피싱·투자사기 피해금 회수 | 로앤이",
+    "description": "분당·성남 사기·보이스피싱·투자·코인·전세사기 피해자를 위한 형사고소·배상명령·가압류·민사 회수 안내. 분당·성남 관할 사건 수행, 노채은 대표변호사 직접 상담.",
+    "lead": "판교·분당에서 투자 플랫폼이나 코인 거래를 권유받았거나 전세 계약·고액 이체로 사기 피해가 의심된다면, 돈을 보낸 사실과 투자 전 설명을 분리해 기록하는 것부터 시작해요. 단순 투자 손실이나 보증금 미반환만으로 범죄라고 단정하지 않고, 거래 당시 기망 정황과 재산 회수 가능성을 함께 검토해요.",
+    "services": [
+      "투자·코인·플랫폼 사기 피해 법률상담",
+      "보이스피싱·전세사기 피해 고소대리",
+      "배상명령·가압류·민사 회수 검토"
+    ],
+    "sections": [
+      [
+        "분당·판교 투자 피해: 거래의 실제 흐름 확인",
+        "수익률 표, 투자제안서, 사이트 주소와 가입 시점, 출금 거절 화면을 남기세요. 코인은 거래소 명세·지갑 주소·거래 해시를 보관하고, 수익이나 출금을 위해 추가 송금을 요구받으면 더 보내지 말고 상담하세요. 계약서에 기재된 업체와 실제 입금받은 명의가 다른지도 확인해요."
+      ],
+      [
+        "성남 지역 경찰 및 법원 관할",
+        "성남분당경찰서·성남수정경찰서·성남중원경찰서 등 사건 관련 경찰관서에서 초기 신고와 고소 절차를 안내받을 수 있어요. 성남·하남·광주시의 대표적인 공소 및 형사재판 기관은 수원지방공소청 성남지청(종전 수원지방검찰청 성남지청)과 수원지방법원 성남지원이에요. 실제 배당은 범죄 발생지, 상대방의 소재, 사건 관련성 및 수사기관의 판단에 따라 달라질 수 있어요."
+      ],
+      [
+        "성남지원 형사재판과 민사상 권리 회복",
+        "고소 후 담당 기관과 사건번호를 확인하고 수사 진행에 맞춰 자료를 보완해요. 공소가 제기되면 해당 형사재판에서 배상명령을 신청할 수 있는 죄명인지, 피해액과 책임이 특정되는지 검토해요. 배상명령 대상이 아니거나 피해 범위가 복잡하다면 별도 민사소송과 가압류 가능성을 살펴요. 고소만으로 돈이 자동 반환되지는 않아요."
+      ],
+      [
+        "비대면 첫 자료 접수 체크리스트",
+        "① 날짜·상대방·입금액을 한 줄씩 정리한 거래표 ② 투자 권유 메시지와 계약서의 원본 ③ 금융회사 거래 확인서 및 코인 거래 기록 ④ 출금 거절 또는 추가 송금 요구 화면 ⑤ 이미 신고했다면 접수번호와 담당 기관. 처음부터 모든 자료가 갖춰지지 않아도 상담을 신청하고 안전한 제출 방법을 안내받으세요. 비밀번호나 인증번호는 보내지 마세요."
+      ],
+      [
+        "전세사기 피해라면 추가로 확인할 것",
+        "전세계약서, 계약 당시와 현재의 등기사항증명서, 보증금 이체 증빙, 임대인·중개인 설명을 정리해요. 보증보험 가입 여부와 반환기일도 확인하고, 전입·점유 변경이나 이사를 하기 전에는 권리 보전 수단을 개별적으로 검토하세요."
+      ]
+    ],
+    "faq": [
+      [
+        "판교 투자 플랫폼이 출금을 막았는데 사기일까요?",
+        "출금 지연 자체만으로 사기를 단정할 수는 없어요. 최초 설명과 실제 운영, 이용약관, 송금 경로, 출금 조건 변경과 추가 입금 요구를 함께 검토해요."
+      ],
+      [
+        "성남에 살지만 거래 상대방은 다른 지역에 있어요. 어디에 신고하나요?",
+        "범죄 발생 장소와 상대방 소재 등 관계를 살펴 관할을 확인해요. 가까운 경찰관서에 신고하고 이송 가능성을 안내받을 수 있으며 성남지청이나 성남지원에서 진행된다고 미리 단정하지 않아요."
+      ],
+      [
+        "성남지원 형사재판에서 피해금 배상명령을 신청할 수 있나요?",
+        "사기 등 법정 대상 범죄의 형사공판에서 요건과 신청 시기를 살펴볼 수 있어요. 손해액이나 책임이 불명확하면 별도 민사 절차가 필요할 수 있어요."
+      ],
+      [
+        "분당에서 부천 사무소까지 가지 않고 상담할 수 있나요?",
+        "전국 비대면·온라인 상담이 가능해요. 거래표와 주요 자료를 우선 정리한 뒤 노채은 대표변호사와 상담하고 필요한 방문은 부천 본사무소로 예약할 수 있어요."
+      ]
+    ],
+    "sources": [
+      [
+        "경찰청 전국경찰관서안내",
+        "https://www.police.go.kr/user/bbs/BD_selectBbsList.do?q_bbsCode=1038"
+      ],
+      [
+        "수원지방공소청 성남지청 관할구역",
+        "https://www.spo.go.kr/site/seongnam/05/10504000000002018102506.jsp"
+      ],
+      [
+        "수원지방법원 성남지원 관할구역",
+        "https://www.scourt.go.kr/portal/info/location/LocationViewAction.work?address1=3&bub_cd=000251"
+      ],
+      [
+        "소송촉진 등에 관한 특례법 제25조",
+        "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033365903"
+      ]
+    ],
+    "related": [
+      [
+        "투자사기 피해금 회수",
+        "/legal-information/investment-fraud"
+      ],
+      [
+        "코인·가상자산 사기",
+        "/legal-information/crypto-fraud"
+      ],
+      [
+        "형사고소와 민사소송",
+        "/legal-information/criminal-civil"
+      ]
+    ]
+  },
+  {
+    "slug": "seoul",
+    "region": "서울",
+    "regionLabel": "서울특별시 전역(강남·서초·송파·영등포 등)",
+    "served": [
+      "서울특별시"
+    ],
+    "title": "서울 사기 피해자 변호사 · 투자·코인·전세사기 피해금 회수 | 로앤이",
+    "description": "서울 전역 사기·투자사기·리딩방·코인·보이스피싱·전세사기 피해자를 위한 형사고소 및 민사 회수 병행 안내. 전국 비대면·온라인 상담 및 노채은 대표변호사 직접 진행.",
+    "lead": "강남·서초·여의도 등 서울에서 투자 설명회, 리딩방, 법인이나 금융 플랫폼을 통해 피해가 발생했다면 여러 피해자의 공통 권유 내용과 각자의 개별 손해를 분리하는 것이 출발점이에요. 여러 지역의 계좌 및 법인이 등장하는 사건은 관할과 청구 상대방을 먼저 정리해요.",
+    "services": [
+      "투자·리딩방·코인 사기 피해 고소대리",
+      "법인 관련 사기 및 다수 피해자 법률상담",
+      "민사 피해금 회수·재산 보전 검토"
+    ],
+    "sections": [
+      [
+        "서울 전역 권역별 공소청·법원 안내",
+        "다음은 각 기관의 일반 행정 관할이에요. 현행 공식 명칭은 지방공소청이며, 종전에는 지방검찰청으로 불렸어요. 범죄지와 상대방의 소재, 사건의 관련성, 민사 청구 관할에 따라 이송되거나 다른 기관에서 처리될 수 있으므로 구역만으로 사건 관할을 확정하지 않아요."
+      ],
+      [
+        "서울 5개 권역의 대표 기관",
+        "중앙: 서울중앙지방공소청·서울중앙지방법원(강남·서초·종로·중·동작·관악구). 동부: 서울동부지방공소청·서울동부지방법원(송파·강동·성동·광진구). 남부: 서울남부지방공소청·서울남부지방법원(영등포·구로·금천·양천·강서구). 북부: 서울북부지방공소청·서울북부지방법원(노원·도봉·강북·성북·동대문·중랑구). 서부: 서울서부지방공소청·서울서부지방법원(마포·서대문·은평·용산구)."
+      ],
+      [
+        "다수 피해자 공동 대응: 개인 기록과 공통 자료 분리",
+        "피해자별 최초 연락 날짜, 투자 약정, 실제 입금액, 반환액, 미회수액을 구분한 표를 만들고 공통 투자설명서·홍보 영상·단체 대화는 별도로 보존해요. 동일 업체라도 계약 내용과 손해액, 주장 가능한 청구가 다를 수 있으므로 개별 진술을 임의로 통일하지 않아요."
+      ],
+      [
+        "고소장 접수 전에 확인할 법인·거래 자료",
+        "법인명과 사업자 정보를 확인하고 계약 당사자, 투자 권유자, 입금 계좌 명의, 실제 지급 주체를 구분해요. 투자금이 정상 사업에 쓰였다는 설명과 실제 기록의 차이를 정리하고, 단순 손실이나 채무불이행과 구별할 증거가 있는지 살펴요."
+      ],
+      [
+        "서로 다른 지역에 있는 피해자의 진행 방법",
+        "상담을 통해 공통 사실관계와 개인별 손해액을 검토하고, 공동 대응 여부와 개별 민사 청구의 범위를 정해요. 법인이나 개인의 재산을 확인할 수 있는 경우에는 지급명령·본안소송·가압류 및 집행 가능성을 검토하며, 합의금이나 회수율을 미리 약속하지 않아요."
+      ]
+    ],
+    "faq": [
+      [
+        "강남 리딩방 사기 피해자가 여러 명인데 함께 고소할 수 있나요?",
+        "피해자별 계약·송금 내용과 공통 권유 정황을 비교해 공동 대응 가능성을 검토해요. 사건 접수 방식은 관할과 자료, 각자의 의사에 따라 결정해요."
+      ],
+      [
+        "여의도에서 소개받고 서초 업체에 돈을 보냈다면 남부인가요, 중앙인가요?",
+        "범죄 발생지, 상대방 소재 및 사건 관련성 등에 따라 달라져요. 두 권역의 기관과 사건 경과를 확인하고 실제 담당 기관의 안내에 따라 진행해요."
+      ],
+      [
+        "법인 계좌로 입금한 투자금은 대표 개인에게도 청구할 수 있나요?",
+        "법인과 개인의 법적 책임은 별도로 검토해야 해요. 계약 당사자와 기망에 관여한 주체, 불법행위 등 청구 근거를 확인하기 전에는 개인 책임을 단정할 수 없어요."
+      ],
+      [
+        "서울에서 대면 방문 없이 다수 피해자가 자료를 접수할 수 있나요?",
+        "전국 비대면·온라인 상담을 이용해 공통 자료와 개인별 거래표를 구분해 준비할 수 있어요. 개인정보를 공개 단체방에 올리지 말고 안전한 접수 방법을 상담에서 확인하세요."
+      ]
+    ],
+    "sources": [
+      [
+        "서울중앙지방공소청 관할구역",
+        "https://www.spo.go.kr/site/seoul/05/10504000000002018102506.jsp"
+      ],
+      [
+        "서울동부지방공소청 관할구역",
+        "https://www.spo.go.kr/site/eastseoul/05/10504000000002018102506.jsp"
+      ],
+      [
+        "서울남부지방공소청 관할구역",
+        "https://spo.go.kr/site/southseoul/05/10504000000002018102506.jsp"
+      ],
+      [
+        "서울북부지방공소청 관할구역",
+        "https://www.spo.go.kr/site/northseoul/05/10504000000002018102506.jsp"
+      ],
+      [
+        "서울서부지방공소청 관할구역",
+        "https://spo.go.kr/site/westseoul/05/10504000000002018102506.jsp"
+      ],
+      [
+        "대한민국 법원·관할정보",
+        "https://www.scourt.go.kr/portal/info/location/LocationListAction.work"
+      ],
+      [
+        "형사소송법 제4조",
+        "https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&chrClsCd=010202&efYd=20261002&lsiSeq=290189"
+      ]
+    ],
+    "related": [
+      [
+        "투자·리딩방 사기",
+        "/legal-information/investment-fraud"
+      ],
+      [
+        "코인사기 대응",
+        "/legal-information/crypto-fraud"
+      ],
+      [
+        "가압류와 재산 보전",
+        "/legal-information/asset-preservation"
+      ]
+    ]
+  },
+  {
+    "slug": "incheon",
+    "region": "인천",
+    "regionLabel": "인천광역시 전역(송도·연수구·부평구·미추홀구 등)",
+    "served": [
+      "인천광역시"
+    ],
+    "title": "인천 사기 피해자 변호사 · 보이스피싱·전세·투자사기 피해금 회수 | 로앤이",
+    "description": "인천 지역 사기·전세사기·보이스피싱·투자·코인사기 피해자를 위한 형사고소·가압류·민사 회수 안내. 인천지방변호사회 소속 로앤이 대표변호사 직접 진행.",
+    "lead": "미추홀·부평·송도 등 인천에서 전세보증금을 돌려받지 못하거나 투자·보이스피싱 피해를 겪었다면 형사고소와 별도로 보증금 권리, 재산 보전과 회수 절차를 살펴야 해요. 인천지방변호사회 소속 로앤이는 부천 본사무소 방문 상담과 인천 지역 사건 수행을 안내해요.",
+    "services": [
+      "전세사기·보증금 반환 관련 피해 법률상담",
+      "보이스피싱·지역 투자사기 피해 고소대리",
+      "가압류·민사 회수 및 집행 검토"
+    ],
+    "sections": [
+      [
+        "전세사기와 단순 미반환 분쟁의 구별",
+        "계약 당시 임대인이 보증금을 반환할 의사나 능력에 관해 어떤 설명을 했는지, 선순위 권리와 다른 임대차 현황을 숨겼는지 등 객관적인 자료를 검토해요. 보증금 미반환 자체만으로 사기를 단정하지 않고 형사절차와 반환청구의 가능성을 나눠 판단해요."
+      ],
+      [
+        "인천 관할 경찰관서와 재판기관",
+        "인천미추홀경찰서·인천부평경찰서·인천연수경찰서 등 사건과 관련된 경찰관서를 확인할 수 있어요. 인천광역시 사건의 대표 공소·재판 기관으로 미추홀구 학익동 일대의 인천지방공소청(종전 인천지방검찰청)과 인천지방법원이 있어요. 부천·김포의 경우 부천지청·부천지원 등 별도 관할을 확인해야 하며, 구체적인 사건 관할은 범죄지와 상대방 소재 등으로 달라져요."
+      ],
+      [
+        "임대차 보증금 자료 묶음",
+        "임대차계약서와 보증금 송금 영수증, 전입·확정일자 자료, 보증보험 가입 여부, 등기사항증명서와 계약 종료 통지를 한 묶음으로 준비해요. 이사와 주민등록 이전이 권리 보전에 영향을 줄 수 있어 개별 사정에 맞춰 임차권등기 등 필요한 조치를 먼저 검토하세요."
+      ],
+      [
+        "지역 기반 투자·보이스피싱 피해 대응",
+        "지인 또는 중개인을 통한 투자 권유, 지역 개발이나 부동산 관련 투자 설명, 실제 송금 계좌 및 반환 약정의 차이를 살펴요. 보이스피싱이 의심된다면 추가 이체를 중단하고 안전한 기기로 금융회사와 경찰에 즉시 신고한 후 지급정지·피해구제 대상인지 확인하세요."
+      ],
+      [
+        "인천에서 부천 본사무소 방문 상담",
+        "로앤이의 공개 사무소는 경기도 부천시 부일로205번길 54, 205호예요. 인천에 별도 사무소는 없어요. 부평·연수·미추홀 등에서 방문을 원할 경우 전화 또는 방문 상담 예약을 이용하세요. 방문이 어렵다면 비대면으로 먼저 사건 자료와 진행 방향을 확인할 수 있어요."
+      ]
+    ],
+    "faq": [
+      [
+        "인천 전세사기 피해인데 형사고소 후 보증금 반환도 진행할 수 있나요?",
+        "가능한 형사고소 범위와 임대차계약상 반환청구, 재산 보전, 경매·보증보험 등 별도 회복 수단을 함께 검토해요. 실제 회수 여부는 재산과 선순위 권리 등에 따라 달라져요."
+      ],
+      [
+        "인천에서 보증금이 반환되지 않았는데 이사부터 해도 되나요?",
+        "전입과 점유 상태가 권리 보전에 영향을 줄 수 있어요. 이사 전 등기와 계약 종료 여부, 임차권등기 등 필요한 조치를 개별 상담에서 확인하세요."
+      ],
+      [
+        "송도에서 사건을 맡기면 인천에 사무소가 있나요?",
+        "인천 별도 사무소는 없어요. 실제 사무소는 경기도 부천시 부일로205번길 54, 205호이며 인천 관할 사건 수행과 비대면·온라인 상담을 안내해요."
+      ],
+      [
+        "부평에서 투자사기를 당했으면 무조건 인천지방법원에 가야 하나요?",
+        "범죄 발생지, 상대방 주소와 사건 관련성에 따라 형사 관할이 달라져요. 민사상 반환청구도 별도 관할을 검토해요."
+      ]
+    ],
+    "sources": [
+      [
+        "인천지방공소청 관할구역",
+        "https://www.spo.go.kr/site/incheon/05/10504000000002018102506.jsp"
+      ],
+      [
+        "인천지방법원 위치·대표 안내",
+        "https://www.scourt.go.kr/region/location/RegionLocationListAction.work?pageIndex=4"
+      ],
+      [
+        "경찰청 인천 지역 경찰관서",
+        "https://www.police.go.kr/user/bbs/BD_selectBbsList.do?q_bbsCode=1038&q_tab=4"
+      ],
+      [
+        "민사집행법 제276조~제279조",
+        "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1031195423"
+      ]
+    ],
+    "related": [
+      [
+        "전세사기 피해 대응",
+        "/legal-information/jeonse-fraud"
+      ],
+      [
+        "재산 보전과 가압류",
+        "/legal-information/asset-preservation"
+      ],
+      [
+        "보이스피싱 피해",
+        "/legal-information/voice-phishing"
+      ]
+    ]
+  },
+  {
+    "slug": "suwon",
+    "region": "수원·경기남부",
+    "regionLabel": "수원시·용인시·화성시(동탄)·오산시",
+    "served": [
+      "수원시",
+      "용인시",
+      "화성시",
+      "오산시"
+    ],
+    "title": "수원·경기남부 사기 피해자 변호사 · 투자·보이스피싱·전세사기 회수 | 로앤이",
+    "description": "수원·용인·화성·동탄 등 경기남부 사기·보이스피싱·투자·전세사기 피해자를 위한 형사고소·배상명령·민사 회수 안내. 비대면 초기 상담 및 대표변호사 직접 진행.",
+    "lead": "수원·용인·동탄 등에서 같은 업체나 투자 채널을 통해 피해가 발생했다면, 피해 직후의 신고와 자산 보전 가능성 검토를 늦추지 않는 것이 중요해요. 거리 때문에 한 장소에 모이기 어려운 피해자도 비대면 상담을 통해 각자의 사건과 공통 자료를 정리할 수 있어요.",
+    "services": [
+      "보이스피싱·투자·전세사기 피해 고소대리",
+      "경기남부 다수 피해자 비대면 법률상담",
+      "지급정지·배상명령·가압류·민사 회수 검토"
+    ],
+    "sections": [
+      [
+        "광교 법조타운과 경기남부 관할",
+        "수원지방공소청(종전 수원지방검찰청)과 수원지방법원 본원은 수원·용인·화성·오산시를 대표 관할로 두고 있어요. 수원지방법원은 광교 법조로 일대에 있고, 수원·용인·화성 등 각 경찰관서에서 접수 및 담당 관할을 안내받을 수 있어요. 경기남부 전체가 본원 관할은 아니며 성남·여주·평택·안산·안양 등 지원·지청 권역은 별도로 확인해야 해요."
+      ],
+      [
+        "피해 직후: 지급정지와 추가 송금 중단",
+        "보이스피싱이나 전기통신금융사기가 의심되면 추가 이체를 멈추고 금융회사와 경찰에 즉시 연락하세요. 송금·이체 또는 자산 이전 기록을 보존하고 관련 특별법상 지급정지 및 피해구제 대상인지 확인해요. 모든 투자사기나 전세사기에 지급정지가 적용되는 것은 아니며 실제 잔액과 법적 요건에 따라 달라져요."
+      ],
+      [
+        "초기 자료 검토: 금전채권과 보전 필요성",
+        "송금과 계약 관련 자료로 청구할 금액, 상대방, 재산 소재와 집행 위험을 확인해요. 가압류는 채권 및 보전 필요성 등을 소명하는 법원 절차로, 금융회사의 지급정지와는 구분돼요. 가압류 결정을 받아도 바로 현금이 반환되는 것은 아니며 법원이 담보 제공을 요구할 수 있어요."
+      ],
+      [
+        "분산된 다수 피해자 비대면 상담 흐름",
+        "수원·용인·화성·오산에서 피해자가 각각 상담을 신청하고, 공통 권유 자료와 자기 피해 내역을 별도로 준비해요. 상담 과정에서 각자의 계약·송금·환급 자료를 비교한 뒤 공동 고소나 개인별 보전·소송 필요성을 확인해요. 공유 전 개인정보를 가리고 계정 비밀번호·인증번호는 제출하지 마세요."
+      ],
+      [
+        "신고 뒤 재판 및 회수 단계",
+        "접수번호나 송치·공소제기 여부를 확인하고, 재판 중 해당 죄명과 신청 시기에 맞춰 배상명령 대상인지 살펴요. 필요한 경우 가압류·손해배상청구·집행을 검토해요. 회수 가능 금액과 기간은 재산 상황, 법적 책임, 회수 절차에 따라 달라져요."
+      ]
+    ],
+    "faq": [
+      [
+        "동탄에서 보이스피싱 송금을 했어요. 상담 전 무엇을 해야 하나요?",
+        "추가 송금을 중단하고 금융회사와 경찰에 즉시 연락해 지급정지와 피해구제 절차를 문의하세요. 이체 영수증과 연락 기록을 보관한 뒤 법률상담을 신청해요."
+      ],
+      [
+        "지급정지와 가압류는 같은 건가요?",
+        "달라요. 지급정지는 관련 법률의 요건에 따른 금융회사의 조치이고, 가압류는 민사채권의 장래 집행을 위한 법원 절차예요. 적용 가능 여부를 따로 검토해요."
+      ],
+      [
+        "용인과 수원에 거주하는 피해자가 함께 상담할 수 있나요?",
+        "전국 비대면·온라인 상담을 통해 공통 자료와 개인별 거래표를 정리하고, 공동 대응 여부와 각자의 청구를 검토할 수 있어요."
+      ],
+      [
+        "경기남부 사건이면 항상 수원지방법원 본원에서 재판하나요?",
+        "아니에요. 본원 관할의 대표 지역은 수원·용인·화성·오산이며 다른 지원 관할도 있어요. 사건 발생지와 상대방 소재 등 구체적 관할 요건을 확인해야 해요."
+      ]
+    ],
+    "sources": [
+      [
+        "수원지방공소청 관할구역 안내",
+        "https://spo.go.kr/site/suwon/05/10504000000002018102506.jsp"
+      ],
+      [
+        "수원지방법원 본원 관할·법원 안내",
+        "https://www.scourt.go.kr/portal/gongbo/PeoplePopupView.work?gubun=13&seqNum=3196"
+      ],
+      [
+        "전기통신금융사기 피해 방지 및 피해자산 환급에 관한 특별법",
+        "https://www.law.go.kr/LSW/lsPdfPrint.do?ancYnChk=0&bylChaChk=N&efYd=20261002&joAllCheck=Y&joEfOutPutYn=on&lsiSeq=290245&mokChaChk=N"
+      ],
+      [
+        "민사집행법 제276조~제279조",
+        "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1031195423"
+      ],
+      [
+        "소송촉진 등에 관한 특례법 제25조",
+        "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033365903"
+      ]
+    ],
+    "related": [
+      [
+        "보이스피싱 초기 대응",
+        "/legal-information/voice-phishing"
+      ],
+      [
+        "가압류 및 재산보전",
+        "/legal-information/asset-preservation"
+      ],
+      [
+        "형사고소와 민사 회수",
+        "/legal-information/criminal-civil"
+      ]
+    ]
+  }
+];
+for(const a of financeAreas){a.path='/area/'+a.slug;allowed.add(a.path);}
+
 const legalRoot='/legal-information',legalArticles=JSON.parse(fs.readFileSync('src/data/finance-legal-library.json','utf8')),publishedCases={};
 legalArticles.push(JSON.parse(fs.readFileSync('scripts/release-articles.json','utf8')).finance);
 import {updateLibrary,guideNote} from './center-updates.mjs'
@@ -263,7 +641,7 @@ function protectEditorial(){
 
 function center(html,key){
  const recovery='<section class="bp-section bp-tinted bp-recovery-steps"><div class="bp-wrap"><div class="bp-heading"><div><h2>가해자 처벌과 피해금 회복을 함께 생각해요.</h2><p>고소만으로 피해금이 자동 반환되지는 않아요. 사건에 맞춰 형사 대응과 재산 회복 방안을 함께 살펴봐요.</p></div></div><div class="bp-types">'+[['1. 사건과 자금 흐름 확인','송금 내역, 계약서, 대화와 거래 기록을 정리해요.'],['2. 형사고소와 수사 대응','기망이나 횡령·배임의 정황을 확인하고 수사 절차를 도와요.'],['3. 재산 보전과 민사 절차','가압류, 반환 청구, 손해배상과 집행 가능성을 검토해요.']].map(([h,b])=>'<div class="bp-type-group"><h3>'+h+'</h3><p>'+b+'</p></div>').join('')+'</div></div></section>';
- const main=hero('finance')+shortcuts+protectInterview()+proof()+typeSection(financeGroups)+recovery+guideSection(guideItems)+legalHome()+protectLawyers()+protectCommunication()+protectEditorial()+protectNews()+faqSection()+cases('금융')+contact;
+ const main=hero('finance')+shortcuts+protectInterview()+proof()+typeSection(financeGroups)+recovery+guideSection(guideItems)+legalHome()+protectLawyers()+protectCommunication()+protectEditorial()+protectNews()+faqSection()+cases('금융')+financeAreaLinks()+contact;
  return html.replace(/<main>[\s\S]*?<\/main>/,'<main>'+main+'</main>');
 }
 // Replace older baked-in marketing tiles on any retained subpage with clean text links.
@@ -292,6 +670,32 @@ function seo(html,url){
  return html;
 }
 function contentPage(url,title,desc,body,schema){let html=pressTemplate.replace(/<main>[\s\S]*?<\/main>/,'<main>'+body+'</main>').replace(/<title>[\s\S]*?<\/title>/,'<title>'+esc(title)+' | 로앤이</title>').replace(/<meta name="description" content="[^"]*"\/>/,'<meta name="description" content="'+esc(desc)+'"/>').replace(/<meta\b(?=[^>]*(?:property|name)=["'](?:og|twitter):title["'])[^>]*>/gi,m=>m.replace(/content="[^"]*"/,'content="'+esc(title)+'"')).replace(/<meta\b(?=[^>]*(?:property|name)=["'](?:og|twitter):description["'])[^>]*>/gi,m=>m.replace(/content="[^"]*"/,'content="'+esc(desc)+'"')).replace(/<script\b(?=[^>]*type=["']application\/ld\+json["'])[^>]*>[\s\S]*?<\/script>/gi,'').replace('</head>','<script type="application/ld+json">'+JSON.stringify(schema)+'</script></head>');return seo(warmPage(shell(html,url)),url)}
+
+function financeAreaLinks(exclude=''){
+ const items=financeAreas.filter(a=>a.slug!==exclude).map(a=>'<li><a href="'+esc(a.path)+'">'+esc(a.region)+' 피해 안내 ↗</a></li>').join('');
+ return '<section class="bp-section bp-tinted" id="bp-area-guide"><div class="bp-wrap"><div class="bp-heading"><div><h2>전국 사건 수행 · 지역별 금융사기 피해 안내</h2><p>실제 사무소는 경기도 부천시에 있으며, 해당 지역 관할 사건 수행 및 전국 비대면·온라인 상담을 안내해요.</p></div></div><ul style="display:flex;flex-wrap:wrap;gap:12px 24px;padding-left:1.25em">'+items+'</ul></div></section>';
+}
+function financeAreaDetail(a){
+ const shortTitle=a.title.replace(/ \| 로앤이$/,'');
+ const url=publicOrigin+a.path;
+ const areaServed=[...a.served.map(name=>({'@type':'City',name})),{'@type':'Country',name:'대한민국',identifier:'KR'}];
+ const common='로앤이는 경기도 부천시 부일로205번길 54, 205호에만 실제 사무소를 두고 있어요. '+a.region+'에 별도 분사무소는 없으며, 해당 지역 관할 사건 수행 및 전국 비대면·온라인 상담(필요 시 부천 본사무소 방문 상담 예약)을 제공해요.';
+ const sources=[...a.sources,['공소청법 · 2026년 10월 2일 시행','https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=&chrClsCd=010202&efYd=20261002&lsiSeq=290007&urlMode=lsInfoP']];
+ const body='<section class="bp-section bp-news-detail bp-legal-detail"><div class="bp-wrap"><nav class="bp-news-breadcrumb" aria-label="현재 위치"><a href="/">금융·재산범죄 피해자 전문센터</a> / '+esc(a.region+' 피해 안내')+'</nav><article class="bp-news-detail-card"><h1>'+esc(shortTitle)+'</h1><div class="bp-legal-byline"><a href="/lawyers/roh-chaeeun">센터 총괄 노채은 대표변호사</a> · 관할 및 법령 확인 기준: 2026.12.31</div><p>'+esc(a.description)+'</p><div class="bp-legal-answer"><strong>피해 상황부터 함께 확인해요.</strong><p>'+esc(a.lead)+'</p><p>'+esc(common)+'</p><p>상담·사건 수행 지역: '+esc(a.regionLabel)+' 및 대한민국 전국.</p></div><div class="bp-prose"><h2>지원하는 법률서비스</h2><ul>'+a.services.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul><nav class="bp-legal-toc" aria-label="글 목차"><strong>이 글의 목차</strong><ol>'+a.sections.map(([h],i)=>'<li><a href="#area-section-'+i+'">'+esc(h)+'</a></li>').join('')+'</ol></nav>'+a.sections.map(([h,p],i)=>'<h2 id="area-section-'+i+'">'+esc(h)+'</h2><p>'+esc(p)+'</p>').join('')+'<h2>상담과 사건 진행</h2><p>노채은 대표변호사는 금융·재산범죄 피해자 전문센터를 총괄하며, 부천도시공사 인사위원, 인천지방법원 부천지원 마을변호사, 한국소비자원 소송지원 변호사 이력이 있어요. 대표변호사가 직접 상담하고 대표·파트너변호사가 담당자 변경 없이 사건을 진행해요. 형사고소와 별도 민사 회수 방안을 함께 검토해요.</p></div><div class="bp-legal-sources"><h2>공식 관할 및 법령 확인 자료</h2>'+sources.map(([name,link])=>'<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+' ↗</a>').join('')+'</div><h2>자주 묻는 질문</h2><div class="bp-faq-grid">'+a.faq.map(([q,v])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(v)+'</p></details>').join('')+'</div><p class="bp-note">이 안내는 일반 법률정보이며 개별 사건의 관할과 법적 판단 및 피해금 회수 가능성은 사실관계와 적용 법령, 상대방의 재산 상황에 따라 달라져요.</p><a class="bp-cta" href="'+freeInquiry+'">비밀 상담 신청 ↗</a> <a class="bp-gentle" href="'+booking+'">전화 및 방문상담 예약하기 ↗</a></article><section class="bp-legal-related"><h2>관련 금융범죄 법률정보</h2><ul>'+a.related.map(([name,link])=>'<li><a href="'+esc(link)+'">'+esc(name)+' ↗</a></li>').join('')+'</ul></section><a class="bp-gentle bp-back-news" href="/">← 금융·재산범죄 피해자 전문센터</a></div></section>'+financeAreaLinks(a.slug);
+ const schema={'@context':'https://schema.org','@graph':[
+  {'@type':'WebPage',url,name:a.title,description:a.description,inLanguage:'ko-KR',citation:sources.map(([name,url])=>({'@type':'CreativeWork',name,url}))},
+  {'@type':'Service',name:shortTitle,description:a.description,url,provider:{'@id':publicOrigin+'/#legalservice'},serviceType:a.services,areaServed},
+  {'@type':'FAQPage',mainEntity:a.faq.map(([q,v])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:v}}))},
+  {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'금융·재산범죄 피해자 전문센터',item:publicOrigin+'/'},{'@type':'ListItem',position:2,name:a.region+' 피해 안내',item:url}]}
+ ]};
+ let html=contentPage(a.path,shortTitle,a.description,body,schema);
+ // Keep social previews identical to the requested search title.
+ html=html.replace(/<meta\b(?=[^>]*(?:property|name)=["'](?:og|twitter):title["'])[^>]*>/gi,m=>m.replace(/content="[^"]*"/,'content="'+esc(a.title)+'"'));
+ if(!html.includes('<title>'+esc(a.title)+'</title>')||!html.includes('<link rel="canonical" href="'+url+'"/>')||!html.includes('content="'+esc(a.description)+'"'))throw Error('Invalid finance area metadata: '+a.path);
+ if(/수거책|전달책|인출책|피의자|가해자\s*(?:변호|방어)|rohandlee-defense\.com/.test(html))throw Error('Prohibited defense content in finance area: '+a.path);
+ return html;
+}
+
 function legalHome(){return '<section class="bp-section bp-legal-home" id="bp-legal"><div class="bp-wrap"><div class="bp-heading"><div><h2>지금 궁금한 법률정보</h2><p>신고부터 불복, 피해 회복까지 상황별로 확인해요.</p></div><a href="'+legalRoot+'">전체 법률정보 ↗</a></div><div class="bp-legal-grid">'+legalArticles.slice(0,4).map(legalCard).join('')+'</div></div></section>'}
 function legalCard(a){return '<article class="bp-legal-card" data-legal-category="'+esc(a.category)+'"><a href="'+a.path+'"><span>'+esc(a.category)+'</span><h3>'+esc(a.title)+'</h3><p>'+esc(a.answer)+'</p><small>자세히 보기 ↗</small></a></article>'}
 function legalArchive(){const categories=[...new Set(legalArticles.map(a=>a.category))];const body='<section class="bp-section bp-legal-archive"><div class="bp-wrap"><h1>금융·재산범죄 피해자 법률정보</h1><p>피해자의 상황에 맞춰 신고와 증거, 불복 절차, 재판과 권리 회복을 살펴보세요.</p><div class="bp-news-toolbar bp-legal-toolbar"><label><span>법률정보 검색</span><input type="search" data-legal-search placeholder="보이스피싱, 가압류, 코인 등"/></label><label><span>주제</span><select data-legal-category-filter><option value="">전체 주제</option>'+categories.map(c=>'<option>'+esc(c)+'</option>').join('')+'</select></label><span data-legal-count aria-live="polite">'+legalArticles.length+'개의 안내</span></div><div class="bp-legal-grid">'+legalArticles.map(legalCard).join('')+'</div><p data-legal-empty hidden>찾는 안내가 없어요. 다른 검색어로 확인해 주세요.</p></div></section><section class="bp-section bp-tinted"><div class="bp-wrap"><div class="bp-heading"><h2>피해 유형별 안내</h2></div><div class="bp-types">'+financeGroups.map(([t,items])=>'<div class="bp-type-group"><h3>'+esc(t)+'</h3>'+items.map(([href,label])=>anchor(href,label)).join('')+'</div>').join('')+'</div></div></section>';return contentPage(legalRoot,'금융·재산범죄 피해자 법률정보','로앤이 금융범죄 법률정보: 사기 고소, 피해금 회수, 가압류, 횡령·배임과 피해자 권리',body,{'@context':'https://schema.org','@type':'CollectionPage',name:'금융·재산범죄 피해자 법률정보',url:publicOrigin+legalRoot,mainEntity:{'@type':'ItemList',itemListElement:legalArticles.map((a,i)=>({'@type':'ListItem',position:i+1,name:a.title,url:publicOrigin+a.path}))}});}
@@ -318,6 +722,7 @@ for(const a of legalArticles){const dest=path.join(out,a.path.slice(1),'index.ht
 fs.mkdirSync(path.join(out,legalRoot.slice(1)),{recursive:true});fs.writeFileSync(path.join(out,legalRoot.slice(1),'index.html'),legalArchive());
 for(const r of relationship){const dest=path.join(out,r.localPath.slice(1),'index.html');fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,caseDetail(r));}
 fs.mkdirSync(path.join(out,'centers/cases'),{recursive:true});fs.writeFileSync(path.join(out,'centers/cases/index.html'),caseArchive());
+for(const a of financeAreas){const dest=path.join(out,a.path.slice(1),'index.html');fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,financeAreaDetail(a));}
 fs.writeFileSync(path.join(out,'index.html'),transform(read('/centers/financial-fraud'),'/centers/financial-fraud'));
 const canonicalPaths=[...allowed].filter(x=>x!==roots[2]&&x!==legalRoot&&!guideTarget(x)&&!x.startsWith(legalRoot+'/')&&!relationship.some(r=>r.localPath===x)); // summaries stay outside production sitemap until full migration
 fs.writeFileSync(path.join(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+canonicalPaths.map(x=>'<url><loc>'+esc(localCanonical(x))+'</loc></url>').join('')+'</urlset>');
