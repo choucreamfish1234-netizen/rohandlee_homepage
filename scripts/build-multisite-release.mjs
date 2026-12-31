@@ -57,7 +57,7 @@ for(const [site,host] of Object.entries(sites)){
    if(google&&!html.includes(google))html=html.replace('</head>','<meta name="google-site-verification" content="'+google+'"/></head>');
   }
   if(release&&site!=='hub')html=html.replace(/href="(\/lawyers\/(?:lee-yurim|roh-chaeeun)|\/blog(?:[\/?][^"]*)?)"/g,'href="https://lawfirmrohandlee.com$1"');
-  if(release)html=replaceOldLinks(html);
+  if(release)html=replaceOldLinks(html,'https://'+host);
   html=withLegalDirectory(html,r,site);
   html=enhancePractice(html,site,r);
   html=enhanceSeo(html,site,r,release);
@@ -81,6 +81,7 @@ for(const [site,host] of Object.entries(sites)){
   // Leave visible page content and every other center untouched.
   if(site==='justice'&&r!=='/')html=html.replace(/<head\b[^>]*>[\s\S]*?<\/head>/i,head=>head.replace(/기타\s*범죄\s*피해자?\s*(?:전담|전문)?\s*센터|종합\s*범죄\s*피해자\s*(?:전담|전문)\s*센터/g,'종합범죄피해자 전문센터'));
   if(r==='/')assertCenterHomeSeo(html,site);
+  if(release&&site==='general'&&r==='/defense'&&!/<a\b[^>]*href=["'](?:https:\/\/rohandlee-defense\.com)?\/defense\/voice-phishing["'][^>]*>\s*<span>[^<]*<\/span>\s*<h3>보이스피싱 수거책·전달책<\/h3>/.test(html))throw Error('Missing active voice-phishing topic card');
   if(unique)titles[own]=(html.match(/<title>([^<]+)<\/title>/i)?.[1]||r).split(' | ')[0].replaceAll('&amp;','&');
   if(release&&r==='/'&&(!unique||!html.includes('naver-site-verification')||!html.includes('msvalidate.01')))throw Error('Invalid root SEO for '+site);
   if(release&&unique&&(/vercel\.app/.test(html)||/<meta[^>]+name="robots"[^>]*noindex/i.test(html)))throw Error('Preview metadata leaked at '+own);
