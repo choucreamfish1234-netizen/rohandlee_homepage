@@ -40,11 +40,17 @@ export const centerHomes={
   faq:[locationFaq,seoulFaq,scopeFaq]
  },
  general:{
-  title:'인천·부천 여성변호사 · 민사·형사·가사 | 법률사무소 로앤이',
-  description:'인천·부천 여성변호사 법률사무소 로앤이. '+affiliation+', 전원 여성 로펌. 민사·부동산, 이혼·가사·상속, 채권추심, 가상자산, 일반형사 상담. 대표·파트너변호사가 담당자 변경 없이 직접 진행합니다.',
-  intro:affiliation+' 전원 여성 로펌이에요. 민사·부동산, 이혼·가사·상속, 채권추심, 가상자산, 일반형사까지 지금 필요한 법률 대응을 함께 준비해요.',
-  services:['민사·부동산','이혼·가사·상속','채권추심','가상자산','일반형사'],
-  faq:[['인천·부천 여성변호사에게 민사·형사·가사 상담을 받을 수 있나요?','네. 법률사무소 로앤이는 '+affiliation+' 전원 여성 로펌으로, 민사·형사·가사 사건을 상담합니다. 담당자 변경 없이 대표·파트너변호사가 직접 사건을 진행합니다.']]
+  title:'인천·부천 여성변호사 | 이혼변호사·민사변호사·형사변호사 | 법률사무소 로앤이',
+  description:'인천·부천 여성변호사 법률사무소 로앤이. 이혼·재산분할·위자료·상속, 민사소송·손해배상·부동산·임대차·채권추심, 음주운전·마약·도박·관세·외국환 등 형사사건과 가상자산 분쟁을 상담합니다. 전원 여성 로펌, 인천지방변호사회 소속, 대표변호사 직접 상담 및 담당자 변경 없는 사건 진행. 전국 사건 수행.',
+  intro:affiliation+' 전원 여성 로펌이에요. 이혼·가사·상속, 민사·부동산, 일반형사, 채권추심, 가상자산 사건을 상담해요. '+direct+' '+nationwide,
+  services:['이혼·가사·상속 (재판이혼·재산분할·위자료·양육권·양육비)','민사소송·부동산 (손해배상·계약분쟁·임대차·보증금 반환)','채권추심·가압류·강제집행','일반형사 (음주운전·마약·도박·관세·외국환범죄·구속 대응)','가상자산 분쟁'],
+  faq:[
+   ['인천·부천 여성변호사에게 이혼·민사·형사 상담을 받을 수 있나요?','네. 법률사무소 로앤이는 '+affiliation+' 전원 여성 로펌으로, 이혼·가사·상속, 민사소송, 일반형사 사건을 상담합니다. 대표변호사가 직접 상담하고 '+direct],
+   ['인천·부천 이혼변호사는 어떤 사건을 상담하나요?','협의·재판이혼, 재산분할, 위자료, 양육권·양육비 및 상속 분쟁을 상담하며 사건에 필요한 자료와 절차를 검토합니다.'],
+   ['인천·부천 민사변호사는 어떤 사건을 상담하나요?','계약분쟁, 손해배상, 부동산·임대차, 대여금·보증금 반환, 채권추심과 가압류·강제집행을 상담합니다.'],
+   ['인천·부천 형사변호사는 어떤 사건을 상담하나요?','음주운전, 마약, 도박, 관세법·외국환거래법 위반 등 일반형사 사건의 경찰·검찰 조사와 형사재판 및 구속 대응을 상담합니다.'],
+   ['부천 외 지역에서도 사건을 맡길 수 있나요?','사무소는 경기도 부천시 부일로205번길 54, 205호에 있습니다. '+nationwide+' 필요한 조력 범위는 사건별로 상담합니다.']
+  ]
  }
 };
 const country={'@type':'Country',name:'대한민국',identifier:'KR'};
@@ -74,7 +80,7 @@ export function withCenterHomeContent(html,site,esc){
 }
 
 export function centerGraph(data,site,firm,service,page,nodes){
- const area=site==='general'?undefined:country;
+ const area=site==='general'?[{'@type':'City',name:'인천광역시'},{'@type':'City',name:'부천시'},country]:country;
  firm.description=data.description;
  service.description=data.description;
  service.serviceType=data.services;
@@ -82,6 +88,9 @@ export function centerGraph(data,site,firm,service,page,nodes){
   firm.areaServed=area;
   service.areaServed=area;
   service.availableChannel={'@type':'ServiceChannel',name:'전국 비대면·온라인 상담',serviceUrl:hub+'/consultation?source_center='+site+'#inquiry'};
+ }
+ if(site==='general'){
+  firm.knowsAbout=['이혼','재산분할','위자료','양육권','양육비','상속','민사소송','손해배상','임대차','보증금 반환','채권추심','가압류','강제집행','음주운전','마약','도박','관세법','외국환거래법','형사재판','가상자산'];
  }
  for(const p of data.authorities||(data.authority?[data.authority]:[])){
   const personId=hub+'/lawyers/'+p.slug;
@@ -110,6 +119,7 @@ export function assertCenterHomeSeo(html,site){
  check(firm?.description===data.description&&service?.description===data.description,'LegalService/Service');
  for(const [q,a] of data.faq)check(faq?.mainEntity?.some(x=>x.name===q&&x.acceptedAnswer.text===a),'FAQPage');
  if(site!=='general')check(firm.areaServed?.identifier==='KR'&&service.areaServed?.identifier==='KR','areaServed');
+ else check([firm,service].every(n=>['인천광역시','부천시','대한민국'].every(name=>n.areaServed?.some(a=>a.name===name))),'general areaServed');
  for(const p of data.authorities||(data.authority?[data.authority]:[]))check(schema.some(n=>n['@type']==='Person'&&n.name===p.name&&p.credentials.every(c=>n.description?.includes(c))),'Person');
  if(site==='hub')check(html.includes('id="bp-nationwide"')&&html.includes('부천 사무소')&&html.includes('로앤이가 다수 수행 중입니다.'),'national map');
 }
