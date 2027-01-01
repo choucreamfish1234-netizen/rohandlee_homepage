@@ -29,7 +29,7 @@ export default function DirectionsContent() {
             >
               <div className="text-center">
                 <span className="text-5xl mb-4 block">📍</span>
-                <p className="text-lg font-bold text-black mb-2">경기도 부천시 부일로205번길 54, 205호</p>
+                <p className="text-lg font-bold text-black mb-2">경기도 부천시 원미구 부일로205번길 54, 상동아크로텔 2층 205호</p>
                 <p className="text-sm text-[#1B3B2F] font-medium">네이버 지도에서 보기 &rarr;</p>
               </div>
             </a>
@@ -43,8 +43,8 @@ export default function DirectionsContent() {
               <p className="text-2xl mb-4">📍</p>
               <h3 className="text-sm font-semibold text-black mb-3">주소</h3>
               <p className="text-sm text-gray-500 leading-relaxed">
-                경기도 부천시<br />부일로205번길 54, 205호<br />
-                <span className="text-xs text-gray-400">(우편번호 14544)</span>
+                경기도 부천시 원미구<br />부일로205번길 54, 상동아크로텔 2층 205호<br />
+                <span className="text-xs text-gray-400">(우편번호 14598)</span>
               </p>
             </div>
           </ScrollReveal>
@@ -81,13 +81,13 @@ export default function DirectionsContent() {
                 </h3>
                 <div className="space-y-3 text-sm text-gray-600 leading-relaxed">
                   <p>
-                    <span className="font-semibold text-black">7호선 부천시청역 2번 출구</span>에서 도보 약 5분 거리입니다.
+                    <span className="font-semibold text-black">수도권 지하철 1호선 송내역</span> 인근입니다.
                   </p>
                   <p>
-                    2번 출구로 나오신 후 부일로205번길 방향으로 직진하시면 좌측에 건물이 보입니다. 205호로 올라오시면 됩니다.
+                    부일로205번길 54 상동아크로텔을 찾아 2층 205호로 오시면 됩니다.
                   </p>
                   <p className="text-xs text-gray-400">
-                    서울역 기준 약 50분 (1호선→7호선 환승), 강남역 기준 약 1시간 소요.
+                    자세한 도보 경로는 상단 네이버 지도에서 확인해 주세요.
                   </p>
                 </div>
               </div>
@@ -98,11 +98,10 @@ export default function DirectionsContent() {
                 </h3>
                 <div className="space-y-3 text-sm text-gray-600 leading-relaxed">
                   <p>
-                    <span className="font-semibold text-black">부천시청 정류장</span> 하차 후 도보 3분.
+                    출발지에 맞는 <span className="font-semibold text-black">송내역 인근 정류장</span>을 확인해 주세요.
                   </p>
                   <p>
-                    경유 노선: 12번, 23번, 37번, 83번 외 다수.<br />
-                    인천·서울 방면에서 광역버스로도 접근 가능합니다.
+                    정류장과 버스 노선은 상단 네이버 지도에서 확인해 주세요.
                   </p>
                 </div>
               </div>
@@ -140,8 +139,8 @@ export default function DirectionsContent() {
             <div className="bg-[#1B3B2F]/5 rounded-xl p-6 border border-[#1B3B2F]/10">
               <h3 className="text-sm font-bold text-black mb-3">근처 랜드마크</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
-                부천시청, 부천시청역(7호선), 부천시민공원이 도보 5분 이내에 있습니다.
-                부천시청역 2번 출구에서 부천시청 방향으로 걸으시면 사무소가 위치한 건물을 쉽게 찾으실 수 있습니다.
+                1호선 송내역 인근 상동아크로텔 건물 2층 205호입니다.
+                정확한 위치는 상단 네이버 지도에서 확인해 주세요.
               </p>
             </div>
           </div>
