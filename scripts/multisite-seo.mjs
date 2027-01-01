@@ -74,7 +74,7 @@ export function enhanceSeo(html,site,route,release){
   html=html.replace('</head>','<meta property="og:image" content="'+esc(image)+'"/><meta property="og:image:alt" content="'+esc('로앤이 '+s.label)+'"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="'+esc(image)+'"/></head>');
  }
  if(route==='/'){
-  const links=Object.entries(sites).filter(([k])=>k!==site).map(([k,v])=>'<li><a href="'+(release?'https://'+v.host+'/':'/?_review='+k)+'" style="text-decoration:underline;text-underline-offset:3px">'+esc('로앤이 '+v.label)+'</a></li>').join('');
+  const links=Object.entries(sites).filter(([k])=>k!==site&&(!['protect','finance','justice'].includes(site)||k!=='general')).map(([k,v])=>'<li><a href="'+(release?'https://'+v.host+'/':'/?_review='+k)+'" style="text-decoration:underline;text-underline-offset:3px">'+esc('로앤이 '+v.label)+'</a></li>').join('');
   const block='<section class="bp-section" aria-labelledby="related-centers"><div class="bp-wrap"><h2 id="related-centers">다른 법률 도움이 필요하신가요?</h2><p>피해 유형과 법률 문제에 맞는 로앤이의 전문센터를 살펴보세요.</p><ul style="display:grid;gap:12px;padding-left:1.25em">'+links+'</ul></div></section>';
   const faqSection=/<section\b[^>]*\bid=["']faq["'][^>]*>/i;
   html=faqSection.test(html)?html.replace(faqSection,m=>block+m):html.replace('</main>',block+'</main>');

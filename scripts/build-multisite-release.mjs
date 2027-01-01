@@ -5,7 +5,7 @@ import {withConsultationShortcuts} from './consultation-shortcuts.mjs';
 import {enhancePractice} from './center-updates.mjs';
 import {withLegalDirectory} from './legal-directory.mjs';
 import { replaceOldLinks } from '../src/lib/retired-centers.mjs';
-import { markDefenseLinks } from '../src/lib/naver-sublinks.mjs';
+import { markDefenseLinks, removeVictimDefenseLinks } from '../src/lib/naver-sublinks.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -69,7 +69,8 @@ for(const [site,host] of Object.entries(sites)){
   }
   html=withSuccessCaseLabels(html);
   html=withConsultationShortcuts(html);
-  if(release && site!=='general')html=markDefenseLinks(html);
+  if(['protect','finance','justice'].includes(site))html=removeVictimDefenseLinks(html);
+  else if(release&&site==='hub')html=markDefenseLinks(html);
   if(release&&unique){
    html=html.replace('</head>','<link rel="alternate" type="application/rss+xml" title="로앤이 '+siteDetails[site].label+' 법률정보" href="https://'+host+'/rss.xml"/></head>');
    if(site!=='hub'){
@@ -90,6 +91,9 @@ for(const [site,host] of Object.entries(sites)){
   manifest[site][r]='/'+dest.slice('public/'.length);
   if(unique)canonical[site].push(own);
  }
+ // Key pages must remain self-canonical and eligible for the generated sitemap.
+ const required={protect:['/','/cases/rape-victim-access-ban-injunction','/legal-information/sexual-assault-access-ban'],finance:['/','/legal-information/reading-room-fraud','/legal-information/investment-fraud','/legal-information/recovery'],justice:['/','/legal-information'],general:['/','/civil','/defense/customs-foreign-exchange']}[site]||[];
+ for(const p of required)if(!manifest[site][p]||!canonical[site].includes('https://'+host+p))throw Error('SEO target missing from canonical sitemap: '+site+p);
  if(release&&site!=='hub')fs.writeFileSync(path.join(root,site,'rss.xml'),buildFeed(siteDetails[site],feed));
  const mapSitemap=site==='hub';
  const sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'+(mapSitemap?' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"':'')+'>'+canonical[site].map(u=>'<url><loc>'+u+'</loc>'+(mapSitemap&&u==='https://'+host+'/'?'<image:image><image:loc>'+nationwideMapUrl+'</image:loc></image:image>':'')+'</url>').join('')+'</urlset>';
