@@ -590,7 +590,7 @@ export default function SincerityContent() {
             className="mt-10"
           >
             <a
-              href="https://sincerity-weight.vercel.app"
+              href="https://jinshim-petition-frontend.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block bg-[#1B3B2F] text-white px-8 py-4 rounded-lg hover:bg-[#152f25] transition font-medium text-sm md:text-base"
@@ -922,7 +922,7 @@ export default function SincerityContent() {
             className="mt-10"
           >
             <a
-              href="https://sincerity-weight.vercel.app"
+              href="https://jinshim-petition-frontend.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block bg-white text-[#1B3B2F] font-medium px-8 py-4 rounded-lg hover:bg-gray-100 transition text-sm md:text-base"
